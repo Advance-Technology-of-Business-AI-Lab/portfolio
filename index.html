@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#f4f6fc">
     <title>AI 工程作品集 · Foogle 与 Pocket Inference Lab</title>
     <link rel="stylesheet" href="./styles.css">
-    <link rel="stylesheet" href="./demos.css">
+    <link rel="stylesheet" href="./demos.css?v=replay-features-1">
     <link rel="stylesheet" href="./lab.css">
     <link rel="stylesheet" href="./advisor.css">
     <link rel="stylesheet" href="./validation.css">
@@ -18,8 +18,8 @@
     <script src="./advisor.js" defer></script>
     <script src="./pocket/model-estimates.js" defer></script>
     <script src="./pocket/docker-advisor.js" defer></script>
-    <script src="./pocket/replay-data.js" defer></script>
-    <script src="./pocket/demo.js" defer></script>
+    <script src="./pocket/replay-data.js?v=replay-features-1" defer></script>
+    <script src="./pocket/demo.js?v=replay-features-1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -385,6 +385,8 @@
             </section>
             <section id="runtime" class="demo-section replay" aria-labelledby="replay-title">
                 <h3 id="replay-title">模型运行回放</h3>
+                <p>选择一个功能，直接展开对应模型、运行环境与实测步骤。网页回放已有记录。</p>
+                <div id="replay-features" class="replay-features" role="group" aria-label="选择要查看的功能" hidden></div>
                 <noscript><p>启用 JavaScript 后可切换样例和播放步骤。</p></noscript>
                 <div class="detail-card" id="replay-controls" hidden>
                     <div class="replay-selects">
@@ -394,6 +396,7 @@
                     </div>
                     <p id="environment-details"></p>
                     <p id="no-record" role="status" hidden></p>
+                    <p class="demo-note">回放菜单列出已有实测记录的模型。<a href="#candidate-gemma4-e4b">Gemma 4 E4B 候选模型说明</a></p>
                 </div>
                 <div class="replay-layout" id="run" hidden>
                     <section class="detail-card replay-steps" aria-labelledby="steps-title">
@@ -402,7 +405,7 @@
                         </div>
                         <ol id="steps" class="replay-timeline"></ol>
                         <div id="frame" class="replay-frame" aria-live="polite">
-                            <h4 id="frame-title"></h4>
+                            <h4 id="frame-title" tabindex="-1"></h4>
                             <p id="frame-detail"></p>
                             <div id="image-sample" hidden><span id="sample-color" aria-hidden="true"></span><span id="sample-name"></span></div>
                             <pre id="trace-output"></pre>
@@ -426,8 +429,9 @@
                 <table class="capability-table coverage-table">
                     <thead><tr><th scope="col">模型 / 格式</th><th scope="col">已有验证记录</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Gemma 4 E2B IT · Q4_0</th><td>桌面文本、工具、红蓝图像及持续解码。视觉样例使用配套的 Q8_0 mmproj。LLM 评测通过 5 / 5 项。</td></tr>
-                        <tr><th scope="row">Gemma 4 E4B IT · GGUF</th><td>仓库列出的同架构候选兼容模型。公开验证材料中尚缺可回放记录。</td></tr>
+                        <tr><th scope="row">Gemma 4 E2B IT · Q4_0</th><td>桌面文本、便签与计算器、诊断报告、红蓝图像及持续解码。视觉样例使用配套的 Q8_0 mmproj。另有 WSL Docker 工具协议回放；LLM 评测通过 5 / 5 项。</td></tr>
+                        <tr id="candidate-gemma4-e4b"><th scope="row">Gemma 4 E4B IT · GGUF · 候选</th><td>同为 gemma4 架构，尚未完成该模型的文本、工具或图像验收。取得实测记录后加入回放菜单。</td></tr>
+                        <tr><th scope="row">Qwen3 0.6B · ONNX INT4</th><td>WSL Docker 的文本响应、输入输出 token 用量与 SSE 协议验收。ONNX 接口仅提供文本对话。</td></tr>
                         <tr><th scope="row">Gemma 3 270M IT · Q8_0</th><td>桌面和 Android 模拟器的文本与本地工具。桌面包含运算、路由偏差和持续解码未达标的记录。</td></tr>
                         <tr><th scope="row">SmolLM2 135M Instruct · Q4_K_M</th><td>桌面文本冒烟测试。工具参数选择存在不一致，缺少可回放的完整调用轨迹。</td></tr>
                         <tr><th scope="row">SmolVLM 256M Instruct · Q8_0</th><td>桌面红蓝样例，Android 模拟器红蓝样例和导入绿色 PNG。图像问答均使用匹配的 mmproj。</td></tr>

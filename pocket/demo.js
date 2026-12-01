@@ -12,6 +12,8 @@ const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const sample = document.querySelector("#image-sample");
 const metrics = document.querySelector("#metrics");
+const featureCards = document.querySelector("#replay-features");
+const playableModels = replayModels.filter(model => Object.values(model.runs).some(runs => runs.length));
 
 let run = null;
 let step = 0;
@@ -64,6 +66,9 @@ function showRun() {
     noRecord.textContent = model.note || "";
     environmentDetails.textContent = environments[environmentField.value] || "";
     environmentDetails.hidden = !environmentField.value;
+    for (const button of featureCards.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(run?.feature === button.dataset.replayFeature));
+    }
     if (!run) return;
 
     timeline.replaceChildren(...run.steps.map(([title], index) => {
@@ -99,9 +104,44 @@ function selectEnvironment() {
 }
 
 function selectModel() {
-    const names = { desktop: "桌面 Linux", android: "Android 15 模拟器" };
-    setOptions(environmentField, Object.keys(selectedModel().runs).map(id => ({ id, label: names[id] })));
+    const names = { desktop: "桌面 Linux", android: "Android 15 模拟器", wsl: "WSL Docker" };
+    setOptions(environmentField, Object.entries(selectedModel().runs)
+        .filter(([, runs]) => runs.length).map(([id]) => ({ id, label: names[id] || id })));
     selectEnvironment();
+}
+
+function buildFeatureCards() {
+    const records = playableModels.flatMap(model => Object.entries(model.runs).flatMap(([environment, runs]) =>
+        runs.map(entry => ({model, environment, entry}))));
+    featureCards.replaceChildren(...replayFeatures.flatMap(feature => {
+        const matches = records.filter(record => record.entry.feature === feature.id);
+        if (!matches.length) return [];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.replayFeature = feature.id;
+        button.setAttribute("aria-pressed", "false");
+        const title = document.createElement("strong");
+        title.textContent = feature.label;
+        const detail = document.createElement("span");
+        detail.textContent = feature.detail;
+        const count = document.createElement("span");
+        count.className = "replay-feature-count";
+        count.textContent = matches.length + " 条实测记录";
+        button.append(title, detail, count);
+        button.addEventListener("click", () => {
+            const target = matches[0];
+            modelField.value = target.model.id;
+            selectModel();
+            environmentField.value = target.environment;
+            selectEnvironment();
+            scenarioField.value = target.entry.id;
+            showRun();
+            document.querySelector("#frame-title").focus({preventScroll:true});
+            document.querySelector("#replay-controls").scrollIntoView({block:"start"});
+        });
+        return [button];
+    }));
+    featureCards.hidden = false;
 }
 
 modelField.addEventListener("change", selectModel);
@@ -123,6 +163,7 @@ play.addEventListener("click", () => {
     renderStep();
 });
 
-setOptions(modelField, replayModels);
+setOptions(modelField, playableModels);
+buildFeatureCards();
 selectModel();
 document.querySelector("#replay-controls").hidden = false;

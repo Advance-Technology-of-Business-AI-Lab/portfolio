@@ -129,3 +129,26 @@ html:has(.skip-link:focus) .skip-link { z-index: 3; }
 }
 
 .hero .button { border-radius: 999px; }
+
+@font-face {
+    font-family: "Portfolio Replay Noto Sans SC";
+    src: url("./assets/noto-sans-sc-replay.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+#runtime, #models {
+    font-family: "Inter", "Portfolio Replay Noto Sans SC", "Portfolio Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.replay-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; }
+.replay-features button {
+    display: grid; gap: .3rem; min-width: 0; min-height: 100px; padding: .85rem 1rem;
+    border: 1px solid var(--line); border-radius: .7rem; background: var(--paper);
+    color: var(--ink); text-align: left; font: inherit; cursor: pointer;
+}
+.replay-features button:hover { background: #eef3ff; }
+.replay-features button[aria-pressed="true"] { border-color: var(--accent); background: #e6edff; }
+.replay-features span { color: var(--muted); font-size: .9rem; }
+.replay-features .replay-feature-count { color: var(--accent); font-size: .85rem; }
+#replay-controls, #candidate-gemma4-e4b { scroll-margin-top: 5.5rem; }
+@media (max-width: 37rem) { #replay-controls, #candidate-gemma4-e4b { scroll-margin-top: 8rem; } }
