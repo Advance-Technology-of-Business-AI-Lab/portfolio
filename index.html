@@ -11,10 +11,13 @@
     <link rel="stylesheet" href="./lab.css">
     <link rel="stylesheet" href="./advisor.css">
     <link rel="stylesheet" href="./validation.css">
+    <link rel="stylesheet" href="./pocket/docker-advisor.css">
     <script src="./image-preview.js" defer></script>
     <script src="./lab-data.js" defer></script>
     <script src="./lab.js" defer></script>
     <script src="./advisor.js" defer></script>
+    <script src="./pocket/model-estimates.js" defer></script>
+    <script src="./pocket/docker-advisor.js" defer></script>
     <script src="./pocket/replay-data.js" defer></script>
     <script src="./pocket/demo.js" defer></script>
 </head>
@@ -237,7 +240,7 @@
                 <p class="project-type">Android SDK / 桌面 CLI · 端侧推理</p>
                 <h2 id="pocket-title">Pocket Inference Lab</h2>
                 <p>Android SDK 通过 JNI 调用 C++ 运行时，桌面 CLI 共用同一套 Session API。设备通过 llama.cpp 载入本地 GGUF 权重，流式输出文本。图像问答需要视觉模型及与之匹配的 <code>mmproj</code> 投影文件。</p>
-                <div class="section-links"><a class="button" href="#runtime">按模型查看运行回放</a><a class="button" href="#models">模型与场景</a><a class="button" href="#device-advisor">设备推理评估</a></div>
+                <div class="section-links"><a class="button" href="#runtime">按模型查看运行回放</a><a class="button" href="#models">模型与场景</a><a class="button" href="#device-advisor">设备推理评估</a><a class="button" href="#docker-advisor">WSL Docker 模型选型</a></div>
             </header>
             <section class="demo-section advisor" id="device-advisor" aria-labelledby="advisor-title">
                 <header class="project-heading">
@@ -286,6 +289,99 @@
                     <p id="advisor-apply-help" class="demo-note"></p>
                     <p class="demo-note">网页以 8 个 CPU 核、0.25 GiB 系统预留和充足的存储空间为示例。图表是 CPU 单次加载估算。Android 原生面板使用设备检测结果，并把参数应用到当前模式的下一轮推理。</p>
                 </div>
+            </section>
+        <section class="demo-section docker-advisor" id="docker-advisor" aria-labelledby="docker-title">
+            <div class="project-heading">
+                <h3 id="docker-title">WSL Docker 模型选型</h3>
+                <p>输入 WSL 或 Docker 环境的实际可用内存，比较上下文、量化与容器预算。初始 8 GiB 为可调整的示例；公开页面在浏览器内计算。</p>
+            </div>
+            <noscript><p class="no-script">启用 JavaScript 后可估算模型内存并生成部署命令。</p></noscript>
+            <div class="docker-panel" id="docker-panel" hidden>
+                <form id="docker-form">
+                    <div class="docker-fields">
+                        <label>实际可用内存（GiB）
+                            <input id="docker-ram" type="number" min="0" max="1048576" step="any" value="8" required>
+                        </label>
+                        <label>容器内存上限（GiB）
+                            <input id="docker-limit" type="number" min="0.01" max="1048576" step="any" placeholder="可选">
+                        </label>
+                        <label>CPU 推理后端
+                            <select id="docker-backend">
+                                <option value="onnx">ONNX Runtime GenAI</option>
+                                <option value="gguf">llama.cpp (GGUF)</option>
+                            </select>
+                        </label>
+                        <label>权重量化
+                            <select id="docker-quant"></select>
+                        </label>
+                        <label>上下文（输入与输出 token 总量）
+                            <input id="docker-context" type="number" min="128" max="1000000" step="1" value="4096" required>
+                        </label>
+                    </div>
+                    <details class="docker-custom">
+                        <summary>估算自选模型</summary>
+                        <div class="docker-fields">
+                            <label>参数量（十亿）
+                                <input id="docker-params" type="number" min="0.001" max="100000" step="any" placeholder="例如 7">
+                            </label>
+                            <label>完整权重大小（GiB）
+                                <input id="docker-size" type="number" min="0.000001" max="1048576" step="any" placeholder="优先于参数量估算">
+                            </label>
+                            <label>峰值 KV 缓存（KiB/token）
+                                <input id="docker-kv" type="number" min="0" max="65536" step="any">
+                            </label>
+                            <label id="docker-custom-bits" hidden>每个权重的有效位数
+                                <input id="docker-bits" type="number" min="1" max="64" step="any" value="5.5" disabled>
+                            </label>
+                        </div>
+                        <label id="docker-onnx-picker">测量本地 ONNX 导出目录
+                            <input id="docker-onnx-folder" type="file" webkitdirectory>
+                        </label>
+                        <label id="docker-gguf-picker" hidden>测量本地 GGUF 权重
+                            <input id="docker-gguf-files" type="file" accept=".gguf" multiple>
+                        </label>
+                        <p id="docker-file-note">文件仅在浏览器内读取。请选择包含外部权重分片的单个导出目录。</p>
+                        <p id="docker-custom-result" aria-live="polite"></p>
+                        <button class="button" id="docker-plan-own" type="button" disabled>生成自选模型命令</button>
+                    </details>
+                </form>
+                <dl class="docker-metrics" aria-live="polite">
+                    <div><dt>模型可用内存预算</dt><dd id="docker-budget">—</dd></div>
+                    <div><dt>粗估参数量上限</dt><dd id="docker-ceiling">—</dd></div>
+                    <div><dt>能容纳的最大候选</dt><dd id="docker-largest">—</dd></div>
+                </dl>
+                <p id="docker-assumptions" class="docker-note"></p>
+                <p id="docker-recommendation" class="docker-note"></p>
+                <div class="docker-table" id="docker-table" hidden>
+                    <table>
+                        <caption>文本模型候选（预计内存）</caption>
+                        <thead><tr><th scope="col">模型</th><th scope="col">权重</th><th scope="col">预计内存</th><th scope="col">内存余缺</th><th scope="col">部署命令</th></tr></thead>
+                        <tbody id="docker-candidates"></tbody>
+                    </table>
+                </div>
+                <div class="docker-plan" id="docker-plan" hidden>
+                    <h4 id="docker-plan-title" tabindex="-1"></h4>
+                    <p id="docker-plan-note"></p>
+                    <pre><code id="docker-command"></code></pre>
+                    <button class="button" id="docker-copy" type="button">复制命令</button>
+                    <span id="docker-copy-status" role="status"></span>
+                    <a class="text-link" href="#docker-validation">查看验证范围</a>
+                </div>
+                <p class="docker-note">估算覆盖一个 CPU 文本会话。实际峰值内存与速度取决于模型导出、运行时和提示词；模型文件另占磁盘空间。命令需要已有 Pocket 本地工作目录，可在页尾申请源码审阅。</p>
+            </div>
+        </section>
+
+            <section class="demo-section" id="docker-validation" aria-labelledby="docker-validation-title">
+                <h3 id="docker-validation-title">WSL Docker · 本轮验证</h3>
+                <p>2026-12-01 · WSL2 Linux x86_64 · Intel Core i7-14700。内存上限为容器硬限制，验证时关闭 swap。</p>
+                <table class="capability-table coverage-table">
+                    <thead><tr><th scope="col">模型与运行条件</th><th scope="col">实际验证结果</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Qwen3 0.6B · ONNX INT4<br>1,024 token · 2 GiB</th><td>ONNX Runtime GenAI 0.20.0：文本回答算出 4，JSON 与 SSE 返回正常，包含 usage 与结束事件。鉴权、上下文越界和不支持的工具请求均按预期处理。</td></tr>
+                        <tr><th scope="row">Gemma 4 E2B IT · GGUF Q4_0<br>4,096 token · 6,240 MiB</th><td>llama.cpp server-b12888：选择 calculator 计算 17 × 23，宿主回填工具结果后，模型流式回答 391。工具往返使用 Foogle 的 Chat Completions 协议。</td></tr>
+                    </tbody>
+                </table>
+                <p class="demo-note">ONNX 服务提供文本对话，Foogle 的工具探测与 Agent 入口使用 GGUF。本轮验证了 HTTP 工具协议，尚未完成完整 Foogle Web / AgentLoop 验收；其他候选导出、INT8 / FP16 / FP32 兼容性和 Android 真机性能仍待验证。</p>
             </section>
             <section id="runtime" class="demo-section replay" aria-labelledby="replay-title">
                 <h3 id="replay-title">模型运行回放</h3>

@@ -1,0 +1,111 @@
+@font-face {
+    font-family: "Portfolio Docker Noto Sans SC";
+    src: url("../assets/noto-sans-sc-docker.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+.docker-advisor, #docker-validation {
+    font-family: "Inter", "Portfolio Docker Noto Sans SC", "Portfolio Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.docker-advisor {
+    padding-block: clamp(2rem, 6vw, 4rem);
+    border-block-start: 1px solid var(--line);
+}
+.docker-panel {
+    min-width: 0;
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--paper);
+}
+.docker-fields, .docker-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .85rem;
+}
+.docker-panel label {
+    display: grid;
+    align-content: start;
+    gap: .4rem;
+    min-width: 0;
+    color: var(--ink);
+    font-size: .86rem;
+    font-weight: 620;
+}
+.docker-panel input, .docker-panel select {
+    width: 100%;
+    min-height: 2.65rem;
+    min-width: 0;
+    padding: .5rem .65rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    font: inherit;
+}
+.docker-panel input[type="file"] { padding: .5rem; }
+.docker-host {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1rem;
+    margin-block: .85rem 1.25rem;
+}
+.docker-panel p, .docker-note {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.docker-custom {
+    padding: .8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.docker-custom summary { cursor: pointer; font-weight: 650; }
+.docker-custom .docker-fields, .docker-custom label:has(input[type="file"]) { margin-block: .8rem; }
+.docker-custom p + p, .docker-custom button { margin-top: .5rem; }
+.docker-metrics { margin-block: 1.35rem .8rem; }
+.docker-metrics div {
+    display: grid;
+    gap: .4rem;
+    padding: .85rem 1rem;
+    border-radius: 10px;
+    background: #f5f8ff;
+}
+.docker-metrics dt { color: var(--muted); font-size: .82rem; }
+.docker-metrics dd { font-size: 1.2rem; font-weight: 700; }
+.docker-note + .docker-note { margin-top: .35rem; }
+.docker-table { margin-block: 1rem; overflow-x: auto; }
+.docker-table table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.docker-table caption { padding-block: .6rem; text-align: left; font-weight: 650; }
+.docker-table th, .docker-table td {
+    padding: .5rem .7rem;
+    border-block-end: 1px solid var(--line);
+    text-align: left;
+}
+.docker-table th { color: var(--muted); }
+.docker-panel .button:disabled { color: var(--muted); opacity: .65; }
+.docker-plan {
+    margin-block: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #f5f8ff;
+}
+.docker-plan h3 { margin-bottom: .5rem; font-size: 1.15rem; letter-spacing: -.02em; }
+.docker-plan pre {
+    padding: .9rem;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--paper);
+    font: .83rem/1.6 ui-monospace, monospace;
+}
+.docker-plan .text-link, #docker-copy-status { margin-inline-start: .6rem; }
+
+.docker-panel button { min-height: 44px; font: inherit; font-weight: 700; background: var(--paper); cursor: pointer; }
+.docker-panel .button:disabled { cursor: default; }
+.docker-panel dd { margin: 0; }
+.docker-panel :is(input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.docker-plan h4 { margin-block: 0 .5rem; }
