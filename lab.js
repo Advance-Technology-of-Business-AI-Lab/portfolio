@@ -102,6 +102,7 @@
         stepIndex = 0;
         get("evidence").textContent = activeCase.evidence;
         get("summary").textContent = activeCase.summary;
+        get("advisor-link").hidden = activeCase.id !== "budget";
         showArchitecture(activeCase.system);
         buildSteps();
         renderStep();

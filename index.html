@@ -9,9 +9,11 @@
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./demos.css">
     <link rel="stylesheet" href="./lab.css">
+    <link rel="stylesheet" href="./advisor.css">
     <script src="./image-preview.js" defer></script>
     <script src="./lab-data.js" defer></script>
     <script src="./lab.js" defer></script>
+    <script src="./advisor.js" defer></script>
     <script src="./pocket/replay-data.js" defer></script>
     <script src="./pocket/demo.js" defer></script>
 </head>
@@ -67,6 +69,7 @@
                         <h3 id="lab-step"></h3>
                         <p id="lab-description"></p>
                         <pre id="lab-output"></pre>
+                            <p id="lab-advisor-link" hidden><a href="#device-advisor">打开动态参数面板</a></p>
                     </div>
                     <div class="lab-decisions" id="lab-decisions" hidden>
                         <button type="button" class="button button-primary" data-lab-choice="approved">演示批准</button>
@@ -233,8 +236,56 @@
                 <p class="project-type">Android SDK / 桌面 CLI · 端侧推理</p>
                 <h2 id="pocket-title">Pocket Inference Lab</h2>
                 <p>Android SDK 通过 JNI 调用 C++ 运行时，桌面 CLI 共用同一套 Session API。设备通过 llama.cpp 载入本地 GGUF 权重，流式输出文本。图像问答需要视觉模型及与之匹配的 <code>mmproj</code> 投影文件。</p>
-                <div class="section-links"><a class="button" href="#runtime">按模型查看运行回放</a><a class="button" href="#models">模型与场景</a></div>
+                <div class="section-links"><a class="button" href="#runtime">按模型查看运行回放</a><a class="button" href="#models">模型与场景</a><a class="button" href="#device-advisor">设备推理评估</a></div>
             </header>
+            <section class="demo-section advisor" id="device-advisor" aria-labelledby="advisor-title">
+                <header class="project-heading">
+                    <h3 id="advisor-title">设备推理评估 · 动态参数</h3>
+                    <p>切换模型、上下文窗口或模拟可用内存，观察输入与输出预算、KV 缓存和内存余量如何变化。起始值取自 Android 15 模拟器的评估记录。</p>
+                </header>
+                <noscript><p>启用 JavaScript 后可调整参数并查看预算。</p></noscript>
+                <div class="detail-card advisor-workspace" id="advisor-ui" hidden>
+                    <div class="advisor-controls">
+                        <label>场景<select id="advisor-mode"><option value="text">文本 / 工具</option><option value="image">图像问答</option></select></label>
+                        <label>模型<select id="advisor-model"></select></label>
+                        <label>上下文窗口<select id="advisor-window"></select></label>
+                        <label>热状态<select id="advisor-thermal"><option value="0">正常</option><option value="2">偏热</option><option value="3">过热</option></select></label>
+                        <label>模型状态<select id="advisor-source"><option value="preset">下载前预览</option><option value="imported">已导入（模拟）</option></select></label>
+                        <label for="advisor-ram">模拟可用内存 <output id="advisor-ram-value" for="advisor-ram"></output><input id="advisor-ram" type="range" min="0.5" max="12" step="0.05" value="2.85"></label>
+                    </div>
+                    <div class="advisor-results">
+                        <div class="advisor-chart">
+                            <h4>上下文预算</h4>
+                            <div class="advisor-bar" id="advisor-context-bar" role="img"></div>
+                            <dl id="advisor-context-values" class="advisor-legend"></dl>
+                            <p id="advisor-training" class="demo-note"></p>
+                        </div>
+                        <div class="advisor-chart">
+                            <h4>内存预算</h4>
+                            <div class="advisor-bar" id="advisor-memory-bar" role="img"></div>
+                            <dl id="advisor-memory-values" class="advisor-legend"></dl>
+                            <p id="advisor-memory-summary" class="advisor-summary" role="status"></p>
+                        </div>
+                    </div>
+                    <div class="advisor-settings">
+                        <div>
+                            <h4>建议参数</h4>
+                            <p id="advisor-recommendation"></p>
+                        </div>
+                        <div>
+                            <h4>已应用到演示的参数</h4>
+                            <p id="advisor-applied" role="status"></p>
+                        </div>
+                    </div>
+                    <div class="advisor-actions">
+                        <button type="button" class="button" id="advisor-suggest">使用建议窗口</button>
+                        <button type="button" class="button button-primary" id="advisor-apply">应用参数到演示</button>
+                        <button type="button" class="button" id="advisor-reset">恢复样例</button>
+                    </div>
+                    <p id="advisor-apply-help" class="demo-note"></p>
+                    <p class="demo-note">网页以 8 个 CPU 核、0.25 GiB 系统预留和充足的存储空间为示例。图表是 CPU 单次加载估算。Android 原生面板使用设备检测结果，并把参数应用到当前模式的下一轮推理。</p>
+                </div>
+            </section>
             <section id="runtime" class="demo-section replay" aria-labelledby="replay-title">
                 <h3 id="replay-title">模型运行回放</h3>
                 <noscript><p>启用 JavaScript 后可切换样例和播放步骤。</p></noscript>

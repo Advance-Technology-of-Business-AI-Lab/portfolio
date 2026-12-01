@@ -1,0 +1,41 @@
+.advisor [hidden] { display: none !important; }
+.advisor-workspace { display: grid; gap: 1.05rem; }
+.advisor-controls, .advisor-results, .advisor-settings { display: grid; gap: .8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.advisor-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.advisor-controls label { display: grid; gap: .28rem; align-content: start; color: var(--ink); font-weight: 700; }
+.advisor-controls select {
+    width: 100%; min-height: 44px; padding: .4rem .55rem; border: 1px solid #8a9ab7;
+    border-radius: .55rem; color: var(--ink); background: #f5f8ff; font: inherit; font-weight: 500;
+}
+.advisor-controls input { width: 100%; min-height: 30px; accent-color: var(--accent); }
+.advisor-controls output { font-weight: 700; color: var(--accent); }
+.advisor-chart, .advisor-settings > div {
+    min-width: 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; background: #f5f8ff;
+}
+.advisor-chart h4, .advisor-settings h4 { margin: 0 0 .45rem; }
+.advisor-bar {
+    display: flex; min-width: 0; height: 1.15rem; overflow: hidden;
+    border-radius: .38rem; background: #e3e9f8; margin-block: .45rem .7rem;
+}
+.advisor-bar span { flex: 0 0 auto; }
+.advisor-files { background: #739af0; }
+.advisor-cache { background: #6853b8; }
+.advisor-runtime { background: #79ac9b; }
+.advisor-system { background: #d9a764; }
+.advisor-spare { background: #e3e9f8; }
+.advisor-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin: 0; }
+.advisor-legend div { display: grid; gap: .1rem; color: var(--muted); }
+.advisor-legend dt { display: flex; align-items: center; gap: .35rem; font-size: .92rem; }
+.advisor-legend dd { margin: 0 0 0 .9rem; font-weight: 700; }
+.advisor-swatch { width: .6rem; height: .6rem; flex: 0 0 auto; border-radius: .2rem; }
+.advisor-summary { font-weight: 700; }
+.advisor .advisor-summary[data-state="shortage"] { color: #a63b18; }
+.advisor .advisor-summary[data-state="fit"] { color: #19503e; }
+.advisor-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.advisor-actions button { min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
+.advisor-actions button:disabled { opacity: .5; cursor: default; }
+.advisor-workspace > p { margin: 0; }
+@media (max-width: 48rem) { .advisor-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) {
+    .advisor-controls, .advisor-results, .advisor-settings { grid-template-columns: 1fr; }
+}
