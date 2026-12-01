@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./demos.css">
     <link rel="stylesheet" href="./lab.css">
     <link rel="stylesheet" href="./advisor.css">
+    <link rel="stylesheet" href="./validation.css">
     <script src="./image-preview.js" defer></script>
     <script src="./lab-data.js" defer></script>
     <script src="./lab.js" defer></script>
@@ -372,30 +373,73 @@
                     <figcaption><strong>Android 图像问答</strong><span>展示本地图像输入、模型回复和指标。验证数据见下方环境说明。</span></figcaption>
                 </figure>
             </div>
-            <div class="validation">
-                <h3>离线验证结果</h3>
+            <section class="validation validation-charts" id="offline-validation" aria-labelledby="offline-validation-title">
+                <h3 id="offline-validation-title">离线验证结果</h3>
+                <p>横条表示从开始推理到首段输出的时间。桌面与模拟器分别使用 0–3 s 和 0–9 s 的时间范围。</p>
                 <div class="validation-grid">
-                    <div class="detail-card">
-                        <h4>桌面 Linux · Gemma 4 E2B IT Q4_0</h4>
-                        <p>Intel Core i7-14700，4 个 CPU 线程，2,048-token 上下文，桌面样本。</p>
-                        <dl class="measurements">
-                            <div><dt>文本首段输出</dt><dd>182 ms</dd></div>
+                    <figure class="detail-card validation-chart" aria-labelledby="validation-desktop-title">
+                        <h4 id="validation-desktop-title">桌面 Linux · Gemma 4 E2B IT Q4_0</h4>
+                        <p>Intel Core i7-14700 · 4 个 CPU 线程 · 2,048 token 上下文</p>
+                        <dl class="validation-chart-data" aria-label="桌面首段输出时间">
+                            <div class="validation-chart-row">
+                                <dt>文本问答</dt><dd>182 ms</dd>
+                                <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-text" style="--bar-width:6.0667%"></span></dd>
+                            </div>
+                            <div class="validation-chart-row">
+                                <dt>本地工具调用</dt><dd>2.36 s</dd>
+                                <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-tool" style="--bar-width:78.6667%"><span class="validation-chart-routing" style="--route-width:83.4746%"></span></span></dd>
+                            </div>
+                            <div class="validation-chart-row">
+                                <dt>图像问答</dt><dd>1.89 s</dd>
+                                <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-image" style="--bar-width:63%"></span></dd>
+                            </div>
+                        </dl>
+                        <div class="validation-chart-axis" aria-hidden="true"><span>0</span><span>1 s</span><span>2 s</span><span>3 s</span></div>
+                        <dl class="validation-kpis">
                             <div><dt>持续解码速度</dt><dd>18.5 tok/s</dd></div>
                             <div><dt>LLM 评测通过</dt><dd>5 / 5</dd></div>
                         </dl>
-                    </div>
-                    <div class="detail-card">
-                        <h4>Android 15 模拟器 · 飞行模式</h4>
-                        <p>x86_64 / API 35，关闭 Wi-Fi 和移动数据。各场景使用记录中的独立样本。</p>
-                        <dl class="measurements">
-                            <div><dt>Gemma 3 文本首段</dt><dd>0.47 s</dd></div>
-                            <div><dt>Gemma 3 工具回答首段</dt><dd>1.90 s</dd></div>
-                            <div><dt>SmolVLM 红 / 蓝图识别</dt><dd>5.85 / 8.67 s</dd></div>
-                        </dl>
-                    </div>
+                        <figcaption>工具用例的 <strong>2.36 s</strong> 包含 <strong>1.97 s</strong> 的工具路由，图中蓝条的起始段对应这部分时间。图像用例使用配套的 Q8_0 mmproj。</figcaption>
+                    </figure>
+                    <figure class="detail-card validation-chart" aria-labelledby="validation-android-title">
+                        <h4 id="validation-android-title">Android 15 模拟器 · 飞行模式</h4>
+                        <p>x86_64 / API 35 · 关闭 Wi-Fi 和移动数据</p>
+                        <div class="validation-chart-group">
+                            <h5>Gemma 3 270M IT · Q8_0</h5>
+                            <dl class="validation-chart-data" aria-label="Android 文本和工具首段输出时间">
+                                <div class="validation-chart-row">
+                                    <dt>文本问答</dt><dd>0.47 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-text" style="--bar-width:5.2222%"></span></dd>
+                                </div>
+                                <div class="validation-chart-row">
+                                    <dt>本地工具调用</dt><dd>1.90 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-tool" style="--bar-width:21.1111%"></span></dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="validation-chart-group">
+                            <h5>SmolVLM 256M Instruct · Q8_0</h5>
+                            <dl class="validation-chart-data" aria-label="Android 图像问答首段输出时间">
+                                <div class="validation-chart-row">
+                                    <dt>红色样例</dt><dd>5.85 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-red" style="--bar-width:65%"></span></dd>
+                                </div>
+                                <div class="validation-chart-row">
+                                    <dt>蓝色样例</dt><dd>8.67 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-blue" style="--bar-width:96.3333%"></span></dd>
+                                </div>
+                                <div class="validation-chart-row">
+                                    <dt>导入绿色 PNG</dt><dd>8.79 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-green" style="--bar-width:97.6667%"></span></dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="validation-chart-axis" aria-hidden="true"><span>0</span><span>3 s</span><span>6 s</span><span>9 s</span></div>
+                        <figcaption>纯文本答出 Paris，工具用例调用 <code>lookup_note</code>，图像用例分别答出 Red、Blue 和 Green。</figcaption>
+                    </figure>
                 </div>
-                <p>这些数值来自桌面和模拟器测试。真机的持续性能、内存与发热仍需用目标设备验证。</p>
-            </div>
+                <p>这些是各环境的单次样本。真机的持续性能、内存和发热仍需用目标设备验证。<a href="#runtime">按模型查看回放</a></p>
+            </section>
         </section>
 
 

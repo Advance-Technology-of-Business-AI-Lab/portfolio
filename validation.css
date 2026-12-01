@@ -1,0 +1,141 @@
+.validation-charts {
+    scroll-margin-top: 1.5rem;
+}
+
+.validation-chart {
+    display: grid;
+    align-content: start;
+    gap: .7rem;
+    min-width: 0;
+    margin: 0;
+}
+
+.validation-chart > p {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.validation-chart-data, .validation-kpis {
+    margin: 0;
+}
+
+.validation-chart-data {
+    display: grid;
+    gap: .65rem;
+}
+
+.validation-chart-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .2rem .55rem;
+}
+
+.validation-chart-row dt {
+    font-size: .92rem;
+}
+
+.validation-chart-row dd,
+.validation-kpis dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.validation-chart-track {
+    grid-column: 1 / -1;
+    height: .65rem;
+    overflow: hidden;
+    border-radius: .35rem;
+    background: repeating-linear-gradient(
+        to right,
+        #eaf0ff 0,
+        #eaf0ff calc(33.333% - 1px),
+        #d0dbf2 calc(33.333% - 1px),
+        #d0dbf2 33.333%
+    );
+}
+
+.validation-chart-fill {
+    display: block;
+    width: var(--bar-width);
+    height: 100%;
+    border-radius: inherit;
+}
+
+.validation-chart-routing {
+    display: block;
+    width: var(--route-width);
+    height: 100%;
+    border-radius: .35rem 0 0 .35rem;
+    background: #183b70;
+}
+
+.validation-tone-text { background: #2a61cc; }
+.validation-tone-tool { background: #658ee3; }
+.validation-tone-image { background: #6c47b5; }
+.validation-tone-red { background: #c24147; }
+.validation-tone-blue { background: #2a61cc; }
+.validation-tone-green { background: #25734e; }
+
+.validation-chart-axis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 0;
+    justify-items: center;
+    margin-top: -.45rem;
+    color: var(--muted);
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.validation-chart-axis span {
+    justify-self: start;
+    transform: translateX(-50%);
+}
+
+.validation-chart-axis span:first-child {
+    transform: none;
+}
+
+.validation-chart-axis span:last-child {
+    transform: translateX(-100%);
+}
+
+.validation-chart-group h5 {
+    margin: 0 0 .3rem;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.validation-chart figcaption {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.validation-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+    gap: .55rem;
+}
+
+.validation-kpis > div {
+    padding: .45rem .65rem;
+    border-radius: .5rem;
+    background: #edf3ff;
+}
+
+.validation-kpis dt {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.validation-charts > p:last-child {
+    margin-top: .75rem;
+}
+
+.validation-charts > p:last-child a {
+    display: inline-block;
+    margin-inline-start: .5rem;
+}
