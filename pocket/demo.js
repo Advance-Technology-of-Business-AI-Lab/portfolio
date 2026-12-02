@@ -47,6 +47,10 @@ function renderStep() {
     previous.disabled = step === 0;
     next.disabled = step === run.steps.length - 1;
     play.textContent = timer !== null ? "暂停" : next.disabled ? "重新播放" : "播放";
+    document.getElementById("runtime").dispatchEvent(new CustomEvent("replay:step", {detail: {
+        step, total: run.steps.length, playing: timer !== null,
+        key: [modelField.value, environmentField.value, scenarioField.value].join("/"),
+    }}));
 }
 
 function goTo(index) {

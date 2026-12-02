@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./advisor.css">
     <link rel="stylesheet" href="./validation.css">
     <link rel="stylesheet" href="./pocket/docker-advisor.css">
+    <link rel="stylesheet" href="./pocket/replay-ui.css?v=dual-ui-1">
     <script src="./image-preview.js" defer></script>
     <script src="./lab-data.js" defer></script>
     <script src="./lab.js" defer></script>
@@ -19,7 +20,8 @@
     <script src="./pocket/model-estimates.js" defer></script>
     <script src="./pocket/docker-advisor.js" defer></script>
     <script src="./pocket/replay-data.js?v=replay-features-1" defer></script>
-    <script src="./pocket/demo.js?v=replay-features-1" defer></script>
+    <script src="./pocket/demo.js?v=dual-ui-1" defer></script>
+    <script src="./pocket/replay-ui.js?v=dual-ui-1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -383,11 +385,36 @@
                 </table>
                 <p class="demo-note">ONNX 服务提供文本对话，Foogle 的工具探测与 Agent 入口使用 GGUF。本轮验证了 HTTP 工具协议，尚未完成完整 Foogle Web / AgentLoop 验收；其他候选导出、INT8 / FP16 / FP32 兼容性和 Android 真机性能仍待验证。</p>
             </section>
-            <section id="runtime" class="demo-section replay" aria-labelledby="replay-title">
-                <h3 id="replay-title">模型运行回放</h3>
-                <p>选择一个功能，直接展开对应模型、运行环境与实测步骤。网页回放已有记录。</p>
-                <div id="replay-features" class="replay-features" role="group" aria-label="选择要查看的功能" hidden></div>
+            <section id="runtime" class="demo-section replay" aria-labelledby="replay-title" data-ui="aurora" data-motion="off">
+                <div class="replay-atmosphere" aria-hidden="true">
+                    <span class="replay-aura replay-aura-one"></span>
+                    <span class="replay-aura replay-aura-two"></span>
+                    <span class="replay-aura replay-aura-three"></span>
+                    <span class="replay-grid"></span>
+                    <svg class="replay-orbits" viewBox="0 0 600 600" focusable="false">
+                        <circle class="replay-ring-one" cx="300" cy="300" r="220"></circle>
+                        <circle class="replay-ring-two" cx="300" cy="300" r="170"></circle>
+                        <circle class="replay-ring-three" cx="300" cy="300" r="120"></circle>
+                        <circle class="replay-satellite" cx="300" cy="80" r="5"></circle>
+                    </svg>
+                </div>
+                <div class="replay-ui-heading">
+                    <h3 id="replay-title">模型运行回放</h3>
+                    <p>选择一个功能，直接展开对应模型、运行环境与实测步骤。网页回放已有记录。</p>
+                </div>
+                <div class="replay-ui-toolbar" id="replay-ui-controls" hidden>
+                    <div class="replay-ui-versions" role="group" aria-label="选择界面版本">
+                        <button type="button" data-replay-ui="aurora" aria-pressed="true">A · 极光实验室</button>
+                        <button type="button" data-replay-ui="orbit" aria-pressed="false">B · 星轨控制台</button>
+                    </div>
+                    <div class="replay-ui-tools">
+                        <button type="button" id="replay-motion" aria-pressed="true">动态效果：开</button>
+                        <span id="replay-ui-status" role="status"></span>
+                    </div>
+                </div>
                 <noscript><p>启用 JavaScript 后可切换样例和播放步骤。</p></noscript>
+                <div class="replay-ui-workspace">
+                <div id="replay-features" class="replay-features" role="group" aria-label="选择要查看的功能" hidden></div>
                 <div class="detail-card" id="replay-controls" hidden>
                     <div class="replay-selects">
                         <label>模型<select id="model"></select></label>
@@ -403,6 +430,7 @@
                         <div class="replay-step-heading">
                             <h4 id="steps-title">执行步骤</h4><p id="step-count"></p>
                         </div>
+                        <div id="replay-progress" class="replay-progress" role="progressbar" aria-label="回放步骤进度" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><span></span></div>
                         <ol id="steps" class="replay-timeline"></ol>
                         <div id="frame" class="replay-frame" aria-live="polite">
                             <h4 id="frame-title" tabindex="-1"></h4>
@@ -422,6 +450,7 @@
                         <p id="record-note"></p>
                         <p class="demo-note">性能数据仅适用于所选记录。播放间隔用于浏览步骤。</p>
                     </aside>
+                </div>
                 </div>
             </section>
             <section id="models" class="demo-section" aria-labelledby="models-title">
