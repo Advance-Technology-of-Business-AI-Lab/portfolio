@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-page-ui="spatial" data-page-motion="off">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="./advisor.css">
     <link rel="stylesheet" href="./validation.css">
     <link rel="stylesheet" href="./pocket/docker-advisor.css">
-    <link rel="stylesheet" href="./pocket/replay-ui.css?v=dual-ui-1">
+    <link rel="stylesheet" href="./page-effects.css?v=page-motion-1">
     <script src="./image-preview.js" defer></script>
     <script src="./lab-data.js" defer></script>
     <script src="./lab.js" defer></script>
@@ -21,9 +21,10 @@
     <script src="./pocket/docker-advisor.js" defer></script>
     <script src="./pocket/replay-data.js?v=replay-features-1" defer></script>
     <script src="./pocket/demo.js?v=dual-ui-1" defer></script>
-    <script src="./pocket/replay-ui.js?v=dual-ui-1" defer></script>
+    <script src="./page-effects.js?v=page-motion-1" defer></script>
 </head>
 <body>
+    <canvas class="page-effects-canvas" id="page-effects-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="site-header">
         <div class="shell header-inner">
@@ -36,11 +37,28 @@
                 <a href="#architecture">架构图</a>
                 <a href="#review">源码审阅</a>
             </nav>
+            <details class="page-effects-control" id="page-effects-control" hidden>
+                <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10"/></svg>页面动效</summary>
+                <div class="page-effects-panel">
+                    <div class="page-effects-versions" role="group" aria-label="整页动态装饰版本">
+                        <button type="button" data-page-ui="spatial" aria-pressed="true"><strong>A · 立体浮游</strong><span>3D 浮动物件与图片视差</span></button>
+                        <button type="button" data-page-ui="flow" aria-pressed="false"><strong>B · 流光连线</strong><span>粒子连线与流动光迹</span></button>
+                    </div>
+                    <button type="button" id="page-motion" aria-pressed="true">动态效果：开</button>
+                    <p id="page-effects-status" role="status"></p>
+                </div>
+            </details>
         </div>
+        <div class="page-read-progress" id="page-read-progress" hidden role="progressbar" aria-label="页面阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     </header>
 
     <main id="main" class="shell unified-main">
         <section class="hero" aria-labelledby="title">
+            <div class="page-hero-decor" aria-hidden="true">
+                <div class="page-spatial"><div class="page-cube-shadow"></div><div class="page-cube-float"><div class="page-cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+                <span class="page-orbit-ring"></span>
+                <svg class="page-flow-orbit" viewBox="0 0 300 300" focusable="false"><circle cx="150" cy="150" r="118"/><circle cx="150" cy="150" r="82"/><circle class="page-flow-dot" cx="150" cy="32" r="3"/></svg>
+            </div>
             <div class="hero-copy">
                 <h1 id="title">从 AI 工作台<br>到<span>端侧离线推理</span></h1>
                 <p>看 Foogle 如何组织任务、调用工具并展示过程，再用 Pocket Inference Lab 回放设备上的模型运行记录。</p>
@@ -55,6 +73,8 @@
                 </a>
                 <figcaption><strong>Foogle · Google 主题工作台</strong><span>参考布局的本地演示截图。</span></figcaption>
             </figure>
+            <button type="button" class="page-round-action" id="page-hero-open" hidden aria-label="查看首页示例大图" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <a href="#integration" class="page-scroll-cue" aria-label="向下浏览交互演示"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m11 14 5 5 5-5"/></svg></a>
         </section>
 
         <section class="section project-section case-lab" id="integration" aria-labelledby="integration-title">
@@ -385,36 +405,11 @@
                 </table>
                 <p class="demo-note">ONNX 服务提供文本对话，Foogle 的工具探测与 Agent 入口使用 GGUF。本轮验证了 HTTP 工具协议，尚未完成完整 Foogle Web / AgentLoop 验收；其他候选导出、INT8 / FP16 / FP32 兼容性和 Android 真机性能仍待验证。</p>
             </section>
-            <section id="runtime" class="demo-section replay" aria-labelledby="replay-title" data-ui="aurora" data-motion="off">
-                <div class="replay-atmosphere" aria-hidden="true">
-                    <span class="replay-aura replay-aura-one"></span>
-                    <span class="replay-aura replay-aura-two"></span>
-                    <span class="replay-aura replay-aura-three"></span>
-                    <span class="replay-grid"></span>
-                    <svg class="replay-orbits" viewBox="0 0 600 600" focusable="false">
-                        <circle class="replay-ring-one" cx="300" cy="300" r="220"></circle>
-                        <circle class="replay-ring-two" cx="300" cy="300" r="170"></circle>
-                        <circle class="replay-ring-three" cx="300" cy="300" r="120"></circle>
-                        <circle class="replay-satellite" cx="300" cy="80" r="5"></circle>
-                    </svg>
-                </div>
-                <div class="replay-ui-heading">
-                    <h3 id="replay-title">模型运行回放</h3>
-                    <p>选择一个功能，直接展开对应模型、运行环境与实测步骤。网页回放已有记录。</p>
-                </div>
-                <div class="replay-ui-toolbar" id="replay-ui-controls" hidden>
-                    <div class="replay-ui-versions" role="group" aria-label="选择界面版本">
-                        <button type="button" data-replay-ui="aurora" aria-pressed="true">A · 极光实验室</button>
-                        <button type="button" data-replay-ui="orbit" aria-pressed="false">B · 星轨控制台</button>
-                    </div>
-                    <div class="replay-ui-tools">
-                        <button type="button" id="replay-motion" aria-pressed="true">动态效果：开</button>
-                        <span id="replay-ui-status" role="status"></span>
-                    </div>
-                </div>
-                <noscript><p>启用 JavaScript 后可切换样例和播放步骤。</p></noscript>
-                <div class="replay-ui-workspace">
+            <section id="runtime" class="demo-section replay" aria-labelledby="replay-title">
+                <h3 id="replay-title">模型运行回放</h3>
+                <p>选择一个功能，直接展开对应模型、运行环境与实测步骤。网页回放已有记录。</p>
                 <div id="replay-features" class="replay-features" role="group" aria-label="选择要查看的功能" hidden></div>
+                <noscript><p>启用 JavaScript 后可切换样例和播放步骤。</p></noscript>
                 <div class="detail-card" id="replay-controls" hidden>
                     <div class="replay-selects">
                         <label>模型<select id="model"></select></label>
@@ -430,7 +425,6 @@
                         <div class="replay-step-heading">
                             <h4 id="steps-title">执行步骤</h4><p id="step-count"></p>
                         </div>
-                        <div id="replay-progress" class="replay-progress" role="progressbar" aria-label="回放步骤进度" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><span></span></div>
                         <ol id="steps" class="replay-timeline"></ol>
                         <div id="frame" class="replay-frame" aria-live="polite">
                             <h4 id="frame-title" tabindex="-1"></h4>
@@ -450,7 +444,6 @@
                         <p id="record-note"></p>
                         <p class="demo-note">性能数据仅适用于所选记录。播放间隔用于浏览步骤。</p>
                     </aside>
-                </div>
                 </div>
             </section>
             <section id="models" class="demo-section" aria-labelledby="models-title">
@@ -583,6 +576,11 @@
             <a class="button" href="https://github.com/Advance-Technology-of-Business-AI-Lab/portfolio/issues/new?title=%E6%BA%90%E7%A0%81%E5%AE%A1%E9%98%85%E7%94%B3%E8%AF%B7">前往 GitHub 申请</a>
         </div>
     </footer>
+
+    <a href="#integration" id="page-next" hidden class="page-round-action page-next" aria-label="下一节：交互演示">
+        <svg class="page-next-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24"/><circle cx="28" cy="28" r="24"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+    </a>
 
     <dialog class="image-viewer" aria-labelledby="image-viewer-title">
         <div class="image-viewer-window">
