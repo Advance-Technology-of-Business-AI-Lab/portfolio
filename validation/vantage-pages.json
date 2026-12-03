@@ -1,0 +1,28 @@
+{
+  "schema": "portfolio-pages-verification.v1",
+  "verified_at": "2026-12-03T13:58:45.520Z",
+  "routes": [
+    "/portfolio/",
+    "/portfolio/foogle/",
+    "/portfolio/vantage/",
+    "/portfolio/pocket/"
+  ],
+  "checks": {
+    "legacy_hash_and_query_redirects": "passed",
+    "desktop_and_360px": "passed",
+    "single_page_titles_and_resource_loading": "passed",
+    "foogle_task_replay": "passed",
+    "pocket_replay_scenarios": 23,
+    "pocket_replay_steps": "passed",
+    "pocket_calculators": "passed",
+    "vantage_scenarios": 4,
+    "vantage_metrics": 4,
+    "vantage_evidence_and_exclusions": "passed",
+    "vantage_plan_confirmation_and_invalidation": "passed",
+    "synthetic_json_export": "passed",
+    "get_only_requests": "passed",
+    "data_load_failure_and_no_javascript": "passed"
+  },
+  "scope": "Browser-only public interaction and recorded synthetic observations; no real model, device, PA, or Foogle task submission.",
+  "source": "Existing portfolio modules plus allowlisted synthetic Vantage v2.3 regression observations; private application source and original screenshots are excluded."
+}

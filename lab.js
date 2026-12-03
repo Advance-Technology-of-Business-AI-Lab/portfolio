@@ -3,12 +3,15 @@
 (() => {
     const get = id => document.getElementById("lab-" + id);
     const lab = document.querySelector("[data-lab]");
+    if (!lab) return;
+    const cases = lab.dataset.labPage ? labCases.filter(item => item.system === lab.dataset.labPage) : labCases;
+    if (!cases.length) return;
     const caseSelect = get("case");
     const timeline = get("path");
     const position = get("position");
     const decisions = get("decisions");
     const play = get("play");
-    let activeCase = labCases[0];
+    let activeCase = cases[0];
     let stepIndex = 0;
     let outcome = null;
     let timer = null;
@@ -97,7 +100,7 @@
 
     function loadCase() {
         clearPlayback();
-        activeCase = labCases.find(item => item.id === caseSelect.value);
+        activeCase = cases.find(item => item.id === caseSelect.value);
         outcome = null;
         stepIndex = 0;
         get("evidence").textContent = activeCase.evidence;
@@ -108,7 +111,7 @@
         renderStep();
     }
 
-    caseSelect.replaceChildren(...labCases.map(item => new Option(item.label, item.id)));
+    caseSelect.replaceChildren(...cases.map(item => new Option(item.label, item.id)));
     caseSelect.addEventListener("change", loadCase);
     position.addEventListener("input", () => goTo(Number(position.value)));
     get("prev").addEventListener("click", () => goTo(stepIndex - 1));
@@ -141,7 +144,7 @@
     }
 
     function openLinkedCase() {
-        const linked = labCases.find(item => window.location.hash === "#case-" + item.id);
+        const linked = cases.find(item => window.location.hash === "#case-" + item.id);
         if (!linked) return;
         caseSelect.value = linked.id;
         loadCase();

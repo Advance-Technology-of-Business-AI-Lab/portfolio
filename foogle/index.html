@@ -1,16 +1,279 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-page-ui="spatial" data-page-motion="off">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Foogle · AI 工程作品集</title>
+    <meta name="description" content="了解 Foogle 的 Agent 编排、任务审批、调用图与 Web / Android 工作台，操作浏览器中的执行回放。">
+    <meta name="theme-color" content="#f4f6fc">
+    <title>Foogle · Agent 工作台 · AI 工程作品集</title>
     <link rel="stylesheet" href="../styles.css">
-    <script src="../section-link.js" defer></script>
+    <link rel="stylesheet" href="../demos.css">
+    <link rel="stylesheet" href="../lab.css">
+    <link rel="stylesheet" href="../page-effects.css?v=page-motion-1">
+    <link rel="stylesheet" href="../module-pages.css">
+    <script src="../image-preview.js" defer></script>
+    <script src="../lab-data.js" defer></script>
+    <script src="../lab.js" defer></script>
+    <script src="../page-effects.js?v=page-motion-1" defer></script>
 </head>
 <body>
-    <main class="shell section">
-        <h1>Foogle</h1>
-        <p><a href="../index.html#foogle" data-section-link="foogle web android capabilities">在作品集查看</a></p>
+    <canvas class="page-effects-canvas" id="page-effects-canvas" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="../">AI 工程作品集</a>
+            <nav aria-label="项目导航">
+                <a href="../">首页</a>
+                <a href="../foogle/" aria-current="page">Foogle</a>
+                <a href="../vantage/">Vantage</a>
+                <a href="../pocket/">Pocket</a>
+                <a href="#review">源码审阅</a>
+            </nav>
+            <details class="page-effects-control" id="page-effects-control" hidden>
+                <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10"/></svg>页面动效</summary>
+                <div class="page-effects-panel">
+                    <div class="page-effects-versions" role="group" aria-label="整页动态装饰版本">
+                        <button type="button" data-page-ui="spatial" aria-pressed="true"><strong>A · 立体浮游</strong><span>3D 浮动物件与图片视差</span></button>
+                        <button type="button" data-page-ui="flow" aria-pressed="false"><strong>B · 流光连线</strong><span>粒子连线与流动光迹</span></button>
+                    </div>
+                    <button type="button" id="page-motion" aria-pressed="true">动态效果：开</button>
+                    <p id="page-effects-status" role="status"></p>
+                </div>
+            </details>
+        </div>
+        <div class="page-read-progress" id="page-read-progress" hidden role="progressbar" aria-label="页面阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    </header>
+
+    <main id="main" class="shell unified-main">
+        <section class="hero" aria-labelledby="title">
+            <div class="page-hero-decor" aria-hidden="true">
+                <div class="page-spatial"><div class="page-cube-shadow"></div><div class="page-cube-float"><div class="page-cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+                <span class="page-orbit-ring"></span>
+                <svg class="page-flow-orbit" viewBox="0 0 300 300" focusable="false"><circle cx="150" cy="150" r="118"/><circle cx="150" cy="150" r="82"/><circle class="page-flow-dot" cx="150" cy="32" r="3"/></svg>
+            </div>
+            <div class="hero-copy">
+                <p class="project-type">云端 Agent 工作台 · Web / Android</p>
+                <h1 id="title">Foogle<br><span>看见任务如何完成</span></h1>
+                <p>配置模型与工具，发布可复用的 Agent，再通过调用图、任务审批和执行回放查看每一步。</p>
+                <div class="section-links">
+                    <a class="button button-primary" href="#integration">操作执行回放</a>
+                    <a class="button" href="#foogle-views">查看 Web 与 Android</a>
+                </div>
+            </div>
+            <figure class="evidence hero-preview">
+                <a class="figure-preview" href="../assets/foogle-google-reference.jpg" data-image-preview>
+                    <img src="../assets/foogle-google-reference.jpg" alt="Foogle 的 Google 主题首页，蓝紫渐变标题旁是浅蓝、淡紫和浅绿的工作台入口" width="1440" height="900">
+                </a>
+                <figcaption><strong>Foogle · Google 主题工作台</strong><span>参考布局的本地演示截图。</span></figcaption>
+            </figure>
+            <button type="button" class="page-round-action" id="page-hero-open" hidden aria-label="查看首页示例大图" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <a href="#integration" class="page-scroll-cue" aria-label="向下浏览交互演示"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m11 14 5 5 5-5"/></svg></a>
+        </section>
+
+        <section class="section project-section" id="foogle" aria-labelledby="foogle-title">
+            <header class="project-heading">
+                <p class="project-type">Web / Android · Agent 编排与运行追踪</p>
+                <h2 id="foogle-title">Foogle</h2>
+                <p>管理员配置模型、工具和调用预算，再发布 Agent 版本。成员在工作台发起任务、处理工具审批，并通过调用图查看模型、工具、MCP 和插件的参数与结果。</p>
+                <div class="section-links"><a class="button" href="#foogle-views">查看 Web 与 Android</a><a class="button" href="#capabilities">功能对照</a><a class="button" href="../vantage/">体验知衡 Vantage</a></div>
+            </header>
+            <div class="detail-card">
+                <h3>云端任务怎样执行</h3>
+                <ol class="architecture" aria-label="Foogle 任务执行路径">
+                    <li><strong>Web / Android</strong><span>React 共享客户端</span></li>
+                    <li><strong>FastAPI</strong><span>鉴权、提交任务、读取事件</span></li>
+                    <li><strong>PostgreSQL</strong><span>会话、队列、租约与执行事件</span></li>
+                    <li><strong>独立 Worker</strong><span>领取任务并驱动 ADK Runner</span></li>
+                </ol>
+                <p>浏览器关闭后，独立进程可继续执行已领取的任务。重新连接时，界面可通过 SSE 从已读游标续读事件。ADK Runner 按已发布版本调用模型和工具，状态 SDK 将会话状态、事件和平台消息投影写入同一事务。</p>
+            </div>
+            <section class="demo-section" id="foogle-views" aria-labelledby="foogle-views-title">
+                <div class="section-intro" id="web">
+                    <h3 id="foogle-views-title">在 Foogle 里完成一个任务</h3>
+                    <p>这些画面来自本地运行的 Foogle Web，统一使用 Google 主题。截图中的账号、会话和工具数据用于演示。</p>
+                </div>
+                <div class="feature-gallery">
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-workspace.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-workspace.jpg" alt="当前 Google 主题工作台显示已发布 Agent、会话记录和运行中会话" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>工作台</strong><span>进入当前工作区时，可以查看已发布 Agent、会话记录和运行中的任务，再选择 Agent 开始工作。</span></figcaption>
+                    </figure>
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-agents.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-agents.jpg" alt="Google 主题的 Agent 目录及三种模板" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>Agent 目录</strong><span>从工具助手、图工作流与 Agent 团队中选择任务入口，再按名称、用途或能力筛选。</span></figcaption>
+                    </figure>
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-chat.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-chat.jpg" alt="Foogle 会话中显示计算结果 391 和表格" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>会话与任务</strong><span>在一个会话里查看工具结果、任务状态与富文本回复。历史会话可继续、重命名或整理。</span></figcaption>
+                    </figure>
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-loop.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-loop.jpg" alt="Google 主题的 AgentLoop 实验页" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>AgentLoop 执行拆解</strong><span>用交互实验查看模型、工具和反馈怎样串起一轮任务。实际任务也可查看调用详情和回放。</span></figcaption>
+                    </figure>
+                </div>
+                <div class="section-intro secondary-heading"><h3>配置模型与工具</h3><p>先测试模型，再为 Agent 准备可调用的工具和可复用的工作方法。</p></div>
+                <div class="feature-gallery feature-gallery-extensions">
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-playground.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-playground.jpg" alt="Foogle 在线调试页显示模型和参数配置" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>在线模型调试</strong><span>配置临时模型连接，测试文本和工具能力，再检查调试结果。</span></figcaption>
+                    </figure>
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-plugins.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-plugins.jpg" alt="插件中心显示计算器和 GitHub 插件" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>插件中心</strong><span>安装、启停和测试工具插件。本地计算器和 GitHub 只读工具分别配置。</span></figcaption>
+                    </figure>
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-mcp.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-mcp.jpg" alt="MCP 工具目录与可选连接模板" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>MCP 工具</strong><span>从工具模板开始，发现 HTTP 或 SSE 工具，再决定允许 Agent 使用哪些操作。</span></figcaption>
+                    </figure>
+                    <figure class="evidence feature-card">
+                        <a class="figure-preview" href="../assets/foogle-google-skills.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-skills.jpg" alt="Skills 中心显示技能管理界面" width="1440" height="900" loading="lazy">
+                        </a>
+                        <figcaption><strong>Skills 工作方法</strong><span>将可复用的任务说明保存成技能，按需启用或导入、导出 SKILL.md。</span></figcaption>
+                    </figure>
+                </div>
+                <div class="mobile-showcase" id="android">
+                    <figure class="evidence feature-card phone-showcase">
+                        <a class="figure-preview" href="../assets/foogle-google-mobile.jpg" data-image-preview>
+                            <img src="../assets/foogle-google-mobile.jpg" alt="手机浏览器中的 Google 主题 Agent 目录" width="412" height="860" loading="lazy">
+                        </a>
+                        <figcaption><strong>移动 Web · Google 主题</strong><span>同一 Agent 目录在手机宽度下的布局。</span></figcaption>
+                    </figure>
+                    <div class="platform-copy">
+                        <h3>Web 与 Android</h3>
+                        <p>桌面与移动浏览器共享界面和功能。Android 原生应用复用同一客户端与后端，并为触控和系统操作做了适配。</p>
+                        <ul class="native-features">
+                            <li><strong>触屏操作</strong><span>全屏调用详情、双指缩放、系统返回键。</span></li>
+                            <li><strong>系统能力</strong><span>原生剪贴板、系统浏览器和文件选择保存。</span></li>
+                            <li><strong>设备验证</strong><span>安装包的验证范围见下方说明。此处图为移动 Web。</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section class="demo-section" id="capabilities" aria-labelledby="capabilities-title">
+                <details class="capability-details">
+                    <summary id="capabilities-title">查看 Web 与 Android 完整功能对照</summary>
+                    <div class="capability-content">
+                        <p>仓库当前能力清单中的 10 个模块在两端均已开启。下方也列出基础工作台和管理功能，并标明各端的操作差异与验收边界。</p>
+                        <table class="capability-table">
+                            <thead><tr><th scope="col">功能</th><th scope="col">Web</th><th scope="col">Android</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Agent 与会话</th><td>从目录使用工具助手、图工作流或 Agent 团队，浏览会话和任务记录。</td><td>共用已发布 Agent 和账号记录。支持新建、打开和删除会话。</td></tr>
+                                <tr><th scope="row">流式聊天与审批</th><td>流式回复、任务状态、待审批工具、TXT / Markdown 附件与任务产物。</td><td>支持相同任务流程，使用系统文件选择界面。跨端审批仍需专项设备验收。</td></tr>
+                                <tr><th scope="row">富文本消息</th><td>Markdown、公式、代码、表格、引用和脚注。</td><td>表格可横滑，代码用原生剪贴板复制，外链交给系统浏览器。</td></tr>
+                                <tr><th scope="row">会话命名</th><td>手动重命名或请求模型自动命名，历史和侧栏同步。</td><td>同一命名接口。安装包已验证命名、失败重试及系统返回键。</td></tr>
+                                <tr><th scope="row">动态调用图</th><td>模型、工具、MCP、插件节点，支持筛选、布局保存、全屏和单轮详情。</td><td>默认纵向排列，轻点打开全屏节点详情，系统返回键逐层关闭。</td></tr>
+                                <tr><th scope="row">画布操作</th><td>拖动节点、平移、缩放和适应视图。拖动调整显示位置。</td><td>触控拖动、双指缩放、横竖屏与全屏切换，保留布局。</td></tr>
+                                <tr><th scope="row">AgentLoop 拆解与回放</th><td>跟随实时事件，历史回放支持暂停、定位和调速。</td><td>复用回放控件，支持全屏。新增的实时与回放切换仍待新版 APK 复验。</td></tr>
+                                <tr><th scope="row">在线模型调试</th><td>使用临时密钥测试 Gemini、DashScope 或自定义接口，查看流式和工具结果。</td><td>支持同一调试协议，切后台清空临时密钥，键盘避让输入区。</td></tr>
+                                <tr><th scope="row">插件中心</th><td>搜索、安装、更新连接和启停插件，提供 GitHub 只读连接。</td><td>共用账号和插件配置，切后台清除未保存的凭据。</td></tr>
+                                <tr><th scope="row">MCP 中心</th><td>新增连接，发现 HTTP / SSE 工具，逐项授权并查看轨迹。</td><td>共用连接和授权。表单适配触屏，切后台清除未保存的 Token。</td></tr>
+                                <tr><th scope="row">Skills 中心</th><td>创建、编辑、启停和导入导出 SKILL.md。</td><td>从系统文件选择器导入，通过系统保存窗口导出 Markdown。</td></tr>
+                                <tr><th scope="row">Google 登录与绑定</th><td>已配置 OAuth 时可登录或绑定 Google 账号，进入原工作区。</td><td>使用系统账号选择器，需登记签名并配置 HTTPS 后端。真实 Google 授权仍待设备验收。</td></tr>
+                                <tr><th scope="row">管理员工作台</th><td>配置、探测模型连接，设置工具与预算，发布 Agent 版本并查看审计。</td><td>共用管理 API，管理列表适配单列，表单和详情采用全屏布局。</td></tr>
+                                <tr><th scope="row">本地模型与离线问答</th><td>连接 API 所在机器上的模型服务，用于服务器侧 Agent 推理。</td><td>带 Pocket SDK 的离线安装包可导入 GGUF，在设备上进行离线问答。</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="demo-note">功能口径来自 Foogle 的 Web / Android 平台清单和验证记录。界面证据包含协议夹具与 Android 模拟器测试，真实模型验证与设备覆盖按各项记录说明。</p>
+                    </div>
+                </details>
+            </section>
+            <div class="verification-note">
+                <h3>验证范围</h3>
+                <p>仓库记录了 Web 上的真实 DashScope <code>qwen-plus</code> 工具调用闭环，以及 Android 15 模拟器上的安装、真实工具对话和重开后的历史恢复。Web 全栈回归还使用 Mock 模型覆盖确定性流程。物理手机和 iOS 的完整验收仍待完成。</p>
+            </div>
+        </section>
+
+        <section class="section project-section case-lab" id="integration" aria-labelledby="integration-title">
+            <header class="project-heading">
+                <h2 id="integration-title">交互演示与执行回放</h2>
+                <p>选择任务后播放，或直接点开任一步，查看对应输入、工具结果和架构位置。回放按仓库记录重建，交互在浏览器中完成。</p>
+            </header>
+            <noscript><p>启用 JavaScript 后可播放案例。页面下方保留功能截图和项目说明。</p></noscript>
+            <div class="lab-workspace" data-lab data-lab-page="foogle" hidden>
+                <div class="detail-card lab-replay">
+                    <div class="lab-toolbar">
+                        <label for="lab-case">演示场景<select id="lab-case"></select></label>
+                        <div><p class="project-type" id="lab-evidence"></p><p id="lab-summary"></p></div>
+                    </div>
+                    <ol id="lab-path" class="lab-path" aria-label="执行步骤"></ol>
+                    <div class="lab-inspector" aria-live="polite">
+                        <p class="project-type" id="lab-component"></p>
+                        <h3 id="lab-step"></h3>
+                        <p id="lab-description"></p>
+                        <pre id="lab-output"></pre>
+                            <p id="lab-advisor-link" hidden><a href="../pocket/#device-advisor">打开动态参数面板</a></p>
+                    </div>
+                    <div class="lab-decisions" id="lab-decisions" hidden>
+                        <button type="button" class="button button-primary" data-lab-choice="approved">演示批准</button>
+                        <button type="button" class="button" data-lab-choice="rejected">演示拒绝</button>
+                    </div>
+                    <label class="lab-progress" for="lab-position"><span id="lab-counter"></span><input id="lab-position" type="range" min="0" max="0" value="0"></label>
+                    <div class="lab-actions">
+                        <button type="button" class="button" id="lab-prev">上一步</button>
+                        <button type="button" class="button button-primary" id="lab-play">播放</button>
+                        <button type="button" class="button" id="lab-next">下一步</button>
+                        <button type="button" class="button" id="lab-reset">重置</button>
+                    </div>
+                </div>
+                <section class="detail-card lab-architecture" id="architecture" aria-labelledby="lab-architecture-title">
+                    <div class="lab-architecture-heading">
+                        <h3 id="lab-architecture-title">系统架构图</h3>
+                        <div class="lab-systems" aria-label="系统选择">
+                            <button type="button" class="button" data-lab-system="foogle">Foogle</button>
+                        </div>
+                    </div>
+                    <p id="lab-architecture-note"></p>
+                    <ol id="lab-track" class="lab-track" aria-label="主运行链路"></ol>
+                    <p id="lab-fork-label" class="lab-fork-label"></p>
+                    <ul id="lab-fork" class="lab-fork" aria-label="分支组件"></ul>
+                    <div class="lab-architecture-detail" aria-live="polite">
+                        <strong id="lab-node-title"></strong>
+                        <p id="lab-node-description"></p>
+                    </div>
+                </section>
+            </div>
+            <p class="lab-footnote"><a href="../pocket/#runtime">按模型查看 Pocket 回放</a></p>
+        </section>
+
     </main>
+
+    <footer class="site-footer" id="review">
+        <div class="shell footer-inner">
+            <div>
+                <h2>申请源码审阅</h2>
+                <p>在作品集仓库开一个 Issue，注明想看的项目和审阅用途。Issue 会公开显示，提交时请只填写愿意公开的信息。</p>
+            </div>
+            <a class="button" href="https://github.com/Advance-Technology-of-Business-AI-Lab/portfolio/issues/new?title=%E6%BA%90%E7%A0%81%E5%AE%A1%E9%98%85%E7%94%B3%E8%AF%B7">前往 GitHub 申请</a>
+        </div>
+    </footer>
+
+    <a href="#foogle" id="page-next" hidden class="page-round-action page-next" aria-label="下一节：交互演示">
+        <svg class="page-next-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24"/><circle cx="28" cy="28" r="24"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+    </a>
+
+    <dialog class="image-viewer" aria-labelledby="image-viewer-title">
+        <div class="image-viewer-window">
+            <header class="image-viewer-header">
+                <h2 id="image-viewer-title">图片预览</h2>
+                <button class="button" type="button" autofocus>关闭图片</button>
+            </header>
+            <div class="image-viewer-stage"><img alt=""></div>
+        </div>
+    </dialog>
 </body>
 </html>

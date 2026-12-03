@@ -3,6 +3,7 @@
 (() => {
     const root = document.documentElement;
     const control = document.getElementById("page-effects-control");
+    if (!control) return;
     const versions = [...control.querySelectorAll("[data-page-ui]")];
     const motionButton = document.getElementById("page-motion");
     const status = document.getElementById("page-effects-status");
@@ -26,7 +27,7 @@
     const particles = Array.from({length:30}, (_, i) => ({
         x:(i * .61803398875) % 1, y:(i * .41421356237) % 1, depth:.25 + (i % 7) / 10, phase:i * 1.7,
     }));
-    const sections = ['integration','foogle','pocket','review'].map(id => document.getElementById(id));
+    const sections = [...document.querySelectorAll('main > section[id], footer[id]')];
     const next = document.getElementById("page-next");
     const header = document.querySelector(".site-header");
     const pending = new Set();
@@ -101,7 +102,7 @@
         status.textContent = names[version] + " · " + (active() ? "动效运行中" : "静态显示");
         if (!active()) {
             resetImage();
-            document.getElementById('frame').getAnimations?.().forEach(animation=>animation.cancel());
+            document.getElementById('frame')?.getAnimations?.().forEach(animation=>animation.cancel());
             pending.forEach(element => element.classList.remove("page-reveal-pending"));pending.clear();
         }
         persist();start();
@@ -178,8 +179,9 @@
     control.addEventListener('keydown',event => {if (event.key==='Escape') {control.open=false;control.querySelector('summary').focus();}});
     const opener = document.getElementById('page-hero-open');
     const viewer = document.querySelector('.image-viewer');
-    opener.addEventListener('click',() => {returnFocus=true;document.querySelector('.hero-preview [data-image-preview]').click();});
-    viewer.addEventListener('close',() => {if (returnFocus) {returnFocus=false;opener.focus({preventScroll:true});}});
+    const heroImage = document.querySelector('.hero-preview [data-image-preview]');
+    opener?.addEventListener('click',() => {if (heroImage) {returnFocus=true;heroImage.click();}});
+    viewer?.addEventListener('close',() => {if (returnFocus) {returnFocus=false;opener?.focus({preventScroll:true});}});
     if (typeof IntersectionObserver==='function') {
         const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
             if (entry.isIntersecting) {entry.target.classList.remove('page-reveal-pending');pending.delete(entry.target);reveal.unobserve(entry.target);}
@@ -190,12 +192,13 @@
             if (active() && element.getBoundingClientRect().top>innerHeight) {element.classList.add('page-reveal-pending');pending.add(element);}
             reveal.observe(element);
         });
-        new IntersectionObserver(entries => {
+        const hero = document.querySelector('.hero');
+        if (hero) new IntersectionObserver(entries => {
             heroVisible=entries[0].isIntersecting;
             document.querySelectorAll('.page-hero-decor *').forEach(element => element.style.animationPlayState = document.hidden || !heroVisible ? 'paused' : '');
-        }).observe(document.querySelector('.hero'));
+        }).observe(hero);
     }
-    document.getElementById('runtime').addEventListener('replay:step',() => {
+    document.getElementById('runtime')?.addEventListener('replay:step',() => {
         reading();const frame=document.getElementById('frame');
         if (active() && typeof frame.animate==='function') {
             frame.getAnimations().forEach(animation=>animation.cancel());
@@ -203,5 +206,5 @@
         }
     });
     if (!ctx) canvas.hidden=true;
-    control.hidden=false;opener.hidden=false;next.hidden=false;document.getElementById('page-read-progress').hidden=false;apply();resize();
+    control.hidden=false;if (opener && heroImage) opener.hidden=false;next.hidden=false;document.getElementById('page-read-progress').hidden=false;apply();resize();
 })();

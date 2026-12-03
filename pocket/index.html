@@ -1,16 +1,410 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-page-ui="spatial" data-page-motion="off">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pocket Inference Lab · AI 工程作品集</title>
+    <meta name="description" content="回放 Pocket 的文本、本地工具与图像问答验证记录，并操作设备参数评估和 Docker 模型选型。">
+    <meta name="theme-color" content="#f4f6fc">
+    <title>Pocket Inference Lab · 端侧离线推理 · AI 工程作品集</title>
     <link rel="stylesheet" href="../styles.css">
-    <script src="../section-link.js" defer></script>
+    <link rel="stylesheet" href="../demos.css?v=replay-features-1">
+    <link rel="stylesheet" href="../advisor.css">
+    <link rel="stylesheet" href="../validation.css">
+    <link rel="stylesheet" href="../pocket/docker-advisor.css">
+    <link rel="stylesheet" href="../page-effects.css?v=page-motion-1">
+    <link rel="stylesheet" href="../module-pages.css">
+    <script src="../image-preview.js" defer></script>
+    <script src="../advisor.js" defer></script>
+    <script src="../pocket/model-estimates.js" defer></script>
+    <script src="../pocket/docker-advisor.js" defer></script>
+    <script src="../pocket/replay-data.js?v=replay-features-1" defer></script>
+    <script src="../pocket/demo.js?v=dual-ui-1" defer></script>
+    <script src="../page-effects.js?v=page-motion-1" defer></script>
 </head>
 <body>
-    <main class="shell section">
-        <h1>Pocket Inference Lab</h1>
-        <p><a href="../index.html#runtime" data-section-link="runtime models device-advisor docker-advisor docker-validation">在作品集查看</a></p>
-    </main>
+    <canvas class="page-effects-canvas" id="page-effects-canvas" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="../">AI 工程作品集</a>
+            <nav aria-label="项目导航">
+                <a href="../">首页</a>
+                <a href="../foogle/">Foogle</a>
+                <a href="../vantage/">Vantage</a>
+                <a href="../pocket/" aria-current="page">Pocket</a>
+                <a href="#review">源码审阅</a>
+            </nav>
+            <details class="page-effects-control" id="page-effects-control" hidden>
+                <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10"/></svg>页面动效</summary>
+                <div class="page-effects-panel">
+                    <div class="page-effects-versions" role="group" aria-label="整页动态装饰版本">
+                        <button type="button" data-page-ui="spatial" aria-pressed="true"><strong>A · 立体浮游</strong><span>3D 浮动物件与图片视差</span></button>
+                        <button type="button" data-page-ui="flow" aria-pressed="false"><strong>B · 流光连线</strong><span>粒子连线与流动光迹</span></button>
+                    </div>
+                    <button type="button" id="page-motion" aria-pressed="true">动态效果：开</button>
+                    <p id="page-effects-status" role="status"></p>
+                </div>
+            </details>
+        </div>
+        <div class="page-read-progress" id="page-read-progress" hidden role="progressbar" aria-label="页面阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    </header>
+
+    <main id="main" class="shell unified-main">
+        <section class="hero" aria-labelledby="title">
+            <div class="page-hero-decor" aria-hidden="true">
+                <div class="page-spatial"><div class="page-cube-shadow"></div><div class="page-cube-float"><div class="page-cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+                <span class="page-orbit-ring"></span>
+                <svg class="page-flow-orbit" viewBox="0 0 300 300" focusable="false"><circle cx="150" cy="150" r="118"/><circle cx="150" cy="150" r="82"/><circle class="page-flow-dot" cx="150" cy="32" r="3"/></svg>
+            </div>
+            <div class="hero-copy">
+                <p class="project-type">Android SDK / 桌面 CLI · 本地推理运行时</p>
+                <h1 id="title">Pocket Inference Lab<br><span>把模型留在设备上</span></h1>
+                <p>回放文本生成、本地工具与图像问答的实际验证记录；调整上下文与内存，观察端侧部署预算。</p>
+                <div class="section-links">
+                    <a class="button button-primary" href="#runtime">操作模型回放</a>
+                    <a class="button" href="#device-advisor">设备推理评估</a>
+                </div>
+            </div>
+            <figure class="evidence hero-preview">
+                <a class="figure-preview" href="../assets/pocket-offline-flow.png" data-image-preview>
+                    <img src="../assets/pocket-offline-flow.png" alt="Pocket 本地推理流程：Android 和桌面入口共用 C++ Session，执行文本、工具与图像问答" width="1560" height="1286">
+                </a>
+                <figcaption><strong>Pocket · 本地执行链路</strong><span>输入、模型与工具都在宿主运行时中衔接。</span></figcaption>
+            </figure>
+            <button type="button" class="page-round-action" id="page-hero-open" hidden aria-label="查看首页示例大图" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <a href="#runtime" class="page-scroll-cue" aria-label="向下浏览模型回放"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m11 14 5 5 5-5"/></svg></a>
+        </section>
+
+        <section class="section project-section" id="pocket" aria-labelledby="pocket-title">
+            <header class="project-heading">
+                <p class="project-type">Android SDK / 桌面 CLI · 端侧推理</p>
+                <h2 id="pocket-title">Pocket Inference Lab</h2>
+                <p>Android SDK 通过 JNI 调用 C++ 运行时，桌面 CLI 共用同一套 Session API。设备通过 llama.cpp 载入本地 GGUF 权重，流式输出文本。图像问答需要视觉模型及与之匹配的 <code>mmproj</code> 投影文件。</p>
+                <div class="section-links"><a class="button" href="#runtime">按模型查看运行回放</a><a class="button" href="#models">模型与场景</a><a class="button" href="#device-advisor">设备推理评估</a><a class="button" href="#docker-advisor">WSL Docker 模型选型</a></div>
+            </header>
+            <section class="demo-section advisor" id="device-advisor" aria-labelledby="advisor-title">
+                <header class="project-heading">
+                    <h3 id="advisor-title">设备推理评估 · 动态参数</h3>
+                    <p>切换模型、上下文窗口或模拟可用内存，观察输入与输出预算、KV 缓存和内存余量如何变化。起始值取自 Android 15 模拟器的评估记录。</p>
+                </header>
+                <noscript><p>启用 JavaScript 后可调整参数并查看预算。</p></noscript>
+                <div class="detail-card advisor-workspace" id="advisor-ui" hidden>
+                    <div class="advisor-controls">
+                        <label>场景<select id="advisor-mode"><option value="text">文本 / 工具</option><option value="image">图像问答</option></select></label>
+                        <label>模型<select id="advisor-model"></select></label>
+                        <label>上下文窗口<select id="advisor-window"></select></label>
+                        <label>热状态<select id="advisor-thermal"><option value="0">正常</option><option value="2">偏热</option><option value="3">过热</option></select></label>
+                        <label>模型状态<select id="advisor-source"><option value="preset">下载前预览</option><option value="imported">已导入（模拟）</option></select></label>
+                        <label for="advisor-ram">模拟可用内存 <output id="advisor-ram-value" for="advisor-ram"></output><input id="advisor-ram" type="range" min="0.5" max="12" step="0.05" value="2.85"></label>
+                    </div>
+                    <div class="advisor-results">
+                        <div class="advisor-chart">
+                            <h4>上下文预算</h4>
+                            <div class="advisor-bar" id="advisor-context-bar" role="img"></div>
+                            <dl id="advisor-context-values" class="advisor-legend"></dl>
+                            <p id="advisor-training" class="demo-note"></p>
+                        </div>
+                        <div class="advisor-chart">
+                            <h4>内存预算</h4>
+                            <div class="advisor-bar" id="advisor-memory-bar" role="img"></div>
+                            <dl id="advisor-memory-values" class="advisor-legend"></dl>
+                            <p id="advisor-memory-summary" class="advisor-summary" role="status"></p>
+                        </div>
+                    </div>
+                    <div class="advisor-settings">
+                        <div>
+                            <h4>建议参数</h4>
+                            <p id="advisor-recommendation"></p>
+                        </div>
+                        <div>
+                            <h4>已应用到演示的参数</h4>
+                            <p id="advisor-applied" role="status"></p>
+                        </div>
+                    </div>
+                    <div class="advisor-actions">
+                        <button type="button" class="button" id="advisor-suggest">使用建议窗口</button>
+                        <button type="button" class="button button-primary" id="advisor-apply">应用参数到演示</button>
+                        <button type="button" class="button" id="advisor-reset">恢复样例</button>
+                    </div>
+                    <p id="advisor-apply-help" class="demo-note"></p>
+                    <p class="demo-note">网页以 8 个 CPU 核、0.25 GiB 系统预留和充足的存储空间为示例。图表是 CPU 单次加载估算。Android 原生面板使用设备检测结果，并把参数应用到当前模式的下一轮推理。</p>
+                </div>
+            </section>
+        <section class="demo-section docker-advisor" id="docker-advisor" aria-labelledby="docker-title">
+            <div class="project-heading">
+                <h3 id="docker-title">WSL Docker 模型选型</h3>
+                <p>输入 WSL 或 Docker 环境的实际可用内存，比较上下文、量化与容器预算。初始 8 GiB 为可调整的示例；公开页面在浏览器内计算。</p>
+            </div>
+            <noscript><p class="no-script">启用 JavaScript 后可估算模型内存并生成部署命令。</p></noscript>
+            <div class="docker-panel" id="docker-panel" hidden>
+                <form id="docker-form">
+                    <div class="docker-fields">
+                        <label>实际可用内存（GiB）
+                            <input id="docker-ram" type="number" min="0" max="1048576" step="any" value="8" required>
+                        </label>
+                        <label>容器内存上限（GiB）
+                            <input id="docker-limit" type="number" min="0.01" max="1048576" step="any" placeholder="可选">
+                        </label>
+                        <label>CPU 推理后端
+                            <select id="docker-backend">
+                                <option value="onnx">ONNX Runtime GenAI</option>
+                                <option value="gguf">llama.cpp (GGUF)</option>
+                            </select>
+                        </label>
+                        <label>权重量化
+                            <select id="docker-quant"></select>
+                        </label>
+                        <label>上下文（输入与输出 token 总量）
+                            <input id="docker-context" type="number" min="128" max="1000000" step="1" value="4096" required>
+                        </label>
+                    </div>
+                    <details class="docker-custom">
+                        <summary>估算自选模型</summary>
+                        <div class="docker-fields">
+                            <label>参数量（十亿）
+                                <input id="docker-params" type="number" min="0.001" max="100000" step="any" placeholder="例如 7">
+                            </label>
+                            <label>完整权重大小（GiB）
+                                <input id="docker-size" type="number" min="0.000001" max="1048576" step="any" placeholder="优先于参数量估算">
+                            </label>
+                            <label>峰值 KV 缓存（KiB/token）
+                                <input id="docker-kv" type="number" min="0" max="65536" step="any">
+                            </label>
+                            <label id="docker-custom-bits" hidden>每个权重的有效位数
+                                <input id="docker-bits" type="number" min="1" max="64" step="any" value="5.5" disabled>
+                            </label>
+                        </div>
+                        <label id="docker-onnx-picker">测量本地 ONNX 导出目录
+                            <input id="docker-onnx-folder" type="file" webkitdirectory>
+                        </label>
+                        <label id="docker-gguf-picker" hidden>测量本地 GGUF 权重
+                            <input id="docker-gguf-files" type="file" accept=".gguf" multiple>
+                        </label>
+                        <p id="docker-file-note">文件仅在浏览器内读取。请选择包含外部权重分片的单个导出目录。</p>
+                        <p id="docker-custom-result" aria-live="polite"></p>
+                        <button class="button" id="docker-plan-own" type="button" disabled>生成自选模型命令</button>
+                    </details>
+                </form>
+                <dl class="docker-metrics" aria-live="polite">
+                    <div><dt>模型可用内存预算</dt><dd id="docker-budget">—</dd></div>
+                    <div><dt>粗估参数量上限</dt><dd id="docker-ceiling">—</dd></div>
+                    <div><dt>能容纳的最大候选</dt><dd id="docker-largest">—</dd></div>
+                </dl>
+                <p id="docker-assumptions" class="docker-note"></p>
+                <p id="docker-recommendation" class="docker-note"></p>
+                <div class="docker-table" id="docker-table" hidden>
+                    <table>
+                        <caption>文本模型候选（预计内存）</caption>
+                        <thead><tr><th scope="col">模型</th><th scope="col">权重</th><th scope="col">预计内存</th><th scope="col">内存余缺</th><th scope="col">部署命令</th></tr></thead>
+                        <tbody id="docker-candidates"></tbody>
+                    </table>
+                </div>
+                <div class="docker-plan" id="docker-plan" hidden>
+                    <h4 id="docker-plan-title" tabindex="-1"></h4>
+                    <p id="docker-plan-note"></p>
+                    <pre><code id="docker-command"></code></pre>
+                    <button class="button" id="docker-copy" type="button">复制命令</button>
+                    <span id="docker-copy-status" role="status"></span>
+                    <a class="text-link" href="#docker-validation">查看验证范围</a>
+                </div>
+                <p class="docker-note">估算覆盖一个 CPU 文本会话。实际峰值内存与速度取决于模型导出、运行时和提示词；模型文件另占磁盘空间。命令需要已有 Pocket 本地工作目录，可在页尾申请源码审阅。</p>
+            </div>
+        </section>
+
+            <section class="demo-section" id="docker-validation" aria-labelledby="docker-validation-title">
+                <h3 id="docker-validation-title">WSL Docker · 本轮验证</h3>
+                <p>2026-12-01 · WSL2 Linux x86_64 · Intel Core i7-14700。内存上限为容器硬限制，验证时关闭 swap。</p>
+                <table class="capability-table coverage-table">
+                    <thead><tr><th scope="col">模型与运行条件</th><th scope="col">实际验证结果</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Qwen3 0.6B · ONNX INT4<br>1,024 token · 2 GiB</th><td>ONNX Runtime GenAI 0.20.0：文本回答算出 4，JSON 与 SSE 返回正常，包含 usage 与结束事件。鉴权、上下文越界和不支持的工具请求均按预期处理。</td></tr>
+                        <tr><th scope="row">Gemma 4 E2B IT · GGUF Q4_0<br>4,096 token · 6,240 MiB</th><td>llama.cpp server-b12888：选择 calculator 计算 17 × 23，宿主回填工具结果后，模型流式回答 391。工具往返使用 Foogle 的 Chat Completions 协议。</td></tr>
+                    </tbody>
+                </table>
+                <p class="demo-note">ONNX 服务提供文本对话，Foogle 的工具探测与 Agent 入口使用 GGUF。本轮验证了 HTTP 工具协议，尚未完成完整 Foogle Web / AgentLoop 验收；其他候选导出、INT8 / FP16 / FP32 兼容性和 Android 真机性能仍待验证。</p>
+            </section>
+            <section id="runtime" class="demo-section replay" aria-labelledby="replay-title">
+                <h3 id="replay-title">模型运行回放</h3>
+                <p>选择一个功能，直接展开对应模型、运行环境与实测步骤。网页回放已有记录。</p>
+                <div id="replay-features" class="replay-features" role="group" aria-label="选择要查看的功能" hidden></div>
+                <noscript><p>启用 JavaScript 后可切换样例和播放步骤。</p></noscript>
+                <div class="detail-card" id="replay-controls" hidden>
+                    <div class="replay-selects">
+                        <label>模型<select id="model"></select></label>
+                        <label>运行环境<select id="environment"></select></label>
+                        <label>测试场景<select id="scenario"></select></label>
+                    </div>
+                    <p id="environment-details"></p>
+                    <p id="no-record" role="status" hidden></p>
+                    <p class="demo-note">回放菜单列出已有实测记录的模型。<a href="#candidate-gemma4-e4b">Gemma 4 E4B 候选模型说明</a></p>
+                </div>
+                <div class="replay-layout" id="run" hidden>
+                    <section class="detail-card replay-steps" aria-labelledby="steps-title">
+                        <div class="replay-step-heading">
+                            <h4 id="steps-title">执行步骤</h4><p id="step-count"></p>
+                        </div>
+                        <ol id="steps" class="replay-timeline"></ol>
+                        <div id="frame" class="replay-frame" aria-live="polite">
+                            <h4 id="frame-title" tabindex="-1"></h4>
+                            <p id="frame-detail"></p>
+                            <div id="image-sample" hidden><span id="sample-color" aria-hidden="true"></span><span id="sample-name"></span></div>
+                            <pre id="trace-output"></pre>
+                        </div>
+                        <div class="replay-actions">
+                            <button type="button" class="button" id="previous">上一步</button>
+                            <button type="button" class="button" id="play">播放</button>
+                            <button type="button" class="button" id="next">下一步</button>
+                        </div>
+                    </section>
+                    <aside class="detail-card replay-metrics" aria-labelledby="metrics-title">
+                        <h4 id="metrics-title">记录指标</h4>
+                        <dl id="metrics" class="measurements"></dl>
+                        <p id="record-note"></p>
+                        <p class="demo-note">性能数据仅适用于所选记录。播放间隔用于浏览步骤。</p>
+                    </aside>
+                </div>
+            </section>
+            <section id="models" class="demo-section" aria-labelledby="models-title">
+                <h3 id="models-title">模型与可回放场景</h3>
+                <table class="capability-table coverage-table">
+                    <thead><tr><th scope="col">模型 / 格式</th><th scope="col">已有验证记录</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Gemma 4 E2B IT · Q4_0</th><td>桌面文本、便签与计算器、诊断报告、红蓝图像及持续解码。视觉样例使用配套的 Q8_0 mmproj。另有 WSL Docker 工具协议回放；LLM 评测通过 5 / 5 项。</td></tr>
+                        <tr id="candidate-gemma4-e4b"><th scope="row">Gemma 4 E4B IT · GGUF · 候选</th><td>同为 gemma4 架构，尚未完成该模型的文本、工具或图像验收。取得实测记录后加入回放菜单。</td></tr>
+                        <tr><th scope="row">Qwen3 0.6B · ONNX INT4</th><td>WSL Docker 的文本响应、输入输出 token 用量与 SSE 协议验收。ONNX 接口仅提供文本对话。</td></tr>
+                        <tr><th scope="row">Gemma 3 270M IT · Q8_0</th><td>桌面和 Android 模拟器的文本与本地工具。桌面包含运算、路由偏差和持续解码未达标的记录。</td></tr>
+                        <tr><th scope="row">SmolLM2 135M Instruct · Q4_K_M</th><td>桌面文本冒烟测试。工具参数选择存在不一致，缺少可回放的完整调用轨迹。</td></tr>
+                        <tr><th scope="row">SmolVLM 256M Instruct · Q8_0</th><td>桌面红蓝样例，Android 模拟器红蓝样例和导入绿色 PNG。图像问答均使用匹配的 mmproj。</td></tr>
+                    </tbody>
+                </table>
+                <p class="demo-note">数据出自 Pocket Inference Lab 的验证记录。Android 结果来自 Android 15 x86_64 模拟器。持续性能和发热的真机数据仍待验证。</p>
+            </section>
+            <figure class="evidence architecture-figure">
+                <a class="figure-preview" href="../assets/pocket-offline-flow.png" data-image-preview>
+                    <img src="../assets/pocket-offline-flow.png" alt="离线推理流程示意图，Android 和桌面入口共用 C++ Session，分别执行纯文本、工具调用与图像问答" width="1560" height="1286" loading="lazy">
+                </a>
+                <figcaption><strong>离线推理流程</strong><span>从宿主应用输入，到设备上执行模型和工具，再到流式输出与指标。</span></figcaption>
+            </figure>
+            <div class="capabilities">
+                <section class="detail-card">
+                    <h3>文本生成</h3>
+                    <p>模型权重已在设备上时，运行时可以在断网状态下生成回复。Android 和桌面入口都能记录首段输出延迟和生成速度。</p>
+                </section>
+                <section class="detail-card">
+                    <h3>本地工具</h3>
+                    <p>模型从已注册工具中提出调用，运行时校验工具名和参数，宿主应用负责权限与执行。工具结果再交给模型生成回答。</p>
+                </section>
+                <section class="detail-card">
+                    <h3>图像问答</h3>
+                    <p>视觉模型和投影文件在本地编码所选图片。验证使用同一个问题识别不同颜色的样例，并检查回答是否随图片变化。</p>
+                </section>
+            </div>
+            <div class="evidence-grid">
+                <figure class="evidence">
+                    <a class="figure-preview figure-phone" href="../assets/pocket-android-tools.png" data-image-preview>
+                        <img src="../assets/pocket-android-tools.png" alt="Android 控制台界面示意，展示飞行模式、lookup_note 调用和 Cedar-Guest 文本结果" width="1236" height="3000" loading="lazy">
+                    </a>
+                    <figcaption><strong>Android 本地工具</strong><span>显示飞行模式、工具轨迹和回答。截图按控制台布局绘制，图中数值为桌面样本。</span></figcaption>
+                </figure>
+                <figure class="evidence">
+                    <a class="figure-preview figure-phone" href="../assets/pocket-android-image.png" data-image-preview>
+                        <img src="../assets/pocket-android-image.png" alt="Android 控制台界面示意，展示选中的本地图像、图像问答回复和运行指标" width="1236" height="3000" loading="lazy">
+                    </a>
+                    <figcaption><strong>Android 图像问答</strong><span>展示本地图像输入、模型回复和指标。验证数据见下方环境说明。</span></figcaption>
+                </figure>
+            </div>
+            <section class="validation validation-charts" id="offline-validation" aria-labelledby="offline-validation-title">
+                <h3 id="offline-validation-title">离线验证结果</h3>
+                <p>横条表示从开始推理到首段输出的时间。桌面与模拟器分别使用 0–3 s 和 0–9 s 的时间范围。</p>
+                <div class="validation-grid">
+                    <figure class="detail-card validation-chart" aria-labelledby="validation-desktop-title">
+                        <h4 id="validation-desktop-title">桌面 Linux · Gemma 4 E2B IT Q4_0</h4>
+                        <p>Intel Core i7-14700 · 4 个 CPU 线程 · 2,048 token 上下文</p>
+                        <dl class="validation-chart-data" aria-label="桌面首段输出时间">
+                            <div class="validation-chart-row">
+                                <dt>文本问答</dt><dd>182 ms</dd>
+                                <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-text" style="--bar-width:6.0667%"></span></dd>
+                            </div>
+                            <div class="validation-chart-row">
+                                <dt>本地工具调用</dt><dd>2.36 s</dd>
+                                <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-tool" style="--bar-width:78.6667%"><span class="validation-chart-routing" style="--route-width:83.4746%"></span></span></dd>
+                            </div>
+                            <div class="validation-chart-row">
+                                <dt>图像问答</dt><dd>1.89 s</dd>
+                                <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-image" style="--bar-width:63%"></span></dd>
+                            </div>
+                        </dl>
+                        <div class="validation-chart-axis" aria-hidden="true"><span>0</span><span>1 s</span><span>2 s</span><span>3 s</span></div>
+                        <dl class="validation-kpis">
+                            <div><dt>持续解码速度</dt><dd>18.5 tok/s</dd></div>
+                            <div><dt>LLM 评测通过</dt><dd>5 / 5</dd></div>
+                        </dl>
+                        <figcaption>工具用例的 <strong>2.36 s</strong> 包含 <strong>1.97 s</strong> 的工具路由，图中蓝条的起始段对应这部分时间。图像用例使用配套的 Q8_0 mmproj。</figcaption>
+                    </figure>
+                    <figure class="detail-card validation-chart" aria-labelledby="validation-android-title">
+                        <h4 id="validation-android-title">Android 15 模拟器 · 飞行模式</h4>
+                        <p>x86_64 / API 35 · 关闭 Wi-Fi 和移动数据</p>
+                        <div class="validation-chart-group">
+                            <h5>Gemma 3 270M IT · Q8_0</h5>
+                            <dl class="validation-chart-data" aria-label="Android 文本和工具首段输出时间">
+                                <div class="validation-chart-row">
+                                    <dt>文本问答</dt><dd>0.47 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-text" style="--bar-width:5.2222%"></span></dd>
+                                </div>
+                                <div class="validation-chart-row">
+                                    <dt>本地工具调用</dt><dd>1.90 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-tool" style="--bar-width:21.1111%"></span></dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="validation-chart-group">
+                            <h5>SmolVLM 256M Instruct · Q8_0</h5>
+                            <dl class="validation-chart-data" aria-label="Android 图像问答首段输出时间">
+                                <div class="validation-chart-row">
+                                    <dt>红色样例</dt><dd>5.85 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-red" style="--bar-width:65%"></span></dd>
+                                </div>
+                                <div class="validation-chart-row">
+                                    <dt>蓝色样例</dt><dd>8.67 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-blue" style="--bar-width:96.3333%"></span></dd>
+                                </div>
+                                <div class="validation-chart-row">
+                                    <dt>导入绿色 PNG</dt><dd>8.79 s</dd>
+                                    <dd class="validation-chart-track" aria-hidden="true"><span class="validation-chart-fill validation-tone-green" style="--bar-width:97.6667%"></span></dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="validation-chart-axis" aria-hidden="true"><span>0</span><span>3 s</span><span>6 s</span><span>9 s</span></div>
+                        <figcaption>纯文本答出 Paris，工具用例调用 <code>lookup_note</code>，图像用例分别答出 Red、Blue 和 Green。</figcaption>
+                    </figure>
+                </div>
+                <p>这些是各环境的单次样本。真机的持续性能、内存和发热仍需用目标设备验证。<a href="#runtime">按模型查看回放</a></p>
+            </section>
+        </section>    </main>
+
+    <footer class="site-footer" id="review">
+        <div class="shell footer-inner">
+            <div>
+                <h2>申请源码审阅</h2>
+                <p>在作品集仓库开一个 Issue，注明想看的项目和审阅用途。Issue 会公开显示，提交时请只填写愿意公开的信息。</p>
+            </div>
+            <a class="button" href="https://github.com/Advance-Technology-of-Business-AI-Lab/portfolio/issues/new?title=%E6%BA%90%E7%A0%81%E5%AE%A1%E9%98%85%E7%94%B3%E8%AF%B7">前往 GitHub 申请</a>
+        </div>
+    </footer>
+
+    <a href="#pocket" id="page-next" hidden class="page-round-action page-next" aria-label="下一节：交互演示">
+        <svg class="page-next-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24"/><circle cx="28" cy="28" r="24"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+    </a>
+
+    <dialog class="image-viewer" aria-labelledby="image-viewer-title">
+        <div class="image-viewer-window">
+            <header class="image-viewer-header">
+                <h2 id="image-viewer-title">图片预览</h2>
+                <button class="button" type="button" autofocus>关闭图片</button>
+            </header>
+            <div class="image-viewer-stage"><img alt=""></div>
+        </div>
+    </dialog>
 </body>
 </html>

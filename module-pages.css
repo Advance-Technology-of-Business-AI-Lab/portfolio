@@ -1,0 +1,23 @@
+@font-face { font-family: "Portfolio Module Noto Sans SC"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/noto-sans-sc-modules.ttf") format("truetype"); }
+:root { font-family: "Inter", "Portfolio Module Noto Sans SC", "Portfolio Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+.site-header nav a[aria-current="page"] { color: var(--accent); font-weight: 750; text-decoration: underline; text-underline-offset: .4em; }
+.module-breadcrumb { margin-top: 1.6rem; color: var(--muted); font-size: .95rem; }
+.module-breadcrumb a { text-underline-offset: .2em; }
+.module-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
+.module-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--paper); }
+.module-card-copy { display: grid; gap: .8rem; padding: 1.4rem; flex: 1; }
+.module-card h3 { font-size: 1.5rem; line-height: 1.3; }
+.module-card p { color: var(--muted); }
+.module-card .button { align-self: end; }
+.module-card-art { height: 12rem; padding: 1rem; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg,#e7efff,#f1ecfb); }
+.module-card-art img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: .6rem; }
+.module-card-art svg { width: 100%; height: 100%; }
+.module-card-art.vantage-art { background: linear-gradient(135deg,#f2efff,#e6f4f0); }
+.module-card-art.pocket-art { background: linear-gradient(135deg,#e8f4f1,#e9efff); }
+.module-card .module-tag { color: var(--accent); font-size: .9rem; font-weight: 700; }
+.module-note { padding: 1.4rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; color: var(--muted); }
+.module-note p + p { margin-top: .75rem; }
+.module-jumps { display: flex; flex-wrap: wrap; gap: .65rem; }
+button, input, select, textarea { font: inherit; }
+@media (max-width: 56rem) { .module-cards { grid-template-columns: 1fr; } .module-card { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); } .module-card-art { height: 100%; min-height: 13rem; } }
+@media (max-width: 37rem) { .module-card { display: flex; } .module-card-art { height: 11rem; min-height: 0; } .site-header nav { gap: .5rem 1rem; } .module-card-copy { padding: 1.15rem; } }

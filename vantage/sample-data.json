@@ -1,0 +1,3894 @@
+{
+  "schema": "vantage-public-samples.v1",
+  "synthetic": true,
+  "snapshot_date": "2026-12-02",
+  "provenance": "Vantage v2.3 已保存的 JavaScript/Python 算法一致性回归样本，公开允许字段摘录；不含真人数据。",
+  "interaction": "本公开页交互独立编写，候选计划仅在当前页内模拟，不调用原始业务脚本、模型或服务。",
+  "scenarios": [
+    {
+      "id": "regular",
+      "label": "常规样本",
+      "description": "查看完整窗口中的近期与历史统计。",
+      "period_end": "2026-12-02",
+      "requested_days": 35,
+      "quality": {
+        "input": 232,
+        "accepted": 232,
+        "excluded": 0,
+        "issues": []
+      },
+      "features": [
+        {
+          "metric": "hrv_rmssd",
+          "unit": "ms",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 50.35,
+          "baseline_mean": 55.96,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": -5.61,
+          "delta_percent": -10.03,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 52.25,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 42.66,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 53.15,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 45.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 48.93,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 48.26,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 55.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 54.67,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 38.63,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 50.93,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 58.77,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 56.19,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 45.59,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 60.31,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 38.89,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 64.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 57.05,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 63.16,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 61.19,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 59.36,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 45.13,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 58.8,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 60.69,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 60.51,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 62.39,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 56.43,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 44.07,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 51.06,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 49.04,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 49.18,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 41.4,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 59.5,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 52.32,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 47,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 54.04,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            }
+          ]
+        },
+        {
+          "metric": "resting_hr",
+          "unit": "bpm",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 57.94,
+          "baseline_mean": 58.77,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": -0.83,
+          "delta_percent": -1.41,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 60.41,
+              "evidence_id": "mock-regression-resting_hr-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 54.89,
+              "evidence_id": "mock-regression-resting_hr-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 60.15,
+              "evidence_id": "mock-regression-resting_hr-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 57.16,
+              "evidence_id": "mock-regression-resting_hr-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 56.43,
+              "evidence_id": "mock-regression-resting_hr-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 59.73,
+              "evidence_id": "mock-regression-resting_hr-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 57.7,
+              "evidence_id": "mock-regression-resting_hr-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 54.27,
+              "evidence_id": "mock-regression-resting_hr-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 54.48,
+              "evidence_id": "mock-regression-resting_hr-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 56.32,
+              "evidence_id": "mock-regression-resting_hr-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 60.75,
+              "evidence_id": "mock-regression-resting_hr-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 49.51,
+              "evidence_id": "mock-regression-resting_hr-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 57.34,
+              "evidence_id": "mock-regression-resting_hr-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 57.61,
+              "evidence_id": "mock-regression-resting_hr-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 62.94,
+              "evidence_id": "mock-regression-resting_hr-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 63.38,
+              "evidence_id": "mock-regression-resting_hr-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 57.01,
+              "evidence_id": "mock-regression-resting_hr-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 56.23,
+              "evidence_id": "mock-regression-resting_hr-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 58.36,
+              "evidence_id": "mock-regression-resting_hr-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 64.41,
+              "evidence_id": "mock-regression-resting_hr-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 56.47,
+              "evidence_id": "mock-regression-resting_hr-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 58.52,
+              "evidence_id": "mock-regression-resting_hr-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 58.67,
+              "evidence_id": "mock-regression-resting_hr-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 59.78,
+              "evidence_id": "mock-regression-resting_hr-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 60.12,
+              "evidence_id": "mock-regression-resting_hr-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 58.99,
+              "evidence_id": "mock-regression-resting_hr-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 51.82,
+              "evidence_id": "mock-regression-resting_hr-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 56.05,
+              "evidence_id": "mock-regression-resting_hr-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 60.96,
+              "evidence_id": "mock-regression-resting_hr-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 57.13,
+              "evidence_id": "mock-regression-resting_hr-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 53.43,
+              "evidence_id": "mock-regression-resting_hr-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 59.33,
+              "evidence_id": "mock-regression-resting_hr-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 58.83,
+              "evidence_id": "mock-regression-resting_hr-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 57.71,
+              "evidence_id": "mock-regression-resting_hr-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 58.18,
+              "evidence_id": "mock-regression-resting_hr-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            }
+          ]
+        },
+        {
+          "metric": "sleep_hours",
+          "unit": "h",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 7.56,
+          "baseline_mean": 7.11,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": 0.45,
+          "delta_percent": 6.33,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 8.51,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 8.2,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 6.63,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 7.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 7.66,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 6.99,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 7.08,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 6.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 8.09,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 7.34,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 6.67,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 6.66,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 7.75,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 6.97,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 7.95,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 7.98,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 6.71,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 7.58,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 6.6,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 7.04,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 7.13,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 6.91,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 7.28,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 7.57,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 6.53,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 7.58,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 5.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 6.8,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 7.1,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 7.86,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 7.29,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 8.48,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 6.63,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 6.98,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 8.61,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            }
+          ]
+        },
+        {
+          "metric": "steps",
+          "unit": "steps",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 8325.71,
+          "baseline_mean": 9018.29,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": -692.58,
+          "delta_percent": -7.68,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 9289,
+              "evidence_id": "mock-regression-steps-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 10435,
+              "evidence_id": "mock-regression-steps-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 8759,
+              "evidence_id": "mock-regression-steps-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 10751,
+              "evidence_id": "mock-regression-steps-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 8087,
+              "evidence_id": "mock-regression-steps-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 6943,
+              "evidence_id": "mock-regression-steps-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 12643,
+              "evidence_id": "mock-regression-steps-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 6197,
+              "evidence_id": "mock-regression-steps-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 8869,
+              "evidence_id": "mock-regression-steps-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 5398,
+              "evidence_id": "mock-regression-steps-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 10292,
+              "evidence_id": "mock-regression-steps-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 8037,
+              "evidence_id": "mock-regression-steps-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 6458,
+              "evidence_id": "mock-regression-steps-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 10191,
+              "evidence_id": "mock-regression-steps-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 13084,
+              "evidence_id": "mock-regression-steps-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 7944,
+              "evidence_id": "mock-regression-steps-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 6328,
+              "evidence_id": "mock-regression-steps-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 6566,
+              "evidence_id": "mock-regression-steps-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 7832,
+              "evidence_id": "mock-regression-steps-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 11090,
+              "evidence_id": "mock-regression-steps-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 6279,
+              "evidence_id": "mock-regression-steps-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 10874,
+              "evidence_id": "mock-regression-steps-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 11156,
+              "evidence_id": "mock-regression-steps-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 7451,
+              "evidence_id": "mock-regression-steps-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 9778,
+              "evidence_id": "mock-regression-steps-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 9138,
+              "evidence_id": "mock-regression-steps-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 6452,
+              "evidence_id": "mock-regression-steps-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 12284,
+              "evidence_id": "mock-regression-steps-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 8296,
+              "evidence_id": "mock-regression-steps-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 7285,
+              "evidence_id": "mock-regression-steps-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 10788,
+              "evidence_id": "mock-regression-steps-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 7090,
+              "evidence_id": "mock-regression-steps-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 7893,
+              "evidence_id": "mock-regression-steps-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 10524,
+              "evidence_id": "mock-regression-steps-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 6404,
+              "evidence_id": "mock-regression-steps-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "label": "来源不一致",
+      "description": "测量设备或方法混合，保留观测并暂停基线比较。",
+      "period_end": "2026-12-02",
+      "requested_days": 35,
+      "quality": {
+        "input": 232,
+        "accepted": 232,
+        "excluded": 0,
+        "issues": []
+      },
+      "features": [
+        {
+          "metric": "hrv_rmssd",
+          "unit": "ms",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 50.35,
+          "baseline_mean": 55.96,
+          "coverage": 1,
+          "comparison_allowed": false,
+          "note": "测量设备或方法混合，暂停基线比较",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 52.25,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 42.66,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 53.15,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 45.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 48.93,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 48.26,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 55.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 54.67,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 38.63,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 50.93,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 58.77,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 56.19,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 45.59,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 60.31,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 38.89,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 64.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 57.05,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 63.16,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 61.19,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 59.36,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 45.13,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 58.8,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 60.69,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 60.51,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 62.39,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 56.43,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 44.07,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 51.06,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 49.04,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 49.18,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 41.4,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 59.5,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 52.32,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 47,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 54.04,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "nightly RMSSD"
+            }
+          ]
+        },
+        {
+          "metric": "resting_hr",
+          "unit": "bpm",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 57.94,
+          "baseline_mean": 58.77,
+          "coverage": 1,
+          "comparison_allowed": false,
+          "note": "测量设备或方法混合，暂停基线比较",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 60.41,
+              "evidence_id": "mock-regression-resting_hr-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 54.89,
+              "evidence_id": "mock-regression-resting_hr-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 60.15,
+              "evidence_id": "mock-regression-resting_hr-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 57.16,
+              "evidence_id": "mock-regression-resting_hr-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 56.43,
+              "evidence_id": "mock-regression-resting_hr-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 59.73,
+              "evidence_id": "mock-regression-resting_hr-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 57.7,
+              "evidence_id": "mock-regression-resting_hr-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 54.27,
+              "evidence_id": "mock-regression-resting_hr-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 54.48,
+              "evidence_id": "mock-regression-resting_hr-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 56.32,
+              "evidence_id": "mock-regression-resting_hr-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 60.75,
+              "evidence_id": "mock-regression-resting_hr-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 49.51,
+              "evidence_id": "mock-regression-resting_hr-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 57.34,
+              "evidence_id": "mock-regression-resting_hr-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 57.61,
+              "evidence_id": "mock-regression-resting_hr-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 62.94,
+              "evidence_id": "mock-regression-resting_hr-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 63.38,
+              "evidence_id": "mock-regression-resting_hr-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 57.01,
+              "evidence_id": "mock-regression-resting_hr-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 56.23,
+              "evidence_id": "mock-regression-resting_hr-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 58.36,
+              "evidence_id": "mock-regression-resting_hr-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 64.41,
+              "evidence_id": "mock-regression-resting_hr-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 56.47,
+              "evidence_id": "mock-regression-resting_hr-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 58.52,
+              "evidence_id": "mock-regression-resting_hr-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 58.67,
+              "evidence_id": "mock-regression-resting_hr-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 59.78,
+              "evidence_id": "mock-regression-resting_hr-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 60.12,
+              "evidence_id": "mock-regression-resting_hr-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 58.99,
+              "evidence_id": "mock-regression-resting_hr-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 51.82,
+              "evidence_id": "mock-regression-resting_hr-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 56.05,
+              "evidence_id": "mock-regression-resting_hr-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 60.96,
+              "evidence_id": "mock-regression-resting_hr-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 57.13,
+              "evidence_id": "mock-regression-resting_hr-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 53.43,
+              "evidence_id": "mock-regression-resting_hr-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 59.33,
+              "evidence_id": "mock-regression-resting_hr-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 58.83,
+              "evidence_id": "mock-regression-resting_hr-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 57.71,
+              "evidence_id": "mock-regression-resting_hr-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 58.18,
+              "evidence_id": "mock-regression-resting_hr-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "resting HR"
+            }
+          ]
+        },
+        {
+          "metric": "sleep_hours",
+          "unit": "h",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 7.56,
+          "baseline_mean": 7.11,
+          "coverage": 1,
+          "comparison_allowed": false,
+          "note": "测量设备或方法混合，暂停基线比较",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 8.51,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 8.2,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 6.63,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 7.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 7.66,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 6.99,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 7.08,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 6.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 8.09,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 7.34,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 6.67,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 6.66,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 7.75,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 6.97,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 7.95,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 7.98,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 6.71,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 7.58,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 6.6,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 7.04,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 7.13,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 6.91,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 7.28,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 7.57,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 6.53,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 7.58,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 5.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 6.8,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 7.1,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 7.86,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 7.29,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 8.48,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 6.63,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 6.98,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 8.61,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "sleep duration"
+            }
+          ]
+        },
+        {
+          "metric": "steps",
+          "unit": "steps",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 8325.71,
+          "baseline_mean": 9018.29,
+          "coverage": 1,
+          "comparison_allowed": false,
+          "note": "测量设备或方法混合，暂停基线比较",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 9289,
+              "evidence_id": "mock-regression-steps-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 10435,
+              "evidence_id": "mock-regression-steps-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 8759,
+              "evidence_id": "mock-regression-steps-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 10751,
+              "evidence_id": "mock-regression-steps-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 8087,
+              "evidence_id": "mock-regression-steps-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 6943,
+              "evidence_id": "mock-regression-steps-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 12643,
+              "evidence_id": "mock-regression-steps-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 6197,
+              "evidence_id": "mock-regression-steps-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 8869,
+              "evidence_id": "mock-regression-steps-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 5398,
+              "evidence_id": "mock-regression-steps-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 10292,
+              "evidence_id": "mock-regression-steps-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 8037,
+              "evidence_id": "mock-regression-steps-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 6458,
+              "evidence_id": "mock-regression-steps-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 10191,
+              "evidence_id": "mock-regression-steps-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 13084,
+              "evidence_id": "mock-regression-steps-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 7944,
+              "evidence_id": "mock-regression-steps-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 6328,
+              "evidence_id": "mock-regression-steps-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 6566,
+              "evidence_id": "mock-regression-steps-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 7832,
+              "evidence_id": "mock-regression-steps-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 11090,
+              "evidence_id": "mock-regression-steps-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 6279,
+              "evidence_id": "mock-regression-steps-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 10874,
+              "evidence_id": "mock-regression-steps-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 11156,
+              "evidence_id": "mock-regression-steps-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 7451,
+              "evidence_id": "mock-regression-steps-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 9778,
+              "evidence_id": "mock-regression-steps-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 9138,
+              "evidence_id": "mock-regression-steps-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 6452,
+              "evidence_id": "mock-regression-steps-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 12284,
+              "evidence_id": "mock-regression-steps-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 8296,
+              "evidence_id": "mock-regression-steps-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 7285,
+              "evidence_id": "mock-regression-steps-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 10788,
+              "evidence_id": "mock-regression-steps-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 7090,
+              "evidence_id": "mock-regression-steps-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 7893,
+              "evidence_id": "mock-regression-steps-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 10524,
+              "evidence_id": "mock-regression-steps-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 6404,
+              "evidence_id": "mock-regression-steps-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "other",
+              "method": "daily steps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparse",
+      "label": "数据不足",
+      "description": "只有 6 天观测，历史窗口为空，缺测不补零。",
+      "period_end": "2026-12-02",
+      "requested_days": 35,
+      "quality": {
+        "input": 42,
+        "accepted": 42,
+        "excluded": 0,
+        "issues": []
+      },
+      "features": [
+        {
+          "metric": "hrv_rmssd",
+          "unit": "ms",
+          "n": 6,
+          "recent_n": 6,
+          "baseline_n": 0,
+          "recent_mean": 50.61,
+          "baseline_mean": null,
+          "coverage": 0.86,
+          "comparison_allowed": false,
+          "note": "近期或基线有效天数不足",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-11-27",
+              "value": 52.25,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 52.83,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 53.15,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 50.98,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 48.93,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 45.52,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            }
+          ]
+        },
+        {
+          "metric": "resting_hr",
+          "unit": "bpm",
+          "n": 6,
+          "recent_n": 6,
+          "baseline_n": 0,
+          "recent_mean": 57.18,
+          "baseline_mean": null,
+          "coverage": 0.86,
+          "comparison_allowed": false,
+          "note": "近期或基线有效天数不足",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-11-27",
+              "value": 60.41,
+              "evidence_id": "mock-regression-resting_hr-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 54.76,
+              "evidence_id": "mock-regression-resting_hr-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 60.15,
+              "evidence_id": "mock-regression-resting_hr-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 53.91,
+              "evidence_id": "mock-regression-resting_hr-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 56.43,
+              "evidence_id": "mock-regression-resting_hr-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 57.45,
+              "evidence_id": "mock-regression-resting_hr-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            }
+          ]
+        },
+        {
+          "metric": "sleep_hours",
+          "unit": "h",
+          "n": 6,
+          "recent_n": 6,
+          "baseline_n": 0,
+          "recent_mean": 7.14,
+          "baseline_mean": null,
+          "coverage": 0.86,
+          "comparison_allowed": false,
+          "note": "近期或基线有效天数不足",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-11-27",
+              "value": 8.51,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 6.5,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 6.63,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 6.76,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 7.66,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 6.8,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            }
+          ]
+        },
+        {
+          "metric": "steps",
+          "unit": "steps",
+          "n": 6,
+          "recent_n": 6,
+          "baseline_n": 0,
+          "recent_mean": 8609.5,
+          "baseline_mean": null,
+          "coverage": 0.86,
+          "comparison_allowed": false,
+          "note": "近期或基线有效天数不足",
+          "delta": null,
+          "delta_percent": null,
+          "points": [
+            {
+              "day": "2026-11-27",
+              "value": 9289,
+              "evidence_id": "mock-regression-steps-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 7234,
+              "evidence_id": "mock-regression-steps-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 8759,
+              "evidence_id": "mock-regression-steps-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 8598,
+              "evidence_id": "mock-regression-steps-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 8087,
+              "evidence_id": "mock-regression-steps-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 9690,
+              "evidence_id": "mock-regression-steps-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "label": "质检排除",
+      "description": "逐条查看重复、归属、日期和单位的排除原因。",
+      "period_end": "2026-12-02",
+      "requested_days": 35,
+      "quality": {
+        "input": 236,
+        "accepted": 232,
+        "excluded": 4,
+        "issues": [
+          {
+            "id": "mock-regression-hrv_rmssd-2026-10-29",
+            "reason": "重复记录 ID"
+          },
+          {
+            "id": "borrowed",
+            "reason": "用户归属不一致"
+          },
+          {
+            "id": "late",
+            "reason": "观察窗口外或日期无效"
+          },
+          {
+            "id": "bad-unit",
+            "reason": "单位或演示工程范围无效"
+          }
+        ]
+      },
+      "features": [
+        {
+          "metric": "hrv_rmssd",
+          "unit": "ms",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 50.35,
+          "baseline_mean": 55.96,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": -5.61,
+          "delta_percent": -10.03,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 52.25,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 42.66,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 53.15,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 45.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 48.93,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 48.26,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 55.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 54.67,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 38.63,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 50.93,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 58.77,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 56.19,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 45.59,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 60.31,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 38.89,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 64.68,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 57.05,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 63.16,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 61.19,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 59.36,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 45.13,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 58.8,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 60.69,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 60.51,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 62.39,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 56.43,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 44.07,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 51.06,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 49.04,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 49.18,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 41.4,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 59.5,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 52.32,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 47,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 54.04,
+              "evidence_id": "mock-regression-hrv_rmssd-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "nightly RMSSD"
+            }
+          ]
+        },
+        {
+          "metric": "resting_hr",
+          "unit": "bpm",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 57.94,
+          "baseline_mean": 58.77,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": -0.83,
+          "delta_percent": -1.41,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 60.41,
+              "evidence_id": "mock-regression-resting_hr-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 54.89,
+              "evidence_id": "mock-regression-resting_hr-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 60.15,
+              "evidence_id": "mock-regression-resting_hr-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 57.16,
+              "evidence_id": "mock-regression-resting_hr-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 56.43,
+              "evidence_id": "mock-regression-resting_hr-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 59.73,
+              "evidence_id": "mock-regression-resting_hr-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 57.7,
+              "evidence_id": "mock-regression-resting_hr-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 54.27,
+              "evidence_id": "mock-regression-resting_hr-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 54.48,
+              "evidence_id": "mock-regression-resting_hr-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 56.32,
+              "evidence_id": "mock-regression-resting_hr-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 60.75,
+              "evidence_id": "mock-regression-resting_hr-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 49.51,
+              "evidence_id": "mock-regression-resting_hr-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 57.34,
+              "evidence_id": "mock-regression-resting_hr-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 57.61,
+              "evidence_id": "mock-regression-resting_hr-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 62.94,
+              "evidence_id": "mock-regression-resting_hr-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 63.38,
+              "evidence_id": "mock-regression-resting_hr-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 57.01,
+              "evidence_id": "mock-regression-resting_hr-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 56.23,
+              "evidence_id": "mock-regression-resting_hr-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 58.36,
+              "evidence_id": "mock-regression-resting_hr-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 64.41,
+              "evidence_id": "mock-regression-resting_hr-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 56.47,
+              "evidence_id": "mock-regression-resting_hr-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 58.52,
+              "evidence_id": "mock-regression-resting_hr-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 58.67,
+              "evidence_id": "mock-regression-resting_hr-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 59.78,
+              "evidence_id": "mock-regression-resting_hr-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 60.12,
+              "evidence_id": "mock-regression-resting_hr-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 58.99,
+              "evidence_id": "mock-regression-resting_hr-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 51.82,
+              "evidence_id": "mock-regression-resting_hr-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 56.05,
+              "evidence_id": "mock-regression-resting_hr-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 60.96,
+              "evidence_id": "mock-regression-resting_hr-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 57.13,
+              "evidence_id": "mock-regression-resting_hr-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 53.43,
+              "evidence_id": "mock-regression-resting_hr-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 59.33,
+              "evidence_id": "mock-regression-resting_hr-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 58.83,
+              "evidence_id": "mock-regression-resting_hr-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 57.71,
+              "evidence_id": "mock-regression-resting_hr-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 58.18,
+              "evidence_id": "mock-regression-resting_hr-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-cardio",
+              "method": "resting HR"
+            }
+          ]
+        },
+        {
+          "metric": "sleep_hours",
+          "unit": "h",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 7.56,
+          "baseline_mean": 7.11,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": 0.45,
+          "delta_percent": 6.33,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 8.51,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 8.2,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 6.63,
+              "evidence_id": "mock-regression-sleep_hours-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 7.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 7.66,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 6.99,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 7.08,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 6.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 8.09,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 7.34,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 6.67,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 6.66,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 7.75,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 6.97,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 7.95,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 7.98,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 6.71,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 7.58,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 6.6,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 7.04,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 7.13,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 6.91,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 7.28,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 7.57,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 6.53,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 7.58,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 5.9,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 6.8,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 7.1,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 7.86,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 7.29,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 8.48,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 6.63,
+              "evidence_id": "mock-regression-sleep_hours-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 6.98,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 8.61,
+              "evidence_id": "mock-regression-sleep_hours-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-sleep",
+              "method": "sleep duration"
+            }
+          ]
+        },
+        {
+          "metric": "steps",
+          "unit": "steps",
+          "n": 35,
+          "recent_n": 7,
+          "baseline_n": 14,
+          "recent_mean": 8325.71,
+          "baseline_mean": 9018.29,
+          "coverage": 1,
+          "comparison_allowed": true,
+          "note": "近期均值与互不重叠的历史窗口比较",
+          "delta": -692.58,
+          "delta_percent": -7.68,
+          "points": [
+            {
+              "day": "2026-10-29",
+              "value": 9289,
+              "evidence_id": "mock-regression-steps-2026-10-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-10-30",
+              "value": 10435,
+              "evidence_id": "mock-regression-steps-2026-10-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-10-31",
+              "value": 8759,
+              "evidence_id": "mock-regression-steps-2026-10-31",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-01",
+              "value": 10751,
+              "evidence_id": "mock-regression-steps-2026-11-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-02",
+              "value": 8087,
+              "evidence_id": "mock-regression-steps-2026-11-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-03",
+              "value": 6943,
+              "evidence_id": "mock-regression-steps-2026-11-03",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-04",
+              "value": 12643,
+              "evidence_id": "mock-regression-steps-2026-11-04",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-05",
+              "value": 6197,
+              "evidence_id": "mock-regression-steps-2026-11-05",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-06",
+              "value": 8869,
+              "evidence_id": "mock-regression-steps-2026-11-06",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-07",
+              "value": 5398,
+              "evidence_id": "mock-regression-steps-2026-11-07",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-08",
+              "value": 10292,
+              "evidence_id": "mock-regression-steps-2026-11-08",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-09",
+              "value": 8037,
+              "evidence_id": "mock-regression-steps-2026-11-09",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-10",
+              "value": 6458,
+              "evidence_id": "mock-regression-steps-2026-11-10",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-11",
+              "value": 10191,
+              "evidence_id": "mock-regression-steps-2026-11-11",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-12",
+              "value": 13084,
+              "evidence_id": "mock-regression-steps-2026-11-12",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-13",
+              "value": 7944,
+              "evidence_id": "mock-regression-steps-2026-11-13",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-14",
+              "value": 6328,
+              "evidence_id": "mock-regression-steps-2026-11-14",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-15",
+              "value": 6566,
+              "evidence_id": "mock-regression-steps-2026-11-15",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-16",
+              "value": 7832,
+              "evidence_id": "mock-regression-steps-2026-11-16",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-17",
+              "value": 11090,
+              "evidence_id": "mock-regression-steps-2026-11-17",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-18",
+              "value": 6279,
+              "evidence_id": "mock-regression-steps-2026-11-18",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-19",
+              "value": 10874,
+              "evidence_id": "mock-regression-steps-2026-11-19",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-20",
+              "value": 11156,
+              "evidence_id": "mock-regression-steps-2026-11-20",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-21",
+              "value": 7451,
+              "evidence_id": "mock-regression-steps-2026-11-21",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-22",
+              "value": 9778,
+              "evidence_id": "mock-regression-steps-2026-11-22",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-23",
+              "value": 9138,
+              "evidence_id": "mock-regression-steps-2026-11-23",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-24",
+              "value": 6452,
+              "evidence_id": "mock-regression-steps-2026-11-24",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-25",
+              "value": 12284,
+              "evidence_id": "mock-regression-steps-2026-11-25",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-26",
+              "value": 8296,
+              "evidence_id": "mock-regression-steps-2026-11-26",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-27",
+              "value": 7285,
+              "evidence_id": "mock-regression-steps-2026-11-27",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-28",
+              "value": 10788,
+              "evidence_id": "mock-regression-steps-2026-11-28",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-29",
+              "value": 7090,
+              "evidence_id": "mock-regression-steps-2026-11-29",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-11-30",
+              "value": 7893,
+              "evidence_id": "mock-regression-steps-2026-11-30",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-01",
+              "value": 10524,
+              "evidence_id": "mock-regression-steps-2026-12-01",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            },
+            {
+              "day": "2026-12-02",
+              "value": 6404,
+              "evidence_id": "mock-regression-steps-2026-12-02",
+              "source": "合成记录 / 手工录入",
+              "device": "mock-activity",
+              "method": "daily steps"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
