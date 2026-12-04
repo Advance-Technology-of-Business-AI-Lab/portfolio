@@ -1,0 +1,54 @@
+{
+  "verified_at": "2026-12-04T07:23:02.314Z",
+  "checks": [
+    {
+      "width": 812,
+      "mode": "normal",
+      "return_visible": true,
+      "project_entry_clickable": true,
+      "vantage_interactive": true,
+      "errors": []
+    },
+    {
+      "width": 812,
+      "mode": "stalled-navigation",
+      "return_visible": true,
+      "project_entry_clickable": true,
+      "vantage_interactive": true,
+      "errors": []
+    },
+    {
+      "width": 812,
+      "mode": "failed-decoration",
+      "return_visible": true,
+      "project_entry_clickable": true,
+      "vantage_interactive": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "mode": "normal",
+      "return_visible": true,
+      "project_entry_clickable": true,
+      "vantage_interactive": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "mode": "stalled-navigation",
+      "return_visible": true,
+      "project_entry_clickable": true,
+      "vantage_interactive": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "mode": "failed-decoration",
+      "return_visible": true,
+      "project_entry_clickable": true,
+      "vantage_interactive": true,
+      "errors": []
+    }
+  ],
+  "scope": "Local Chromium, desktop and mobile, with deliberately stalled navigation script and failed optional scripts; no real personal data."
+}
