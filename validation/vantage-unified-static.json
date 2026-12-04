@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-12-04T04:38:17.850Z",
+  "browser": "158.0.8127.18",
+  "widths": [
+    1440,
+    768,
+    390,
+    360
+  ],
+  "checks": [
+    "unified-12-modules",
+    "mock-generation",
+    "deterministic-analysis",
+    "plan-confirm-feedback-refresh",
+    "memory-create-edit-delete-refresh",
+    "phone-fixed-nav",
+    "no-horizontal-overflow",
+    "no-password-field",
+    "zero-api-requests",
+    "no-browser-errors",
+    "portfolio-return"
+  ],
+  "errors": [],
+  "apiCalls": [],
+  "bad": [],
+  "scope": "Local Chromium against the exact static export under /portfolio/vantage/; only synthetic data and browser-local state. Public verification follows deployment."
+}

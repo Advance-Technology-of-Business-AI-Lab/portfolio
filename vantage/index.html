@@ -1,115 +1,20 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="知衡 Vantage 公开静态体验：用合成记录探索趋势、数据质量、证据引用与候选计划确认。无需登录或模型连接。">
-    <meta name="theme-color" content="#f4f6fc">
-    <title>知衡 Vantage · 个人数据与证据工作台</title>
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="../module-pages.css">
-    <link rel="stylesheet" href="./demo.css">
-    <script src="./demo.js" defer></script>
-</head>
-<body class="vg-page">
-    <a class="skip-link" href="#main">跳至工作台</a>
-    <header class="site-header">
-        <div class="shell header-inner">
-            <a class="brand" href="../">AI 工程作品集</a>
-            <nav aria-label="项目导航">
-                <a href="../">首页</a><a href="../foogle/">Foogle</a><a href="./" aria-current="page">Vantage</a><a href="../pocket/">Pocket</a>
-            </nav>
-        </div>
-    </header>
-    <main id="main" class="shell vg-main">
-        <section class="vg-intro" id="vantage" aria-labelledby="vg-title">
-            <div>
-                <p class="vg-eyebrow">知衡 · VANTAGE / PUBLIC WORKSPACE</p>
-                <h1 id="vg-title">把每一次变化，<br>放回证据里。</h1>
-                <p class="vg-lead">从个人记录、质量检查到统计趋势，再到待确认的下一次安排。打开就能体验，不需要账号或模型密钥。</p>
-                <div class="vg-tags"><span>合成数据</span><span>浏览器本地交互</span><span>桌面与移动 Web</span></div>
-            </div>
-            <aside class="vg-overview" aria-label="体验路径">
-                <span class="vg-monogram" aria-hidden="true">V</span>
-                <strong>个人数据与证据工作台</strong>
-                <p>先检查数据是否可比，再解释发生了什么。候选结果始终等待你的确认。</p>
-                <ol><li>选择合成场景</li><li>核对趋势与证据</li><li>预览并确认候选计划</li></ol>
-                <a href="#workspace">开始体验</a>
-            </aside>
-        </section>
-
-        <div class="vg-scope-note"><strong>此页是公开静态体验。</strong> 数值来自已保存的合成回归样本，截止 2026-12-02；交互为本页独立实现。没有实时设备、在线模型或外部 PA 调用，不向 Foogle 提交任务。</div>
-        <noscript><p class="vg-message">启用 JavaScript 后可切换四种合成场景、查看记录并模拟计划确认。此页仅展示统计变化；模型、设备同步和真实计划保存均未连接。</p></noscript>
-
-        <section class="vg-workspace" id="workspace" aria-labelledby="workspace-title">
-            <header class="vg-section-heading"><div><p class="vg-eyebrow">DATA WORKSPACE</p><h2 id="workspace-title">同一批数据，同一条证据链</h2></div><span class="vg-version" id="data-version">合成快照 · 2026-12-02</span></header>
-            <form id="scenario-form" class="vg-scenario-bar">
-                <fieldset id="scenario-controls" disabled><legend>选择合成场景</legend><div class="vg-scenario-options">
-                    <label><input type="radio" name="scenario" value="regular" checked><span><strong>常规样本</strong><small>完整窗口</small></span></label>
-                    <label><input type="radio" name="scenario" value="mixed"><span><strong>来源不一致</strong><small>暂停比较</small></span></label>
-                    <label><input type="radio" name="scenario" value="sparse"><span><strong>数据不足</strong><small>保留缺测</small></span></label>
-                    <label><input type="radio" name="scenario" value="quality"><span><strong>质检排除</strong><small>逐条追溯</small></span></label>
-                </div></fieldset>
-                <p id="scenario-description">正在加载公开合成记录…</p>
-            </form>
-            <p class="vg-sr-only" id="workspace-status" role="status" aria-live="polite"></p>
-            <div class="vg-quality-strip" id="quality-summary" aria-label="质量检查汇总"><span>所有展示数据均为合成记录</span></div>
-            <div class="vg-metrics" id="metric-cards" aria-label="选择要查看的指标"></div>
-
-            <div class="vg-analysis-grid">
-                <article class="vg-panel vg-chart-panel">
-                    <header class="vg-panel-heading"><div><p class="vg-eyebrow">OBSERVATIONS</p><h3 id="chart-title">近期 7 天与历史 14 天</h3></div><span class="vg-chip">统计观测</span></header>
-                    <div class="vg-chart" id="trend-chart"><p>合成趋势将在这里显示。</p></div>
-                    <div class="vg-legend"><span><i class="vg-legend-base"></i>历史窗口</span><span><i class="vg-legend-recent"></i>近期窗口</span></div>
-                    <p class="vg-comparison" id="comparison-note">先检查覆盖与测量方法，再比较窗口。</p>
-                </article>
-                <article class="vg-panel vg-state-panel">
-                    <p class="vg-eyebrow">BODY DATA / LIMITED VIEW</p><h3>人体数据状态</h3>
-                    <div class="vg-body-layout">
-                        <svg viewBox="0 0 140 230" aria-hidden="true" class="vg-body"><circle cx="70" cy="27" r="18"/><path d="M53 52 Q70 43 87 52 L99 113 L91 120 L79 80 L81 148 L94 208 L80 215 L69 163 L59 215 L45 208 L58 148 L60 80 L48 120 L39 113Z"/><circle cx="70" cy="91" r="11" class="vg-body-focus"/><path d="M64 91h4l3-6 3 12 3-6h5" class="vg-body-pulse"/></svg>
-                        <div id="body-state"><p>这里只呈现已有记录与可比性，不生成恢复、疲劳或疾病评分。</p></div>
-                    </div>
-                    <p class="vg-small-note">人体图表示数据区域。颜色用于区分观测状态，不代表健康评级或诊断。</p>
-                </article>
-            </div>
-
-            <article class="vg-panel vg-evidence-panel" id="evidence">
-                <header class="vg-panel-heading"><div><p class="vg-eyebrow">EVIDENCE & QUALITY</p><h3>让每个数字有出处</h3></div><button type="button" class="vg-button" id="export-data" disabled>导出当前合成快照</button></header>
-                <p class="vg-panel-copy">下表展示当前指标的近期记录，数据不出浏览器。质量汇总覆盖样本内全部指标，本页趋势选取其中四项。</p>
-                <div class="vg-table-wrap" tabindex="0" aria-label="观测记录表，可横向滚动"><table><caption id="evidence-caption">合成观测记录</caption><thead><tr><th scope="col">日期</th><th scope="col">观测值</th><th scope="col">来源与方法</th><th scope="col">证据 ID</th></tr></thead><tbody id="evidence-rows"><tr><td colspan="4">等待加载</td></tr></tbody></table></div>
-                <button type="button" class="vg-link-button" id="toggle-records" aria-expanded="false" disabled>查看全部观测</button>
-                <details class="vg-exclusions" id="exclusion-details"><summary id="exclusion-summary">排除明细</summary><div id="exclusion-content">切换“质检排除”场景，可查看四种排除原因。</div></details>
-            </article>
-        </section>
-
-        <section class="vg-plan-section" id="plan" aria-labelledby="plan-title">
-            <header class="vg-section-heading"><div><p class="vg-eyebrow">PLAN / PREVIEW / CONFIRM</p><h2 id="plan-title">下一次安排，由你确认</h2></div><span class="vg-chip">本页模拟</span></header>
-            <div class="vg-plan-grid">
-                <form class="vg-panel vg-plan-form" id="plan-form">
-                    <h3>设定候选约束</h3><p>这是一张按时间拆分的演示模板，不是模型生成或个性化运动处方。</p>
-                    <fieldset id="plan-controls" disabled><legend class="vg-sr-only">候选计划参数</legend>
-                        <label for="sport">活动类型</label><select id="sport" name="sport"><option value="walking">步行</option><option value="running" selected>跑步</option><option value="cycling">骑行</option></select>
-                        <label for="duration">可用时长 <output id="duration-output" for="duration">40 分钟</output></label><input type="range" id="duration" name="duration" min="20" max="90" step="5" value="40">
-                        <p class="vg-small-note">20–90 分钟，以 5 分钟为一档。更换场景或参数后，旧候选立即失效。</p>
-                        <button class="vg-button vg-primary" type="submit">生成候选计划</button>
-                    </fieldset>
-                </form>
-                <article class="vg-panel vg-plan-result" aria-labelledby="candidate-title">
-                    <div class="vg-plan-progress" aria-label="计划确认步骤"><span id="step-generated">候选</span><span id="step-previewed">预览</span><span id="step-confirmed">确认</span></div>
-                    <h3 id="candidate-title">先选择时间与活动类型</h3>
-                    <div id="candidate-content"><p class="vg-empty">生成后可以检查热身、主体、放松的时间，再预览和确认。此页不连接手表或保存真实训练安排。</p></div>
-                    <div class="vg-plan-actions"><button type="button" class="vg-button" id="preview-plan" hidden>预览候选</button><button type="button" class="vg-button vg-primary" id="confirm-plan" hidden>确认本页模拟计划</button></div>
-                    <p class="vg-plan-status" id="plan-status" role="status" aria-live="polite">尚未生成候选。</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="vg-boundaries" aria-labelledby="boundaries-title"><p class="vg-eyebrow">WHAT YOU ARE TRYING</p><h2 id="boundaries-title">公开体验与实际接入范围</h2><div class="vg-boundary-grid">
-            <article><h3>本页可以体验</h3><p>四种保存的合成场景、四项指标趋势、证据与排除明细、约束候选计划及确认闭环。交互由公开页独立实现，不复刻完整业务服务。</p></article>
-            <article><h3>Vantage 已记录验证</h3><p>桌面与移动 Web、六场景 JS/Python 算法一致性、独立 HTTP 服务及容器运行。这里展示这些验证中的允许公开样本。</p></article>
-            <article><h3>需要另外接入</h3><p>真实模型、外部 Personal Agent、厂商账户同步、设备回执及持久账户存储。Foogle 任务委派尚未接通，原生 Android/iOS 不在本轮验收内。</p></article>
-        </div><p class="vg-source-note">样本来源：Vantage v2.3 已保存的算法一致性回归记录，固定快照 2026-12-02。仅摘录合成观测与统计字段；页面不收集个人健康数据。刷新后，本页计划和交互状态重置。</p></section>
-    </main>
-    <footer class="site-footer"><div class="shell footer-inner"><div><strong>知衡 Vantage</strong><p>个人侧证据与分析 · Foogle 通用任务编排 · Pocket 端侧推理</p></div><nav aria-label="相关项目"><a href="../foogle/">了解 Foogle</a><a href="../pocket/">了解 Pocket</a><a href="../">返回作品集</a></nav></div></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f1684c" />
+    <meta
+      name="description"
+      content="知衡 Vantage 统一工作台静态体验：合成数据、统计证据、手机预览、确认计划与本机记忆。无需账号或模型密钥。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <title>知衡 Vantage · 公开静态体验</title>
+    <script type="module" crossorigin src="./assets/index-DZG9wYIO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B4AoOylo.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
