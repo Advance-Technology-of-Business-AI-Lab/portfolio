@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-12-04T07:35:37.058Z",
+  "browser": "158.0.8127.18",
+  "widths": [
+    1440,
+    768,
+    390,
+    360
+  ],
+  "checks": [
+    "unified-12-modules",
+    "mock-generation",
+    "deterministic-analysis",
+    "plan-confirm-feedback-refresh",
+    "memory-create-edit-delete-refresh",
+    "phone-fixed-nav",
+    "no-horizontal-overflow",
+    "no-password-field",
+    "zero-api-requests",
+    "no-browser-errors",
+    "portfolio-return"
+  ],
+  "errors": [],
+  "apiCalls": [],
+  "bad": [],
+  "visual_review": "Repeated pale VANTAGE · 知衡 watermark and fixed bottom-left 静态页面，仅做展示 notice; pointer events disabled; mobile notice above navigation, desktop sidebar space reserved."
+}
