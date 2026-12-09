@@ -37,7 +37,7 @@ export function ExportPanel({
       await exportImage(
         renderSVG(config, profile, kind, options),
         format,
-        "ai-infra-" + kind,
+        "personal-capability-" + kind,
         options.width,
         options.height,
       );

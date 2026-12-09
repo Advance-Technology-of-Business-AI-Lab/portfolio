@@ -158,5 +158,15 @@ export function parseConfig(input: unknown): Config {
     // Version 0 used the identical fields with schemaVersion instead of version.
     input = { ...input, version: 1 };
   }
-  return configSchema.parse(input);
+  const config = configSchema.parse(input);
+  // Upgrade the previous default branding when restoring existing browser drafts.
+  for (const profile of config.profiles) {
+    if (profile.id === "full" && profile.title === "Full Technical Landscape") {
+      profile.title = "Full Capability Atlas";
+    }
+    if (profile.subtitle === "From Distributed Systems to Heterogeneous Computing") {
+      profile.subtitle = "Engineering · System Design · Technical Research";
+    }
+  }
+  return config;
 }

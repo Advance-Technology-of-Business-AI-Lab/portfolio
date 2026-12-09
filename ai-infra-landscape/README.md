@@ -1,6 +1,6 @@
-# AI Infrastructure Engineering Landscape
+# Personal Capability Atlas
 
-From Distributed Systems to Heterogeneous Computing
+Engineering · System Design · Technical Research
 
 Author — Friedrich·Vladimir·Fuh·von·Blücher
 

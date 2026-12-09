@@ -6254,8 +6254,8 @@
   "profiles": [
     {
       "id": "full",
-      "title": "Full Technical Landscape",
-      "subtitle": "From Distributed Systems to Heterogeneous Computing",
+      "title": "Full Capability Atlas",
+      "subtitle": "Engineering · System Design · Technical Research",
       "published": true,
       "categories": [
         "Engineering Foundation",
@@ -6473,7 +6473,7 @@
     {
       "id": "ai-infra",
       "title": "AI Infrastructure",
-      "subtitle": "From Distributed Systems to Heterogeneous Computing",
+      "subtitle": "Engineering · System Design · Technical Research",
       "published": true,
       "categories": [
         "Distributed Systems and Cloud Native",
@@ -6649,7 +6649,7 @@
     {
       "id": "inference",
       "title": "LLM Inference Engineer",
-      "subtitle": "From Distributed Systems to Heterogeneous Computing",
+      "subtitle": "Engineering · System Design · Technical Research",
       "published": true,
       "categories": [
         "LLM Inference",
@@ -6740,7 +6740,7 @@
     {
       "id": "agent",
       "title": "Agent Runtime Architect",
-      "subtitle": "From Distributed Systems to Heterogeneous Computing",
+      "subtitle": "Engineering · System Design · Technical Research",
       "published": true,
       "categories": [
         "MaaS Infrastructure",
@@ -6814,7 +6814,7 @@
     {
       "id": "cuda-cann",
       "title": "CUDA/CANN Engineering",
-      "subtitle": "From Distributed Systems to Heterogeneous Computing",
+      "subtitle": "Engineering · System Design · Technical Research",
       "published": true,
       "categories": [
         "NVIDIA CUDA",
@@ -6907,7 +6907,7 @@
     {
       "id": "wearable",
       "title": "Wearable AI",
-      "subtitle": "From Distributed Systems to Heterogeneous Computing",
+      "subtitle": "Engineering · System Design · Technical Research",
       "published": true,
       "categories": [
         "Wearable AI and Vertical Intelligence",
@@ -6985,7 +6985,7 @@
     {
       "id": "backend",
       "title": "Backend Engineering",
-      "subtitle": "From Distributed Systems to Heterogeneous Computing",
+      "subtitle": "Engineering · System Design · Technical Research",
       "published": true,
       "categories": [
         "Engineering Foundation",

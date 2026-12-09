@@ -191,7 +191,7 @@ const namedLinks = [
   ["Training Plan", "Edge-Cloud Agent"],
 ];
 const definitions = [
-  ["full", "Full Technical Landscape", groups.map((g) => g[0])],
+  ["full", "Full Capability Atlas", groups.map((g) => g[0])],
   ["ai-infra", "AI Infrastructure", groups.slice(1, 11).map((g) => g[0])],
   [
     "inference",
@@ -219,7 +219,7 @@ const definitions = [
 const profiles = definitions.map(([id, title, categories]) => ({
   id,
   title,
-  subtitle: "From Distributed Systems to Heterogeneous Computing",
+  subtitle: "Engineering · System Design · Technical Research",
   published: id !== "custom",
   categories,
   selected: technologies

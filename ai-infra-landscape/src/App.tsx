@@ -19,7 +19,7 @@ import { verifyKey } from "./utils/edit-mode";
 import { downloadJSON } from "./utils/export";
 const translate = {
   en: {
-    title: "AI Infrastructure Engineering Landscape",
+    title: "Personal Capability Atlas",
     profile: "Presentation profile",
     search: "Find a technology",
     all: "All domains",
@@ -28,7 +28,7 @@ const translate = {
     tools: "Tools",
     references: "References",
     settings: "Settings",
-    about: "A personal technical research map",
+    about: "Personal skills, engineering and technical research",
     scope:
       "This registry documents research scope. Statuses describe explicitly entered experience. Unscored dimensions remain unassigned.",
     concept:
@@ -38,7 +38,7 @@ const translate = {
       "Static investigation guides. Inclusion does not assert personal production incident experience.",
   },
   zh: {
-    title: "AI 基础设施工程技术地图",
+    title: "个人能力图谱",
     profile: "展示主题",
     search: "搜索技术",
     all: "全部领域",
@@ -47,7 +47,7 @@ const translate = {
     tools: "排查工具",
     references: "官方参考",
     settings: "设置",
-    about: "个人技术研究主页",
+    about: "个人能力与技术履历",
     scope:
       "本注册表记录技术研究范围。能力状态由作者明确录入，未评分的维度保持空值。",
     concept: "概念学习路线，不代表个人履历时间。连线表示技术关联。",
@@ -104,6 +104,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = translate[lang].title;
     localStorage.setItem("landscape.language", lang);
   }, [lang]);
   useEffect(() => {
@@ -225,7 +226,7 @@ export default function App() {
     >
       <header className="site-header">
         <a href={"#/profile/" + (config.profiles.find(p => p.published)?.id || "full")} className="wordmark">
-          V / Research
+          V / Atlas
         </a>
         <nav>
           <a href="../">Portfolio</a>
@@ -246,7 +247,7 @@ export default function App() {
           <h1>{text.title}</h1>
           <p className="subtitle">
             {profile?.subtitle ||
-              "From Distributed Systems to Heterogeneous Computing"}
+              "Engineering · System Design · Technical Research"}
           </p>
           <p className="author">{config.author}</p>
           <p className="scope">{text.scope}</p>

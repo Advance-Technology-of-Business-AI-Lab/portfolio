@@ -177,7 +177,7 @@ export function renderSVG(
         (width - 24) +
         '" y="24" text-anchor="end" fill="' +
         ink +
-        '" opacity=".45" font-size="12">AI Infrastructure Landscape</text>'
+        '" opacity=".45" font-size="12">Personal Capability Atlas</text>'
       : "") +
     "</g></svg>"
   );
