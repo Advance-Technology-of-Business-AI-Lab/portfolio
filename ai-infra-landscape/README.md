@@ -115,3 +115,5 @@ For a standalone repository, move project contents to its root, remove the workf
 ## Page management revision
 
 Manage opens a password dialog. The owner-specified password is 1234. Page visibility, chart availability, order, content, dimensions and layout are editable only after unlocking. The Pages tab controls published profiles and allowed visualization pages. Visitors browse only published selections. The public knowledge-guide section, README download list and public export controls have been removed. Image tools remain in the editor. Browser drafts still require public configuration export and a repository commit to update other visitors. The front-end password gate provides no confidential-data protection.
+
+The Google-style interface bundles a roughly 50 KB Chinese UI font subset derived from Noto Sans SC. Its modified family name is Landscape UI and its OFL license is included in public/fonts/OFL.txt. The application requests no full-sized external font.

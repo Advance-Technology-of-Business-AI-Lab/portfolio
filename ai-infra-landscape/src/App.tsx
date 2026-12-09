@@ -174,6 +174,7 @@ export default function App() {
         setError("Edit key did not match the published digest.");
         return;
       }
+      setError("");
       let restored: Config | null = null;
       try {
         restored = loadDraft();
