@@ -127,7 +127,6 @@ export default function App() {
   useEffect(() => {
     if (profile) {
       setChart(profile.defaultChart);
-      setTheme(profile.style);
     }
   }, [profile?.id]);
   const selectedChart = profile?.charts.includes(chart)
@@ -200,6 +199,19 @@ export default function App() {
     setProfileId(id);
     setDetail(null);
   }
+  function exitManagement() {
+    setEditing(false);
+    setPreview(false);
+    setSettings(false);
+    setDraft(null);
+    setDetail(null);
+    setError("");
+    setNotice("");
+    const publicProfiles = published?.profiles.filter(p => p.published) || [];
+    if (!publicProfiles.some(p => p.id === profileId)) {
+      changeProfile(publicProfiles[0]?.id || "full");
+    }
+  }
   async function importFile(file: File) {
     try {
       if (file.size > 8_000_000) throw Error("Configuration exceeds 8 MB.");
@@ -236,9 +248,15 @@ export default function App() {
           <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
             {theme === "dark" ? "Light" : "Dark"}
           </button>
-          <button onClick={() => setSettings(true)}>
-            {lang === "zh" ? "管理" : "Manage"}
-          </button>
+          {editing || preview ? (
+            <button onClick={exitManagement}>
+              {lang === "zh" ? "退出管理" : "Exit management"}
+            </button>
+          ) : (
+            <button onClick={() => setSettings(true)}>
+              {lang === "zh" ? "管理" : "Manage"}
+            </button>
+          )}
         </nav>
       </header>
       <main className="shell">
@@ -387,14 +405,7 @@ export default function App() {
               >
                 Clear Local Draft
               </button>
-              <button
-                onClick={() => {
-                  setEditing(false);
-                  setDraft(null);
-                  setPreview(false);
-                  changeProfile(published!.profiles[0].id);
-                }}
-              >
+              <button onClick={exitManagement}>
                 Exit edit mode
               </button>
             </div>
