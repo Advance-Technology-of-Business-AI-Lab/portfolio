@@ -1,5 +1,7 @@
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 const zh: Record<string, string> = {
+  Pages: "页面展示管理",
+  "Published pages": "已开放页面",
   Portfolio: "作品集",
   Light: "浅色",
   Dark: "深色",

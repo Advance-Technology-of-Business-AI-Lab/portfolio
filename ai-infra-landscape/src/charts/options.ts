@@ -57,7 +57,7 @@ export function chartOption(
     backgroundColor: "transparent",
     color: [p.color, ...palette.slice(1)],
     textStyle: {
-      fontFamily: "Times New Roman, serif",
+      fontFamily: "Arial, sans-serif",
       color: ink,
       fontSize: 14,
     },

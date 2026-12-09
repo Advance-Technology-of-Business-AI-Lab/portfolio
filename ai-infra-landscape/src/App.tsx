@@ -85,7 +85,11 @@ export default function App() {
         if (!r.ok) throw Error("Cannot load published configuration.");
         return r.json();
       })
-      .then((c) => setPublished(parseConfig(c)))
+      .then((c) => {
+        const next = parseConfig(c);
+        setPublished(next);
+        if (!location.hash) setProfileId(next.profiles.find(p => p.published)?.id || next.profiles[0].id);
+      })
       .catch((e) => setError(String(e)));
   }, []);
   useEffect(() => {
@@ -117,7 +121,7 @@ export default function App() {
   }, [draft, editing]);
   const config = (editing ? draft : preview ? draft : published) || published;
   const profile = config?.profiles.find(
-    (p) => p.id === profileId && (editing || !preview || p.published),
+    (p) => p.id === profileId && (editing || p.published),
   );
   useEffect(() => {
     if (profile) {
@@ -148,7 +152,9 @@ export default function App() {
       }
     : null;
   const nodes =
-    config && filteredProfile ? visibleNodes(config, filteredProfile, selectedChart) : [];
+    config && filteredProfile
+      ? visibleNodes(config, filteredProfile, selectedChart)
+      : [];
   const selectNode = useCallback(
     (id: string) => {
       if (!config || !filteredProfile) return;
@@ -174,7 +180,11 @@ export default function App() {
       } catch {
         setError("Stored draft is invalid. Published configuration restored.");
       }
-      setDraft(restored || structuredClone(published));
+      setDraft(
+        restored
+          ? { ...restored, editKeyDigest: published.editKeyDigest }
+          : structuredClone(published),
+      );
       setEditing(true);
       setPreview(false);
       setSettings(false);
@@ -213,7 +223,7 @@ export default function App() {
       style={{ "--accent": profile?.color } as React.CSSProperties}
     >
       <header className="site-header">
-        <a href="#/profile/full" className="wordmark">
+        <a href={"#/profile/" + (config.profiles.find(p => p.published)?.id || "full")} className="wordmark">
           V / Research
         </a>
         <nav>
@@ -224,7 +234,9 @@ export default function App() {
           <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
             {theme === "dark" ? "Light" : "Dark"}
           </button>
-          <button onClick={() => setSettings(true)}>{text.settings}</button>
+          <button onClick={() => setSettings(true)}>
+            {lang === "zh" ? "管理" : "Manage"}
+          </button>
         </nav>
       </header>
       <main className="shell">
@@ -238,40 +250,42 @@ export default function App() {
           <p className="author">{config.author}</p>
           <p className="scope">{text.scope}</p>
         </section>
-        <div className={"config-state " + (editing ? "draft" : "")}>
-          <strong>
-            {editing
-              ? "Local Draft"
-              : preview
-                ? "Public Preview"
-                : "Published Configuration"}
-          </strong>
-          <span>
-            {editing
-              ? "Changes save in this browser. Export and commit to publish."
-              : preview
-                ? "Previewing the public export of your local draft."
-                : config.date + " · Static, versioned research registry"}
-          </span>
-          {preview && (
-            <button
-              onClick={() => {
-                setDraft(loadDraft());
-                setEditing(true);
-                setPreview(false);
-              }}
-            >
-              Return to editor
-            </button>
-          )}
-        </div>
-        {error && (
+        {(editing || preview) && (
+          <div className={"config-state " + (editing ? "draft" : "")}>
+            <strong>
+              {editing
+                ? "Local Draft"
+                : preview
+                  ? "Public Preview"
+                  : "Published Configuration"}
+            </strong>
+            <span>
+              {editing
+                ? "Changes save in this browser. Export and commit to publish."
+                : preview
+                  ? "Previewing the public export of your local draft."
+                  : config.date + " · Static, versioned research registry"}
+            </span>
+            {preview && (
+              <button
+                onClick={() => {
+                  setDraft(loadDraft());
+                  setEditing(true);
+                  setPreview(false);
+                }}
+              >
+                Return to editor
+              </button>
+            )}
+          </div>
+        )}
+        {error && !settings && (
           <div className="alert" role="alert">
             {error}
             <button onClick={() => setError("")}>Dismiss</button>
           </div>
         )}
-        {notice && (
+        {(editing || preview) && notice && (
           <p className="notice" role="status">
             {notice}
           </p>
@@ -447,7 +461,7 @@ export default function App() {
           {!profile || !filteredProfile ? (
             <p>
               This profile is unavailable.{" "}
-              <a href="#/profile/full">Open the published landscape</a>
+              <a href={"#/profile/" + (config.profiles.find(p => p.published)?.id || "full")}>Open the published landscape</a>
             </p>
           ) : (
             <>
@@ -461,28 +475,31 @@ export default function App() {
                     : "Display weight"}
                 </span>
               </div>
-              <nav className="chart-tabs" aria-label="Visualization">
-                {profile.charts.map((c) => (
-                  <button
-                    key={c}
-                    className={selectedChart === c ? "active" : ""}
-                    onClick={() => {
-                      setChart(c);
-                      setDetail(null);
-                    }}
-                  >
-                    {chartLabels[c]}
-                  </button>
-                ))}
-              </nav>
-              <div className="chart-frame">
-                <Chart
-                  config={config}
-                  profile={filteredProfile}
-                  kind={selectedChart}
-                  dark={theme === "dark"}
-                  onSelect={selectNode}
-                />
+              <div className="visualization-layout">
+                <nav className="chart-tabs" aria-label="Published pages">
+                  {profile.charts.map((c) => (
+                    <button
+                      key={c}
+                      className={selectedChart === c ? "active" : ""}
+                      aria-current={selectedChart === c ? "page" : undefined}
+                      onClick={() => {
+                        setChart(c);
+                        setDetail(null);
+                      }}
+                    >
+                      {chartLabels[c]}
+                    </button>
+                  ))}
+                </nav>
+                <div className="chart-frame">
+                  <Chart
+                    config={config}
+                    profile={filteredProfile}
+                    kind={selectedChart}
+                    dark={theme === "dark"}
+                    onSelect={selectNode}
+                  />
+                </div>
               </div>
               <p className="chart-note">
                 {["timeline", "sankey", "network"].includes(selectedChart)
@@ -493,14 +510,16 @@ export default function App() {
                       ? "Rows are technologies, columns are self-assessed dimensions. Gray cells are unassigned."
                       : "Click a technology for details. Counts and display weights describe the selected registry, independent of production experience."}
               </p>
-              <ExportPanel
-                language={lang}
-                key={profile.id + selectedChart}
-                config={config}
-                profile={filteredProfile}
-                chart={selectedChart}
-                onError={setError}
-              />
+              {editing && (
+                <ExportPanel
+                  language={lang}
+                  key={profile.id + selectedChart}
+                  config={config}
+                  profile={filteredProfile}
+                  chart={selectedChart}
+                  onError={setError}
+                />
+              )}
               <section className="registry">
                 <h2>{text.index}</h2>
                 <div className="registry-grid">
@@ -527,88 +546,11 @@ export default function App() {
                     ))}
                 </div>
               </section>
-              <section className="problems">
-                <h2>{text.problem}</h2>
-                <p>{text.problemNote}</p>
-                <div className="problem-grid">
-                  {config.problems
-                    .filter(
-                      (p) =>
-                        p.visible &&
-                        p.technologies.length > 0 &&
-                        p.technologies.every((id) =>
-                          nodes.some((t) => t.id === id),
-                        ),
-                    )
-                    .map((p) => (
-                      <details key={p.id}>
-                        <summary>{p.title}</summary>
-                        <p>{p.cause}</p>
-                        <p>
-                          <strong>{text.tools}</strong> · {p.tools}
-                        </p>
-                        <div className="technology-chips">
-                          {p.technologies.map((id) => (
-                            <button
-                              key={id}
-                              onClick={() =>
-                                setDetail(nodes.find((t) => t.id === id)!)
-                              }
-                            >
-                              {nodes.find((t) => t.id === id)!.name}
-                            </button>
-                          ))}
-                        </div>
-                        <p>
-                          {p.references.map((url, i) => (
-                            <a
-                              href={url}
-                              key={url}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {text.references} {i + 1}{" "}
-                            </a>
-                          ))}
-                        </p>
-                      </details>
-                    ))}
-                </div>
-              </section>
             </>
           )}
         </section>
-        <section className="downloads">
-          <h2>README-ready diagrams</h2>
-          <p>
-            Generated from the published registry at build time. Interactive
-            exports above use your current selection.
-          </p>
-          <div className="actions">
-            {[
-              "ai-infra-landscape.svg",
-              "ai-infra-landscape.png",
-              "technology-distribution.svg",
-              "technology-evolution.svg",
-              "cuda-cann-landscape.svg",
-              "inference-engine-landscape.svg",
-              "capability-matrix.svg",
-              "wearable-ai-landscape.svg",
-            ].map((name) => (
-              <a
-                download
-                href={import.meta.env.BASE_URL + "exports/" + name}
-                key={name}
-              >
-                {name}
-              </a>
-            ))}
-          </div>
-        </section>
       </main>
-      <footer className="shell">
-        Phase I · Static, Configurable, Visual and Deployable · {config.author}
-      </footer>
+      <footer className="shell">{config.author}</footer>
       {settings && (
         <div className="modal-backdrop" onClick={() => setSettings(false)}>
           <section
@@ -625,15 +567,18 @@ export default function App() {
             >
               ×
             </button>
-            <h2>Edit mode</h2>
+            <h2>
+              {lang === "zh" ? "页面管理与排版" : "Manage pages and layout"}
+            </h2>
             <p>
-              Enter the published Edit Key to manage a local draft. This
-              browser-side gate prevents casual edits and can be bypassed with
-              browser tools. GitHub permissions govern published files.
+              {lang === "zh"
+                ? "输入管理密码，选择可展示的页面，调整内容、维度与排版。"
+                : "Enter your management password to choose visible pages and edit content, dimensions and layout."}
             </p>
+            {error && <p role="alert">{error}</p>}
             <form onSubmit={unlock}>
               <label>
-                Edit Key
+                {lang === "zh" ? "管理密码" : "Management password"}
                 <input
                   autoFocus
                   type="password"
@@ -645,9 +590,9 @@ export default function App() {
               <button>Enter edit mode</button>
             </form>
             <p>
-              Default setup key is documented in the project README. Use the
-              editor to set your own digest, then export and commit the public
-              configuration.
+              {lang === "zh"
+                ? "修改保存在当前浏览器。向所有访客更新时，请导出公开配置并提交仓库。"
+                : "Changes save in this browser. Export and commit the public configuration to update all visitors."}
             </p>
           </section>
         </div>

@@ -10,7 +10,6 @@ import {
   type Technology,
 } from "../schemas/config";
 import { chartLabels } from "../charts/options";
-import { digestKey } from "../utils/edit-mode";
 export function Editor({
   language = "en",
   config,
@@ -24,7 +23,7 @@ export function Editor({
   onChange: (c: Config) => void;
   onProfile: (id: string) => void;
 }) {
-  const [tab, setTab] = useState("Selection"),
+  const [tab, setTab] = useState("Pages"),
     [selected, setSelected] = useState(config.technologies[0]?.id || ""),
     [search, setSearch] = useState(""),
     [message, setMessage] = useState("");
@@ -114,12 +113,11 @@ export function Editor({
       </div>
       <nav className="tabs">
         {[
+          "Pages",
           "Selection",
           "Technology",
           "Presentation",
           "Relationships",
-          "Troubleshooting",
-          "Edit Key",
         ].map((label) => (
           <button
             className={tab === label ? "active" : ""}
@@ -130,6 +128,81 @@ export function Editor({
           </button>
         ))}
       </nav>
+
+      {tab === "Pages" && (
+        <div className="page-manager">
+          <p>
+            {language === "zh"
+              ? "勾选访客可以浏览的主题和图表页面。点击主题名称可调整该主题的内容、权重与排版。"
+              : "Choose which profiles and visualization pages visitors can browse. Select a profile to edit its content, weights and layout."}
+          </p>
+          {config.profiles.map((page) => (
+            <section className="managed-page" key={page.id}>
+              <div className="managed-page-heading">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={page.published}
+                    disabled={
+                      page.published &&
+                      config.profiles.filter((p) => p.published).length === 1
+                    }
+                    onChange={() =>
+                      patch({
+                        profiles: config.profiles.map((p) =>
+                          p.id === page.id
+                            ? { ...p, published: !p.published }
+                            : p,
+                        ),
+                      })
+                    }
+                  />
+                  {language === "zh" ? "对访客展示" : "Visible to visitors"}
+                </label>
+                <button
+                  className={page.id === profile.id ? "active" : ""}
+                  onClick={() => onProfile(page.id)}
+                >
+                  {page.title}
+                </button>
+              </div>
+              <div className="checks">
+                {chartTypes.map((kind) => (
+                  <label key={kind}>
+                    <input
+                      type="checkbox"
+                      checked={page.charts.includes(kind)}
+                      disabled={
+                        page.charts.length === 1 && page.charts.includes(kind)
+                      }
+                      onChange={() => {
+                        const charts = toggle(
+                          page.charts,
+                          kind,
+                        ) as Profile["charts"];
+                        patch({
+                          profiles: config.profiles.map((p) =>
+                            p.id === page.id
+                              ? {
+                                  ...p,
+                                  charts,
+                                  defaultChart: charts.includes(p.defaultChart)
+                                    ? p.defaultChart
+                                    : charts[0],
+                                }
+                              : p,
+                          ),
+                        });
+                      }}
+                    />
+                    {chartLabels[kind]}
+                  </label>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
       {tab === "Selection" && (
         <>
           <p>
@@ -659,54 +732,6 @@ export function Editor({
             </div>
           ))}
         </>
-      )}
-      {tab === "Troubleshooting" && (
-        <div className="checks">
-          {config.problems.map((p) => (
-            <label key={p.id}>
-              <input
-                type="checkbox"
-                checked={p.visible}
-                onChange={() =>
-                  patch({
-                    problems: config.problems.map((x) =>
-                      x.id === p.id ? { ...x, visible: !x.visible } : x,
-                    ),
-                  })
-                }
-              />
-              {p.title}
-            </label>
-          ))}
-        </div>
-      )}
-      {tab === "Edit Key" && (
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const key = new FormData(e.currentTarget).get("key") as string;
-            if (key.length < 8) {
-              setMessage("Use at least 8 characters.");
-              return;
-            }
-            patch({ editKeyDigest: await digestKey(key) });
-            setMessage(
-              "Edit key digest updated in this draft. Export public configuration and commit to publish the new digest.",
-            );
-            e.currentTarget?.reset();
-          }}
-        >
-          <p>
-            This browser-side gate prevents casual edits. It can be bypassed
-            with browser tools and protects no confidential data. A draft cannot
-            write to GitHub.
-          </p>
-          <label>
-            New edit key
-            <input name="key" type="password" minLength={8} required />
-          </label>
-          <button>Set local edit key</button>
-        </form>
       )}
       <p role="status">{message}</p>
     </section>,

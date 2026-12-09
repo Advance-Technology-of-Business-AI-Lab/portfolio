@@ -319,7 +319,7 @@ const config = {
   version: 1,
   author: "Friedrich·Vladimir·Fuh·von·Blücher",
   date: "2026-12-09",
-  editKeyDigest: createHash("sha256").update("landscape-edit").digest("hex"),
+  editKeyDigest: createHash("sha256").update("1234").digest("hex"),
   categories: groups.map((g) => ({ id: g[0], visible: true })),
   technologies,
   profiles,

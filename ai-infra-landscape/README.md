@@ -20,6 +20,8 @@ npm run preview
 
 The development server is a local build tool. The production deployment contains HTML, JavaScript, CSS, public JSON and images.
 
+The public view uses Google-style sans-serif typography and document navigation. Image export tools are available inside management mode.
+
 The project lives in `ai-infra-landscape/` in the portfolio repository. The deploy workflow lives at the repository root in `.github/workflows/deploy.yml`. The public application is served at `/portfolio/landscape/`.
 
 ## Data and meanings
@@ -32,17 +34,17 @@ Pie, donut and bar default to visible-node counts. Weighted mode uses each node'
 
 Category names, technical names and primary-reference titles remain in English in both interface languages. The Chinese interface translates navigation, research context, registry and troubleshooting headings.
 
-Troubleshooting cases are learning guides. Their presence asserts no personal incident-resolution experience. Reference links point to primary documentation or official data resources. Initial generic node descriptions specify research scope and can be expanded in the editor.
+Reference links point to primary documentation or official data resources. Initial generic node descriptions specify research scope and can be expanded in the editor.
 
 ## Edit and persist
 
-1. Open Settings. The initial setup Edit Key is `landscape-edit`.
+1. Open Settings. The initial setup Edit Key is `1234`.
 2. Enter edit mode to create or restore Local Draft.
 3. Use Selection to set global categories, per-profile categories and node selection.
 4. Use Technology to edit descriptions, category, status, weights, scores, chart visibility and private local notes.
 5. Use Presentation to edit titles, colors, density, chart availability, chart order and export dimensions. Create Custom Profile from any preset. New custom profiles start unpublished.
-6. Use Relationships to edit dependencies and Troubleshooting to choose public guides.
-7. Use Edit Key to replace the local digest. Export and publish that digest for subsequent public unlocks.
+6. Use Pages to choose which profiles and visualization pages visitors may browse. Use Relationships to edit dependencies.
+7. Content, scores, weights and layout are managed after unlocking with the owner-specified password 1234.
 8. Refresh and enter edit mode again to recover the browser draft.
 
 This Edit Key gate prevents casual edits. It can be bypassed with browser developer tools. It provides no confidential-data boundary and cannot change repository permissions. Never put secrets, internal data or credentials in published configuration. Keep genuinely private material in a local JSON file. LocalStorage persists on this browser and origin and provides no cloud sync.
@@ -109,3 +111,7 @@ For a standalone repository, move project contents to its root, remove the workf
 ## Validation
 
 `npm test` checks default data meanings, visibility composition, private-data removal, schema rejection, version migration and empty radar semantics. TypeScript and production image generation are part of every build. Browser acceptance covers all thirteen chart switches, editing, refresh recovery, JSON downloads, SVG/PNG/WebP downloads, profiles, themes and mobile layout.
+
+## Page management revision
+
+Manage opens a password dialog. The owner-specified password is 1234. Page visibility, chart availability, order, content, dimensions and layout are editable only after unlocking. The Pages tab controls published profiles and allowed visualization pages. Visitors browse only published selections. The public knowledge-guide section, README download list and public export controls have been removed. Image tools remain in the editor. Browser drafts still require public configuration export and a repository commit to update other visitors. The front-end password gate provides no confidential-data protection.

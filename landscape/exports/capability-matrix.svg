@@ -2,183 +2,183 @@
 <rect width="1888" height="3651" x="0" y="0" fill="none"></rect>
 <path d="M229.5 3580L229.5 35" fill="none" pointer-events="visible" stroke="#596579" stroke-linecap="round" class="zr2-cls-15"></path>
 <path d="M229.2 3580.5L1853 3580.5" fill="none" pointer-events="visible" stroke="#596579" stroke-linecap="round" class="zr2-cls-15"></path>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3569.6948)" fill="#293448">Java</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3549.0843)" fill="#293448">Python</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 3528.4738)" fill="#293448">Spring Boot</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 3507.8634)" fill="#293448">Spring Cloud</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3487.2529)" fill="#293448">MVC</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3466.6424)" fill="#293448">DDD</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3446.032)" fill="#293448">Microservices</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3425.4215)" fill="#293448">RPC</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 3404.811)" fill="#293448">Distributed Transaction</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3384.2006)" fill="#293448">XXL-JOB</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3363.5901)" fill="#293448">MySQL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3342.9797)" fill="#293448">PostgreSQL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3322.3692)" fill="#293448">Redis</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3301.7587)" fill="#293448">SQLite</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3281.1483)" fill="#293448">Room</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3260.5378)" fill="#293448">Kubernetes</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3239.9273)" fill="#293448">Docker</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3219.3169)" fill="#293448">GSLB</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3198.7064)" fill="#293448">CDN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3178.0959)" fill="#293448">DCN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3157.4855)" fill="#293448">Prometheus</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3136.875)" fill="#293448">Grafana</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3116.2645)" fill="#293448">Tracing</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 3095.6541)" fill="#293448">Rate Limiting</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 3075.0436)" fill="#293448">Circuit Breaker</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3054.4331)" fill="#293448">Idempotency</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3033.8227)" fill="#293448">Consistency</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 3013.2122)" fill="#293448">Multi-tenancy</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2992.6017)" fill="#293448">MaaS Gateway</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2971.9913)" fill="#293448">Provider Adapter</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2951.3808)" fill="#293448">Model Routing</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2930.7703)" fill="#293448">Intent Routing</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2910.1599)" fill="#293448">SSE</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2889.5494)" fill="#293448">Reasoning Effort</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2868.939)" fill="#293448">Token Accounting</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2848.3285)" fill="#293448">Guardrails</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2827.718)" fill="#293448">Evaluation</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2807.1076)" fill="#293448">Cache-aware Routing</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2786.4971)" fill="#293448">AgentScope</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2765.8866)" fill="#293448">Google ADK</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2745.2762)" fill="#293448">LangGraph</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2724.6657)" fill="#293448">Deep Agents</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2704.0552)" fill="#293448">Koog</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2683.4448)" fill="#293448">A2A</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2662.8343)" fill="#293448">Multi-Agent</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2642.2238)" fill="#293448">Tool Calling</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2621.6134)" fill="#293448">Agent Loop</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2601.0029)" fill="#293448">Session</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2580.3924)" fill="#293448">Workspace</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2559.782)" fill="#293448">Checkpoint</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2539.1715)" fill="#293448">Handoff</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2518.561)" fill="#293448">Sandbox</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2497.9506)" fill="#293448">Runtime Recovery</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2477.3401)" fill="#293448">vLLM</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2456.7297)" fill="#293448">SGLang</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2436.1192)" fill="#293448">TensorRT-LLM</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2415.5087)" fill="#293448">vLLM-Ascend</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2394.8983)" fill="#293448">MindIE</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2374.2878)" fill="#293448">Scheduler</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2353.6773)" fill="#293448">Model Runner</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2333.0669)" fill="#293448">Continuous Batching</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2312.4564)" fill="#293448">PagedAttention</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2291.8459)" fill="#293448">FlashAttention</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2271.2355)" fill="#293448">KV Cache</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2250.625)" fill="#293448">Prefix Cache</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2230.0145)" fill="#293448">Chunked Prefill</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2209.4041)" fill="#293448">Speculative Decoding</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2188.7936)" fill="#293448">Preemption</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2168.1831)" fill="#293448">TP</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2147.5727)" fill="#293448">PP</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2126.9622)" fill="#293448">DP</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2106.3517)" fill="#293448">EP</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 2085.7413)" fill="#293448">PD Disaggregation</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2065.1308)" fill="#293448">NCCL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2044.5203)" fill="#293448">HCCL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2023.9099)" fill="#293448">RDMA</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 2003.2994)" fill="#293448">RoCE</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1982.689)" fill="#293448">Mooncake</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1962.0785)" fill="#293448">KV Transfer</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1941.468)" fill="#293448">AllReduce</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1920.8576)" fill="#293448">AllGather</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1900.2471)" fill="#293448">AllToAll</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1879.6366)" fill="#293448">CNN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1859.0262)" fill="#293448">RNN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1838.4157)" fill="#293448">LSTM</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1817.8052)" fill="#293448">BERT</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1797.1948)" fill="#293448">Transformer</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1776.5843)" fill="#293448">Attention</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1755.9738)" fill="#293448">MHA</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1735.3634)" fill="#293448">GQA</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1714.7529)" fill="#293448">MLA</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1694.1424)" fill="#293448">FFN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1673.532)" fill="#293448">RoPE</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1652.9215)" fill="#293448">RMSNorm</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1632.311)" fill="#293448">MoE</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1611.7006)" fill="#293448">SFT</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1591.0901)" fill="#293448">DPO</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1570.4797)" fill="#293448">PPO</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1549.8692)" fill="#293448">GRPO</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1529.2587)" fill="#293448">RLHF</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1508.6483)" fill="#293448">LoRA</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1488.0378)" fill="#293448">QLoRA</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1467.4273)" fill="#293448">Distillation</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1446.8169)" fill="#293448">Agentic RL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1426.2064)" fill="#293448">Reward Design</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1405.5959)" fill="#293448">Model Evaluation</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1384.9855)" fill="#293448">CUDA Runtime</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1364.375)" fill="#293448">CUDA C++</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1343.7645)" fill="#293448">cuBLAS</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1323.1541)" fill="#293448">cuDNN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1302.5436)" fill="#293448">CUTLASS</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1281.9331)" fill="#293448">Triton</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1261.3227)" fill="#293448">CUDA Graph</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1240.7122)" fill="#293448">NVCC</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1220.1017)" fill="#293448">PTX</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1199.4913)" fill="#293448">SM</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1178.8808)" fill="#293448">Warp</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1158.2703)" fill="#293448">Tensor Core</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1137.6599)" fill="#293448">Shared Memory</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1117.0494)" fill="#293448">HBM</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1096.439)" fill="#293448">CANN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1075.8285)" fill="#293448">torch_npu</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 1055.218)" fill="#293448">Ascend C</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1034.6076)" fill="#293448">AscendCL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 1013.9971)" fill="#293448">ACLNN</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 993.3866)" fill="#293448">Triton Ascend</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 972.7762)" fill="#293448">GE</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 952.1657)" fill="#293448">BiSheng Compiler</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 931.5552)" fill="#293448">ACL Graph</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 910.9448)" fill="#293448">AI Core</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 890.3343)" fill="#293448">Cube</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 869.7238)" fill="#293448">Vector</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 849.1134)" fill="#293448">UB</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 828.5029)" fill="#293448">Tiling</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 807.8924)" fill="#293448">DataCopy</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 787.282)" fill="#293448">Double Buffer</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 766.6715)" fill="#293448">Nsight Systems</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 746.061)" fill="#293448">Nsight Compute</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 725.4506)" fill="#293448">PyTorch Profiler</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 704.8401)" fill="#293448">Perfetto</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 684.2297)" fill="#293448">CUPTI</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 663.6192)" fill="#293448">Triton Proton</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 643.0087)" fill="#293448">msProf</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 622.3983)" fill="#293448">MindStudio Insight</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 601.7878)" fill="#293448">msOpProf</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 581.1773)" fill="#293448">msDebug</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 560.5669)" fill="#293448">msSanitizer</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 539.9564)" fill="#293448">msProbe</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 519.3459)" fill="#293448">Physiological Data Modeling</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 498.7355)" fill="#293448">HRV</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 478.125)" fill="#293448">RMSSD</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 457.5145)" fill="#293448">RHR</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 436.9041)" fill="#293448">Sleep</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 416.2936)" fill="#293448">CTL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 395.6831)" fill="#293448">ATL</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 375.0727)" fill="#293448">TSB</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 354.4622)" fill="#293448">Personal Baseline</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 333.8517)" fill="#293448">Cold Start</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 313.2413)" fill="#293448">Time-series Analytics</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 292.6308)" fill="#293448">AI Insight</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 272.0203)" fill="#293448">Training Plan</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 251.4099)" fill="#293448">Edge-Cloud Agent</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 230.7994)" fill="#293448">ASR</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 210.189)" fill="#293448">TTS</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 189.5785)" fill="#293448">NLU</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 168.968)" fill="#293448">Audio Streaming</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" xml:space="preserve" transform="translate(221.24 148.3576)" fill="#293448">Video Encoding</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 127.7471)" fill="#293448">H.264</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 107.1366)" fill="#293448">H.265</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 86.5262)" fill="#293448">RTMP</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 65.9157)" fill="#293448">HLS</text>
-<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Times New Roman, serif;" transform="translate(221.24 45.3052)" fill="#293448">WebRTC</text>
-<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Times New Roman, serif;" y="6.5" transform="translate(391.616 3588)" fill="#596579">theory</text>
-<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Times New Roman, serif;" y="6.5" transform="translate(716.368 3588)" fill="#596579">architecture</text>
-<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Times New Roman, serif;" y="6.5" transform="translate(1041.12 3588)" fill="#596579">implementation</text>
-<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Times New Roman, serif;" y="6.5" transform="translate(1365.872 3588)" fill="#596579">troubleshooting</text>
-<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Times New Roman, serif;" y="6.5" transform="translate(1690.624 3588)" fill="#596579">optimization</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3569.6948)" fill="#293448">Java</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3549.0843)" fill="#293448">Python</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 3528.4738)" fill="#293448">Spring Boot</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 3507.8634)" fill="#293448">Spring Cloud</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3487.2529)" fill="#293448">MVC</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3466.6424)" fill="#293448">DDD</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3446.032)" fill="#293448">Microservices</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3425.4215)" fill="#293448">RPC</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 3404.811)" fill="#293448">Distributed Transaction</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3384.2006)" fill="#293448">XXL-JOB</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3363.5901)" fill="#293448">MySQL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3342.9797)" fill="#293448">PostgreSQL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3322.3692)" fill="#293448">Redis</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3301.7587)" fill="#293448">SQLite</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3281.1483)" fill="#293448">Room</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3260.5378)" fill="#293448">Kubernetes</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3239.9273)" fill="#293448">Docker</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3219.3169)" fill="#293448">GSLB</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3198.7064)" fill="#293448">CDN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3178.0959)" fill="#293448">DCN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3157.4855)" fill="#293448">Prometheus</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3136.875)" fill="#293448">Grafana</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3116.2645)" fill="#293448">Tracing</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 3095.6541)" fill="#293448">Rate Limiting</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 3075.0436)" fill="#293448">Circuit Breaker</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3054.4331)" fill="#293448">Idempotency</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3033.8227)" fill="#293448">Consistency</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 3013.2122)" fill="#293448">Multi-tenancy</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2992.6017)" fill="#293448">MaaS Gateway</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2971.9913)" fill="#293448">Provider Adapter</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2951.3808)" fill="#293448">Model Routing</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2930.7703)" fill="#293448">Intent Routing</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2910.1599)" fill="#293448">SSE</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2889.5494)" fill="#293448">Reasoning Effort</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2868.939)" fill="#293448">Token Accounting</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2848.3285)" fill="#293448">Guardrails</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2827.718)" fill="#293448">Evaluation</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2807.1076)" fill="#293448">Cache-aware Routing</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2786.4971)" fill="#293448">AgentScope</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2765.8866)" fill="#293448">Google ADK</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2745.2762)" fill="#293448">LangGraph</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2724.6657)" fill="#293448">Deep Agents</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2704.0552)" fill="#293448">Koog</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2683.4448)" fill="#293448">A2A</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2662.8343)" fill="#293448">Multi-Agent</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2642.2238)" fill="#293448">Tool Calling</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2621.6134)" fill="#293448">Agent Loop</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2601.0029)" fill="#293448">Session</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2580.3924)" fill="#293448">Workspace</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2559.782)" fill="#293448">Checkpoint</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2539.1715)" fill="#293448">Handoff</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2518.561)" fill="#293448">Sandbox</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2497.9506)" fill="#293448">Runtime Recovery</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2477.3401)" fill="#293448">vLLM</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2456.7297)" fill="#293448">SGLang</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2436.1192)" fill="#293448">TensorRT-LLM</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2415.5087)" fill="#293448">vLLM-Ascend</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2394.8983)" fill="#293448">MindIE</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2374.2878)" fill="#293448">Scheduler</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2353.6773)" fill="#293448">Model Runner</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2333.0669)" fill="#293448">Continuous Batching</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2312.4564)" fill="#293448">PagedAttention</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2291.8459)" fill="#293448">FlashAttention</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2271.2355)" fill="#293448">KV Cache</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2250.625)" fill="#293448">Prefix Cache</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2230.0145)" fill="#293448">Chunked Prefill</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2209.4041)" fill="#293448">Speculative Decoding</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2188.7936)" fill="#293448">Preemption</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2168.1831)" fill="#293448">TP</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2147.5727)" fill="#293448">PP</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2126.9622)" fill="#293448">DP</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2106.3517)" fill="#293448">EP</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 2085.7413)" fill="#293448">PD Disaggregation</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2065.1308)" fill="#293448">NCCL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2044.5203)" fill="#293448">HCCL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2023.9099)" fill="#293448">RDMA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 2003.2994)" fill="#293448">RoCE</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1982.689)" fill="#293448">Mooncake</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1962.0785)" fill="#293448">KV Transfer</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1941.468)" fill="#293448">AllReduce</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1920.8576)" fill="#293448">AllGather</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1900.2471)" fill="#293448">AllToAll</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1879.6366)" fill="#293448">CNN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1859.0262)" fill="#293448">RNN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1838.4157)" fill="#293448">LSTM</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1817.8052)" fill="#293448">BERT</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1797.1948)" fill="#293448">Transformer</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1776.5843)" fill="#293448">Attention</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1755.9738)" fill="#293448">MHA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1735.3634)" fill="#293448">GQA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1714.7529)" fill="#293448">MLA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1694.1424)" fill="#293448">FFN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1673.532)" fill="#293448">RoPE</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1652.9215)" fill="#293448">RMSNorm</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1632.311)" fill="#293448">MoE</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1611.7006)" fill="#293448">SFT</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1591.0901)" fill="#293448">DPO</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1570.4797)" fill="#293448">PPO</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1549.8692)" fill="#293448">GRPO</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1529.2587)" fill="#293448">RLHF</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1508.6483)" fill="#293448">LoRA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1488.0378)" fill="#293448">QLoRA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1467.4273)" fill="#293448">Distillation</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1446.8169)" fill="#293448">Agentic RL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1426.2064)" fill="#293448">Reward Design</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1405.5959)" fill="#293448">Model Evaluation</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1384.9855)" fill="#293448">CUDA Runtime</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1364.375)" fill="#293448">CUDA C++</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1343.7645)" fill="#293448">cuBLAS</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1323.1541)" fill="#293448">cuDNN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1302.5436)" fill="#293448">CUTLASS</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1281.9331)" fill="#293448">Triton</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1261.3227)" fill="#293448">CUDA Graph</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1240.7122)" fill="#293448">NVCC</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1220.1017)" fill="#293448">PTX</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1199.4913)" fill="#293448">SM</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1178.8808)" fill="#293448">Warp</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1158.2703)" fill="#293448">Tensor Core</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1137.6599)" fill="#293448">Shared Memory</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1117.0494)" fill="#293448">HBM</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1096.439)" fill="#293448">CANN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1075.8285)" fill="#293448">torch_npu</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 1055.218)" fill="#293448">Ascend C</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1034.6076)" fill="#293448">AscendCL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 1013.9971)" fill="#293448">ACLNN</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 993.3866)" fill="#293448">Triton Ascend</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 972.7762)" fill="#293448">GE</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 952.1657)" fill="#293448">BiSheng Compiler</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 931.5552)" fill="#293448">ACL Graph</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 910.9448)" fill="#293448">AI Core</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 890.3343)" fill="#293448">Cube</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 869.7238)" fill="#293448">Vector</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 849.1134)" fill="#293448">UB</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 828.5029)" fill="#293448">Tiling</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 807.8924)" fill="#293448">DataCopy</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 787.282)" fill="#293448">Double Buffer</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 766.6715)" fill="#293448">Nsight Systems</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 746.061)" fill="#293448">Nsight Compute</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 725.4506)" fill="#293448">PyTorch Profiler</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 704.8401)" fill="#293448">Perfetto</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 684.2297)" fill="#293448">CUPTI</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 663.6192)" fill="#293448">Triton Proton</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 643.0087)" fill="#293448">msProf</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 622.3983)" fill="#293448">MindStudio Insight</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 601.7878)" fill="#293448">msOpProf</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 581.1773)" fill="#293448">msDebug</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 560.5669)" fill="#293448">msSanitizer</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 539.9564)" fill="#293448">msProbe</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 519.3459)" fill="#293448">Physiological Data Modeling</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 498.7355)" fill="#293448">HRV</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 478.125)" fill="#293448">RMSSD</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 457.5145)" fill="#293448">RHR</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 436.9041)" fill="#293448">Sleep</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 416.2936)" fill="#293448">CTL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 395.6831)" fill="#293448">ATL</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 375.0727)" fill="#293448">TSB</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 354.4622)" fill="#293448">Personal Baseline</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 333.8517)" fill="#293448">Cold Start</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 313.2413)" fill="#293448">Time-series Analytics</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 292.6308)" fill="#293448">AI Insight</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 272.0203)" fill="#293448">Training Plan</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 251.4099)" fill="#293448">Edge-Cloud Agent</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 230.7994)" fill="#293448">ASR</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 210.189)" fill="#293448">TTS</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 189.5785)" fill="#293448">NLU</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 168.968)" fill="#293448">Audio Streaming</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" xml:space="preserve" transform="translate(221.24 148.3576)" fill="#293448">Video Encoding</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 127.7471)" fill="#293448">H.264</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 107.1366)" fill="#293448">H.265</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 86.5262)" fill="#293448">RTMP</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 65.9157)" fill="#293448">HLS</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Arial, sans-serif;" transform="translate(221.24 45.3052)" fill="#293448">WebRTC</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Arial, sans-serif;" y="6.5" transform="translate(391.616 3588)" fill="#596579">theory</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Arial, sans-serif;" y="6.5" transform="translate(716.368 3588)" fill="#596579">architecture</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Arial, sans-serif;" y="6.5" transform="translate(1041.12 3588)" fill="#596579">implementation</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Arial, sans-serif;" y="6.5" transform="translate(1365.872 3588)" fill="#596579">troubleshooting</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Arial, sans-serif;" y="6.5" transform="translate(1690.624 3588)" fill="#596579">optimization</text>
 <path d="M229 3559.1l325.3 0l0 21.1l-325.3 0Z" fill="#edf0f5" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr2-cls-16"></path>
 <path d="M553.7 3559.1l325.3 0l0 21.1l-325.3 0Z" fill="#edf0f5" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr2-cls-16"></path>
 <path d="M878.5 3559.1l325.3 0l0 21.1l-325.3 0Z" fill="#edf0f5" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr2-cls-16"></path>

@@ -4,7 +4,7 @@
   font-display: swap;
 }
 :root {
-  font-family: "Times New Roman", Times, LandscapeCJK, serif;
+  font-family: Arial, Helvetica, LandscapeCJK, sans-serif;
   color: #243044;
   background: #fff;
   font-synthesis: none;
@@ -588,5 +588,135 @@ footer {
   }
   .author {
     overflow-wrap: anywhere;
+  }
+}
+
+/* Documentation-style navigation and password-gated management. */
+:root {
+  --accent: #1a73e8;
+  --ink: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --soft: #f8f9fa;
+}
+:root[data-theme="dark"] {
+  --accent: #8ab4f8;
+  --ink: #e8eaed;
+  --muted: #bdc1c6;
+  --line: #3c4043;
+  --soft: #202124;
+}
+h1 {
+  font-size: clamp(2rem, 3.4vw, 3.3rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  max-width: 1100px;
+}
+h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.wordmark {
+  font-weight: 500;
+  color: var(--accent);
+}
+.intro {
+  padding-top: 2.4rem;
+}
+.subtitle {
+  font-size: 1.15rem;
+}
+button,
+select,
+input,
+textarea {
+  border-radius: 4px;
+}
+.site-header {
+  min-height: 65px;
+}
+.visualization-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+.chart-tabs {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  margin: 0;
+  border-left: 1px solid var(--line);
+  padding: 0 0 0 0.65rem;
+}
+.chart-tabs button {
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.chart-tabs button.active {
+  background: #e8f0fe !important;
+  color: #1967d2;
+  border-radius: 0 20px 20px 0;
+}
+:root[data-theme="dark"] .chart-tabs button.active {
+  background: #28364d !important;
+  color: #8ab4f8;
+}
+.chart-frame {
+  min-width: 0;
+  width: 100%;
+}
+.chart {
+  min-width: 0;
+}
+.editor {
+  background: var(--paper);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+}
+.managed-page {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.managed-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.page-manager > p {
+  color: var(--muted);
+}
+footer {
+  margin-top: 2rem !important;
+}
+@media (max-width: 850px) {
+  .visualization-layout {
+    grid-template-columns: 1fr;
+  }
+  .chart-tabs {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 0.5rem;
+  }
+  .chart-tabs button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .chart-tabs button.active {
+    border-radius: 20px;
   }
 }
