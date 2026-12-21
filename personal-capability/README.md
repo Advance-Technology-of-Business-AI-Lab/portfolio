@@ -1,21 +1,17 @@
-# 个人能力与工程实践主页
+# 个人能力与知识档案
 
-公开入口为 https://advance-technology-of-business-ai-lab.github.io/portfolio/landscape/ 。
+公开入口：https://advance-technology-of-business-ai-lab.github.io/portfolio/landscape/
 
-页面默认中文。按真实工程项目重新组织内容，使用附件 ZIP 与 HTML 中的 Foogle、Pocket 和 Vantage 项目说明、系统架构、验证记录及执行步骤。参考材料的暖白底色、细分隔线与低饱和配色用于视觉设计。
+个人主页独立介绍知识结构和能力层次。Engineering Editorial 呈现工程实践、架构方法与工作习惯，Research Lab 呈现持续研究领域和开放问题。页面默认中文，唯一通往作品展示的外部入口为“返回作品集”。
 
-## 编辑入口
+## 内容与维护
 
-- index.html 包含个人介绍、项目直达导航、三个项目的架构与验证说明、跨项目协同记录及四组技术领域。
-- resume.html 为基于现有项目材料整理的中文简历，支持浏览器打印与保存 PDF。
-- style.css 管理桌面、手机和打印排版。
-- site.js 仅增强旧链接兼容与打印操作。
-- assets/foogle-call-graph.png 和 pocket-offline-flow.png 来自用户附件。
-- assets/vantage-workbench.png 为 2026-12-21 截取的 Vantage 公开合成数据演示。
-- assets/capability-cn.ttf 为页面中文字符的轻量自托管字体，采用 Noto Sans SC 常规字重子集，授权见 assets/OFL.txt。
+- index.html：个人介绍、四个工程方向、四个能力维度和四个研究方向。
+- resume.html：对应的能力型简历，支持打印与保存 PDF。
+- style.css：编辑式排版、研究区视觉分层、导航选中态、移动端与打印样式。
+- site.js：旧能力主题链接兼容、章节导航选中态及打印。
+- assets/capability-cn.ttf：页面中文字符的自托管 Noto Sans SC 常规字重子集，授权见 assets/OFL.txt。
 
-正文、项目说明、技术领域和简历直接包含在 HTML 中。顶部始终提供“返回作品集”、Foogle、Pocket、Vantage 与个人简历链接，使用当前标签页正常跳转，支持浏览器返回。
+内容依据既有工程交流与已核对的工作方式，作保守的定性归纳。工程实践、架构设计和持续研究使用不同的文字标注。页面不展示项目名称、项目截图、案例、跑分或数值化熟练度，也不补写雇佣、学历或证书信息。
 
-四组技术领域保留原有十三个领域的 172 个技术名称。工程验证和持续研究分别在具体项目说明中标注，简历不填充附件中缺乏验证的雇佣经历或学历凭据。
-
-提交到 main 后，仓库根目录 .github/workflows/deploy.yml 校验脚本并部署静态页面。三个项目演示入口及旧静态图片导出链接继续可用。
+提交到 main 后，仓库级 GitHub Actions 自动部署静态页面。源码独立位于本目录，公开路径沿用 /portfolio/landscape/。

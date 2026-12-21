@@ -1,24 +1,27 @@
-const previousSections = {
- full: 'capabilities', 'ai-infra': 'cap-ai', agent: 'cap-ai',
- inference: 'cap-models', 'cuda-cann': 'cap-models',
- wearable: 'cap-wearable', backend: 'cap-systems'
+const profileSections = {
+ full: 'intro', 'ai-infra': 'engineering', agent: 'engineering',
+ inference: 'research', 'cuda-cann': 'research',
+ wearable: 'research', backend: 'engineering'
 };
-let destination;
+let section;
 if (location.hash.startsWith('#/profile/')) {
- destination = previousSections[location.hash.split('/')[2]] || 'capabilities';
-} else if (location.hash.startsWith('#project/')) {
- destination = 'project-' + location.hash.split('/')[1];
-} else if (location.hash === '#atlas') {
- destination = 'capabilities';
+ section = profileSections[location.hash.split('/')[2]] || 'intro';
+} else if (['#work', '#capabilities', '#atlas'].includes(location.hash)) {
+ section = 'engineering';
 }
-if (destination) {
- const target = document.getElementById(destination);
+if (section) {
+ const target = document.getElementById(section);
  if (target) {
-  if (target instanceof HTMLDetailsElement) target.open = true;
-  const notes = target.querySelector('.case-notes');
-  if (notes) notes.open = true;
-  history.replaceState(null, '', '#' + destination);
+  history.replaceState(null, '', '#' + section);
   requestAnimationFrame(() => target.scrollIntoView());
  }
+}
+for (const link of document.querySelectorAll('.navigation a[href^="#"]')) {
+ link.addEventListener('click', () => {
+  for (const item of document.querySelectorAll('.navigation a')) {
+   item.removeAttribute('aria-current');
+  }
+  link.setAttribute('aria-current', 'location');
+ });
 }
 document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
