@@ -30,9 +30,34 @@ h1, h2, h3, h4, p { margin: 0; }
 .brand strong { font-size: .78rem; font-weight: 500; color: var(--accent); letter-spacing: .06em; }
 .brand span { font-size: .75rem; color: var(--muted); }
 .navigation { display: flex; align-items: center; gap: 26px; font-size: .875rem; flex-wrap: wrap; }
-.navigation a { padding: 7px 0; }
-.navigation .back-link { border-bottom: 1px solid var(--accent); color: var(--accent); }
-.navigation .cv-link { border: 1px solid var(--line); padding-inline: 12px; }
+.navigation a {
+  padding: 7px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.navigation a:hover,
+.navigation a:focus-visible {
+  background: #e8ede8;
+  text-decoration: none;
+}
+.navigation a[aria-current="page"] {
+  background: #deebe5;
+  color: var(--accent);
+  font-weight: 500;
+}
+.brand:hover { text-decoration: none; }
+.brand[aria-current="page"] span {
+  color: var(--accent);
+  background: #deebe5;
+  border-radius: 3px;
+  padding-inline: 5px;
+  margin-left: -5px;
+}
+footer nav a { border-radius: 3px; padding-inline: 4px; }
+footer nav a:hover,
+footer nav a:focus-visible { background: #e8ede8; text-decoration: none; }
+.navigation .back-link { color: var(--accent); }
+.navigation .cv-link { padding-inline: 10px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 80px; padding: 65px 0 60px; align-items: center; border-bottom: 1px solid var(--ink); }
 .eyebrow { font-size: .75rem; color: var(--accent); letter-spacing: .08em; font-weight: 400; }
 .author { font-size: .95rem; color: var(--muted); margin-top: 16px; }
@@ -124,8 +149,8 @@ footer nav { display: flex; flex-wrap: wrap; align-items: start; gap: 22px; colo
  .brand strong { font-size: .7rem; }
  .brand span { font-size: .65rem; }
  .navigation { width: 100%; justify-content: space-between; gap: 10px; font-size: .75rem; }
- .navigation a { padding-block: 3px; }
- .navigation .cv-link { padding-inline: 8px; }
+ .navigation a { padding: 5px 4px; }
+ .navigation .cv-link { padding-inline: 4px; }
  .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 30px; }
  h1 { font-size: 2.35rem; }
  .author { font-size: .8rem; }
@@ -149,7 +174,7 @@ footer nav { display: flex; flex-wrap: wrap; align-items: start; gap: 22px; colo
 @media(max-width: 360px) {
  .wrap { width: calc(100% - 30px); }
  .navigation { gap: 7px; font-size: .7rem; }
- .navigation .cv-link { padding-inline: 5px; }
+ .navigation .cv-link { padding-inline: 4px; }
  .button { padding-inline: 11px; }
  .actions { gap: 12px; }
 }
