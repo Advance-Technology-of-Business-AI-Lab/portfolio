@@ -1,4 +1,4 @@
-name: Build and deploy landscape
+name: Deploy personal capability homepage
 on:
   push:
     branches: [main]
@@ -18,16 +18,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: ai-infra-landscape/package-lock.json
-      - run: npm ci
-        working-directory: ai-infra-landscape
-      - run: npm test && npm run build
-        working-directory: ai-infra-landscape
-      - name: Prepare combined public site
+      - name: Validate static enhancement script
+        run: node --check personal-capability/site.js
+      - name: Assemble public portfolio
         run: |
           mkdir -p _site/landscape
-          cp -a ai-infra-landscape/dist/. _site/landscape/
+          for item in index.html resume.html style.css site.js favicon.svg assets; do
+            cp -a "personal-capability/$item" _site/landscape/
+          done
+          if [ -d landscape/exports ]; then
+            cp -a landscape/exports _site/landscape/
+          fi
           for item in *.html *.css *.js .nojekyll assets foogle pocket vantage validation; do
             if [ -e "$item" ]; then cp -a "$item" _site/; fi
           done

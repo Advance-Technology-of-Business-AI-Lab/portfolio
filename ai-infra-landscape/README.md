@@ -1,3 +1,5 @@
+> The public personal homepage is maintained in [`personal-capability/`](../personal-capability/README.md). This directory retains the earlier interactive atlas implementation. The current deployment workflow publishes the static homepage at `/portfolio/landscape/`.
+
 # Personal Capability Atlas
 
 Engineering · System Design · Technical Research
