@@ -1,52 +1,154 @@
-const profileSections = {
- full: 'intro', 'ai-infra': 'engineering', agent: 'engineering',
- inference: 'research', 'cuda-cann': 'research',
- wearable: 'research', backend: 'engineering'
-};
-let section;
-if (location.hash.startsWith('#/profile/')) {
- section = profileSections[location.hash.split('/')[2]] || 'intro';
-} else if (['#work', '#capabilities', '#atlas'].includes(location.hash)) {
- section = 'engineering';
-}
-if (section) {
- const target = document.getElementById(section);
- if (target) {
-  history.replaceState(null, '', '#' + section);
-  requestAnimationFrame(() => target.scrollIntoView());
- }
-}
-for (const link of document.querySelectorAll('.navigation a[href^="#"]')) {
- link.addEventListener('click', () => {
-  for (const item of document.querySelectorAll('.navigation a')) {
-   item.removeAttribute('aria-current');
+'use strict';
+(() => {
+  const chapters = [...document.querySelectorAll('[data-chapter]')];
+  const printButton = document.getElementById('print-resume');
+  printButton?.addEventListener('click', () => window.print());
+  if (!chapters.length) return;
+  document.body.classList.add('enhanced');
+  const ids = chapters.map(c => c.id);
+  const titles = [...document.querySelectorAll('[data-nav]')].map(a => a.children[1].childNodes[0].textContent.trim());
+  const views = ['stack', 'mechanism', 'practice', 'evidence'];
+  const rememberedViews = new Map();
+  const menu = document.querySelector('.mobile-menu');
+  const sidebar = document.getElementById('chapter-sidebar');
+  let index = 0;
+  const aliases = {'intro':'overview','engineering':'maas','domain-atlas':'overview','system-view':'overview','dimensions':'systems','domain-wearable':'wearable','domain-inference':'inference','domain-agent':'agent','domain-gslb':'systems'};
+  const legacy = {'full':'overview','ai-infra':'inference','inference':'inference','agent':'agent','cuda-cann':'inference','wearable':'wearable','backend':'systems'};
+  function readHash() {
+    let value;
+    try { value = decodeURIComponent(location.hash.slice(1)); } catch { value = ''; }
+    if (value.startsWith('/profile/')) return {id: legacy[value.slice(9)] || 'overview', view: 'stack'};
+    const [raw, view] = value.split('/');
+    const id = aliases[raw] || raw;
+    return {id: ids.includes(id) ? id : 'overview', view: views.includes(view) ? view : undefined};
   }
-  link.setAttribute('aria-current', 'location');
- });
-}
-document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-
-const diagramDialog = document.querySelector('.diagram-dialog');
-if (diagramDialog && typeof diagramDialog.showModal === 'function') {
- let returnFocus;
- for (const button of document.querySelectorAll('[data-zoom]')) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-   const figure = button.closest('figure');
-   const diagram = figure?.querySelector('svg');
-   if (!diagram) return;
-   returnFocus = button;
-   diagramDialog.querySelector('h2').textContent = figure.querySelector('strong').textContent;
-   diagramDialog.querySelector('.diagram-dialog-content').replaceChildren(diagram.cloneNode(true));
-   diagramDialog.showModal();
+  function closeMenu() { sidebar.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
+  function viewFor(chapter, view, focus = false) {
+    const tabs = [...chapter.querySelectorAll('[data-view]')];
+    if (!tabs.length) return;
+    const selected = views.includes(view) ? view : 'stack';
+    rememberedViews.set(chapter.id, selected);
+    tabs.forEach(tab => {
+      const on = tab.dataset.view === selected;
+      tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    });
+    chapter.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== selected; });
+  }
+  function go(id, {view, history = true, focus = false, scroll = true} = {}) {
+    const next = ids.indexOf(id);
+    if (next < 0) return;
+    index = next;
+    chapters.forEach((chapter, i) => { chapter.hidden = i !== index; });
+    const current = chapters[index];
+    const selectedView = view || rememberedViews.get(id) || 'stack';
+    viewFor(current, selectedView);
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      if (a.dataset.nav === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.getElementById('chapter-counter').textContent = `${String(index + 1).padStart(2, '0')} / ${String(ids.length).padStart(2, '0')}`;
+    document.getElementById('toolbar-title').textContent = titles[index];
+    const position = document.getElementById('chapter-position');
+    position.replaceChildren(document.createTextNode(titles[index] + ' '));
+    const span = document.createElement('span'); span.textContent = `/ ${String(index + 1).padStart(2, '0')} — ${String(ids.length).padStart(2, '0')}`; position.append(span);
+    document.getElementById('previous-chapter').disabled = index === 0;
+    document.getElementById('next-chapter').disabled = index === ids.length - 1;
+    if (history) window.history.pushState(null, '', '#' + id + (views.includes(selectedView) && selectedView !== 'stack' && current.querySelector('[data-view]') ? '/' + selectedView : ''));
+    closeMenu();
+    if (scroll) window.scrollTo({top: 0, behavior: 'instant'});
+    if (focus) document.getElementById('main').focus({preventScroll:true});
+    document.title = `${titles[index]} · Friedrich von Blücher`;
+  }
+  document.querySelectorAll('[data-nav],[data-goto]').forEach(a => a.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); go(a.dataset.nav || a.dataset.goto, {focus:true});
+  }));
+  chapters.forEach(chapter => {
+    viewFor(chapter, 'stack');
+    chapter.querySelectorAll('[data-view]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        viewFor(chapter, tab.dataset.view);
+        window.history.replaceState(null, '', '#' + chapter.id + (tab.dataset.view === 'stack' ? '' : '/' + tab.dataset.view));
+      });
+      tab.addEventListener('keydown', event => {
+        const n = views.indexOf(tab.dataset.view);
+        const next = event.key === 'ArrowRight' ? (n + 1) % views.length : event.key === 'ArrowLeft' ? (n + views.length - 1) % views.length : event.key === 'Home' ? 0 : event.key === 'End' ? views.length - 1 : -1;
+        if (next < 0) return;
+        event.preventDefault(); event.stopPropagation();
+        viewFor(chapter, views[next], true);
+        window.history.replaceState(null, '', '#' + chapter.id + (views[next] === 'stack' ? '' : '/' + views[next]));
+      });
+    });
+    let step = 0;
+    const steps = [...chapter.querySelectorAll('[data-step]')];
+    function showStep(value) {
+      step = value;
+      steps.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.step) === step)));
+      chapter.querySelectorAll('[data-step-note]').forEach(note => { note.hidden = Number(note.dataset.stepNote) !== step; });
+      chapter.querySelectorAll('.graph-node').forEach(node => node.classList.toggle('active', Number(node.dataset.node) === step));
+      const next = chapter.querySelector('.next-step'); if (next) next.textContent = step === steps.length - 1 ? '重新讲解 ↺' : '下一步 →';
+    }
+    steps.forEach(button => button.addEventListener('click', () => showStep(Number(button.dataset.step))));
+    chapter.querySelector('.next-step')?.addEventListener('click', () => showStep((step + 1) % steps.length));
+    if (steps.length) showStep(0);
   });
- }
- diagramDialog.querySelector('[data-close-diagram]').addEventListener('click', () => diagramDialog.close());
- diagramDialog.addEventListener('click', event => {
-  if (event.target !== diagramDialog) return;
-  const box = diagramDialog.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right ||
-      event.clientY < box.top || event.clientY > box.bottom) diagramDialog.close();
- });
- diagramDialog.addEventListener('close', () => returnFocus?.focus({preventScroll: true}));
-}
+  document.getElementById('previous-chapter').addEventListener('click', () => { if (index > 0) go(ids[index - 1], {focus:true}); });
+  document.getElementById('next-chapter').addEventListener('click', () => { if (index < ids.length - 1) go(ids[index + 1], {focus:true}); });
+  menu.addEventListener('click', () => { const open = sidebar.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('click', event => { if (!sidebar.contains(event.target) && !menu.contains(event.target)) closeMenu(); });
+  sidebar.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenu(); menu.focus(); } });
+  function present(value = !document.body.classList.contains('presenting')) {
+    document.body.classList.toggle('presenting', value);
+    const button = document.getElementById('present-toggle'); button.setAttribute('aria-pressed', String(value)); button.textContent = value ? '退出演示' : '演示模式';
+  }
+  document.getElementById('present-toggle').addEventListener('click', () => present());
+  const full = document.getElementById('fullscreen-toggle');
+  async function fullscreen() {
+    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+    catch { full.textContent = '全屏不可用'; }
+  }
+  if (!document.fullscreenEnabled) full.hidden = true;
+  full.addEventListener('click', fullscreen);
+  document.addEventListener('fullscreenchange', () => { const on = Boolean(document.fullscreenElement); full.setAttribute('aria-pressed', String(on)); full.textContent = on ? '退出全屏 ↙' : '全屏 ↗'; });
+  const dialogs = [...document.querySelectorAll('dialog')];
+  dialogs.forEach(dialog => {
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target !== dialog) return; const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); });
+  });
+  document.getElementById('help-toggle').addEventListener('click', () => document.getElementById('help-dialog').showModal());
+  document.querySelectorAll('.zoom-figure').forEach(button => button.addEventListener('click', () => {
+    const source = button.closest('figure').querySelector('svg');
+    const copy = source.cloneNode(true);
+    const replacements = new Map();
+    copy.querySelectorAll('[id]').forEach(node => { const old = node.id; replacements.set(old, old + '-zoom'); node.id = old + '-zoom'; });
+    copy.querySelectorAll('*').forEach(node => { for (const attr of [...node.attributes]) { let value = attr.value; replacements.forEach((to, from) => { value = value.replaceAll(`url(#${from})`, `url(#${to})`); }); if (value !== attr.value) node.setAttribute(attr.name, value); } });
+    for (const name of ['aria-labelledby','aria-describedby']) if (copy.hasAttribute(name)) copy.setAttribute(name, copy.getAttribute(name).split(' ').map(id => replacements.get(id) || id).join(' '));
+    document.getElementById('figure-content').replaceChildren(copy);
+    document.getElementById('figure-title').textContent = source.querySelector('title').textContent;
+    document.getElementById('figure-dialog').showModal();
+  }));
+  document.addEventListener('keydown', event => {
+    if (dialogs.some(d => d.open)) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    if (target.closest('input,textarea,select,[contenteditable="true"],[role="tablist"]')) return;
+    if (event.key === 'ArrowRight' && index < ids.length - 1) { event.preventDefault(); go(ids[index + 1], {focus:true}); }
+    else if (event.key === 'ArrowLeft' && index > 0) { event.preventDefault(); go(ids[index - 1], {focus:true}); }
+    else if (event.key.toLowerCase() === 'p') { event.preventDefault(); present(); }
+    else if (event.key.toLowerCase() === 'f') { event.preventDefault(); fullscreen(); }
+    else if (event.key === 'Escape') { present(false); closeMenu(); }
+  });
+  function updateCapacity() {
+    const context = Number(document.getElementById('context-range').value);
+    const batch = Number(document.getElementById('batch-range').value);
+    const gib = 2 * 32 * 8 * 128 * context * 2 * batch / 1024 ** 3;
+    document.getElementById('context-value').value = context.toLocaleString('en-US');
+    document.getElementById('batch-value').value = batch;
+    document.getElementById('kv-result').value = gib.toFixed(2);
+  }
+  document.getElementById('context-range').addEventListener('input', updateCapacity);
+  document.getElementById('batch-range').addEventListener('input', updateCapacity);
+  updateCapacity();
+  window.addEventListener('hashchange', () => { const hash = readHash(); go(hash.id, {view:hash.view, history:false}); });
+  const initial = readHash(); go(initial.id, {view:initial.view, history:false, scroll:false});
+})();
