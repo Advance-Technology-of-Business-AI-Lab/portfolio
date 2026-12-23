@@ -23,7 +23,7 @@ jobs:
       - name: Assemble public portfolio
         run: |
           mkdir -p _site/landscape
-          for item in index.html en.html ja.html resume.html style.css site.js favicon.svg assets; do
+          for item in index.html en.html zh.html zh-Hant.html ja.html resume.html style.css site.js favicon.svg assets; do
             cp -a "personal-capability/$item" _site/landscape/
           done
           if [ -d landscape/exports ]; then

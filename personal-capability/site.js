@@ -1,6 +1,15 @@
 'use strict';
 (() => {
   const ui = JSON.parse(document.getElementById('site-locale')?.textContent || '{}');
+  const themeSelect = document.getElementById('theme-select');
+  if (themeSelect) {
+    themeSelect.value = document.documentElement.dataset.theme || 'google';
+    themeSelect.addEventListener('change', () => {
+      const theme = themeSelect.value === 'academic' ? 'academic' : 'google';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('landscape-theme', theme); } catch {}
+    });
+  }
   const language = document.getElementById('language-select');
   language?.addEventListener('change', () => { location.href = language.value + location.hash; });
   const chapters = [...document.querySelectorAll('[data-chapter]')];

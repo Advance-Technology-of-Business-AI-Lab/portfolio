@@ -19,3 +19,7 @@ index.html, en.html and ja.html contain complete Chinese, English and Japanese e
 Each domain has stack, mechanism, project-design and reference/validation views. Diagrams explain responsibilities rather than internal deployment topology. Legacy section links resolve to the matching new domains. P toggles presentation; F toggles fullscreen; arrow keys navigate chapters or focused tabs. Print expands all sections. Content remains readable without JavaScript. resume.html is a compatibility route to the project index.
 
 build_site.py generates the static language editions from structured multilingual project data. Run it from this directory with Python 3. style.css and site.js provide the shared presentation system. The repository deployment workflow copies all three language editions. The landscape/ mirror is synchronized for repository browsing.
+
+## Presentation update
+The default route is English with the Google-inspired theme. Language order: English, Simplified Chinese, Traditional Chinese, Japanese. en.html remains an English alias. zh.html and zh-Hant.html provide explicit Chinese routes. The Google and Academic themes share identical project content; the browser remembers theme choice. The generator uses Windows LCMapStringEx plus context-specific corrections for Traditional Chinese. Deployment copies the generated static files and does not run the generator.
+
