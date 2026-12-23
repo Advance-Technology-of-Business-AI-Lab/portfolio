@@ -1,18 +1,21 @@
-# Academic AI personal homepage
+# Engineering project domains
 
-Public route: `/portfolio/landscape/`. Source of truth: `personal-capability/`.
-The repository workflow copies this directory into the published Landscape route.
+Public route: /portfolio/landscape/. The source of truth is personal-capability/.
 
-## Structure
-- `index.html`: semantic, pre-rendered overview, six technical domains and research notes.
-- `resume.html`: public capability summary and print view; no private resume attachment or contact details.
-- `style.css`: shared academic editorial design, responsive navigation, presentation and print styles.
-- `site.js`: progressive enhancement for chapters, accessible tabs, hash links, step-by-step SVG explanations, fullscreen, dialogs and a KV capacity calculator.
+## Taxonomy
+1. Backend and platform engineering
+2. Cloud and distributed systems
+3. Training and inference infrastructure
+4. Agent applications and runtime
+5. Post-training and evaluation
+6. Data governance and processing
+7. Sports health and wearable intelligence
 
-All content remains readable without JavaScript. The enhanced view has eight chapters. Each technical domain provides Stack, Mechanism, Practice and Evidence views. Arrow keys navigate chapters; focused tabs follow the ARIA tab keyboard pattern. P toggles presentation and F toggles fullscreen. Print expands every panel.
+The first six domains describe the Huawei-era engineering background through public explanatory projects and open-source reference architectures. The health series has a separate company background and domain language. No private resume text, contact details, internal source code, private Drive URLs or benchmark claims are published.
 
-Mechanism diagrams are explanatory models. Project links lead to the existing Foogle, Vantage and Pocket pages with their original validation boundaries. Engineering practice, architecture design, teaching experiments and ongoing research retain separate labels. No numerical skill scores, generated benchmark claims, private Drive URLs or unpublished resume files are included.
+## Languages and interaction
+index.html, en.html and ja.html contain complete Chinese, English and Japanese editions. The language selector retains the active chapter and view. Technical identifiers remain in their original form. Script controls, diagram captions, navigation and metadata are localized. No translation API or remote font is used.
 
-Design follows the owner's Engineering Editorial / Swiss Technical direction: warm white, graphite, restrained green and blue, serif display typography, monospace labels, consistent grids and explicit diagram semantics. No third-party JavaScript, remote fonts, telemetry or network APIs are required.
+Each domain has stack, mechanism, project-design and reference/validation views. Diagrams explain responsibilities rather than internal deployment topology. Legacy section links resolve to the matching new domains. P toggles presentation; F toggles fullscreen; arrow keys navigate chapters or focused tabs. Print expands all sections. Content remains readable without JavaScript. resume.html is a compatibility route to the project index.
 
-The mirrored HTML/CSS/JS files in `landscape/` are kept in sync for repository browsing; deployment continues to use `personal-capability/`.
+build_site.py generates the static language editions from structured multilingual project data. Run it from this directory with Python 3. style.css and site.js provide the shared presentation system. The repository deployment workflow copies all three language editions. The landscape/ mirror is synchronized for repository browsing.

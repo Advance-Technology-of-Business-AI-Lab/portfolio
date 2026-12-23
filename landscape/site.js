@@ -1,5 +1,8 @@
 'use strict';
 (() => {
+  const ui = JSON.parse(document.getElementById('site-locale')?.textContent || '{}');
+  const language = document.getElementById('language-select');
+  language?.addEventListener('change', () => { location.href = language.value + location.hash; });
   const chapters = [...document.querySelectorAll('[data-chapter]')];
   const printButton = document.getElementById('print-resume');
   printButton?.addEventListener('click', () => window.print());
@@ -12,8 +15,8 @@
   const menu = document.querySelector('.mobile-menu');
   const sidebar = document.getElementById('chapter-sidebar');
   let index = 0;
-  const aliases = {'intro':'overview','engineering':'maas','domain-atlas':'overview','system-view':'overview','dimensions':'systems','domain-wearable':'wearable','domain-inference':'inference','domain-agent':'agent','domain-gslb':'systems'};
-  const legacy = {'full':'overview','ai-infra':'inference','inference':'inference','agent':'agent','cuda-cann':'inference','wearable':'wearable','backend':'systems'};
+  const aliases = {'maas':'backend','systems':'cloud','inference':'infra','edge':'health','wearable':'health','intro':'overview','engineering':'backend','domain-atlas':'overview','system-view':'overview','dimensions':'cloud','domain-wearable':'health','domain-inference':'infra','domain-agent':'agent','domain-gslb':'cloud'};
+  const legacy = {'full':'overview','ai-infra':'infra','inference':'infra','agent':'agent','cuda-cann':'infra','wearable':'health','backend':'backend'};
   function readHash() {
     let value;
     try { value = decodeURIComponent(location.hash.slice(1)); } catch { value = ''; }
@@ -86,7 +89,7 @@
       steps.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.step) === step)));
       chapter.querySelectorAll('[data-step-note]').forEach(note => { note.hidden = Number(note.dataset.stepNote) !== step; });
       chapter.querySelectorAll('.graph-node').forEach(node => node.classList.toggle('active', Number(node.dataset.node) === step));
-      const next = chapter.querySelector('.next-step'); if (next) next.textContent = step === steps.length - 1 ? '重新讲解 ↺' : '下一步 →';
+      const next = chapter.querySelector('.next-step'); if (next) next.textContent = step === steps.length - 1 ? ui.again : ui.nextstep;
     }
     steps.forEach(button => button.addEventListener('click', () => showStep(Number(button.dataset.step))));
     chapter.querySelector('.next-step')?.addEventListener('click', () => showStep((step + 1) % steps.length));
@@ -99,17 +102,17 @@
   sidebar.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenu(); menu.focus(); } });
   function present(value = !document.body.classList.contains('presenting')) {
     document.body.classList.toggle('presenting', value);
-    const button = document.getElementById('present-toggle'); button.setAttribute('aria-pressed', String(value)); button.textContent = value ? '退出演示' : '演示模式';
+    const button = document.getElementById('present-toggle'); button.setAttribute('aria-pressed', String(value)); button.textContent = value ? ui.exitpresent : ui.present;
   }
   document.getElementById('present-toggle').addEventListener('click', () => present());
   const full = document.getElementById('fullscreen-toggle');
   async function fullscreen() {
     try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
-    catch { full.textContent = '全屏不可用'; }
+    catch { full.textContent = ui.unavailable; }
   }
   if (!document.fullscreenEnabled) full.hidden = true;
   full.addEventListener('click', fullscreen);
-  document.addEventListener('fullscreenchange', () => { const on = Boolean(document.fullscreenElement); full.setAttribute('aria-pressed', String(on)); full.textContent = on ? '退出全屏 ↙' : '全屏 ↗'; });
+  document.addEventListener('fullscreenchange', () => { const on = Boolean(document.fullscreenElement); full.setAttribute('aria-pressed', String(on)); full.textContent = on ? ui.exitfull : ui.fullscreen; });
   const dialogs = [...document.querySelectorAll('dialog')];
   dialogs.forEach(dialog => {
     dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
@@ -139,6 +142,7 @@
     else if (event.key === 'Escape') { present(false); closeMenu(); }
   });
   function updateCapacity() {
+    if (!document.getElementById('context-range')) return;
     const context = Number(document.getElementById('context-range').value);
     const batch = Number(document.getElementById('batch-range').value);
     const gib = 2 * 32 * 8 * 128 * context * 2 * batch / 1024 ** 3;
@@ -146,8 +150,8 @@
     document.getElementById('batch-value').value = batch;
     document.getElementById('kv-result').value = gib.toFixed(2);
   }
-  document.getElementById('context-range').addEventListener('input', updateCapacity);
-  document.getElementById('batch-range').addEventListener('input', updateCapacity);
+  document.getElementById('context-range')?.addEventListener('input', updateCapacity);
+  document.getElementById('batch-range')?.addEventListener('input', updateCapacity);
   updateCapacity();
   window.addEventListener('hashchange', () => { const hash = readHash(); go(hash.id, {view:hash.view, history:false}); });
   const initial = readHash(); go(initial.id, {view:initial.view, history:false, scroll:false});
