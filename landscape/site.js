@@ -104,6 +104,43 @@
     chapter.querySelector('.next-step')?.addEventListener('click', () => showStep((step + 1) % steps.length));
     if (steps.length) showStep(0);
   });
+  // Galleries are scoped independently; every view is static and printable without JS.
+  document.querySelectorAll('[data-diagram-gallery]').forEach(gallery => {
+    const picks = [...gallery.querySelectorAll('[data-diagram]')];
+    const panels = [...gallery.querySelectorAll('[data-diagram-panel]')];
+    let selected = 0;
+    function showDiagram(value, focus = false) {
+      selected = Math.max(0, Math.min(panels.length - 1, value));
+      picks.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
+      panels.forEach((panel, i) => { panel.hidden = i !== selected; });
+      gallery.querySelector('.atlas-position').value = `${String(selected + 1).padStart(2, '0')} / ${String(panels.length).padStart(2, '0')}`;
+      gallery.querySelector('[data-diagram-prev]').disabled = selected === 0;
+      gallery.querySelector('[data-diagram-next]').disabled = selected === panels.length - 1;
+      if (focus) picks[selected].focus({preventScroll:true});
+    }
+    picks.forEach((button,i) => {
+      button.addEventListener('click', () => showDiagram(i));
+      button.addEventListener('keydown', event => {
+        const next = event.key === 'ArrowRight' ? (i + 1) % picks.length : event.key === 'ArrowLeft' ? (i + picks.length - 1) % picks.length : event.key === 'Home' ? 0 : event.key === 'End' ? picks.length - 1 : -1;
+        if (next < 0) return;
+        event.preventDefault(); event.stopPropagation(); showDiagram(next, true);
+      });
+    });
+    gallery.querySelector('[data-diagram-prev]').addEventListener('click', () => showDiagram(selected - 1));
+    gallery.querySelector('[data-diagram-next]').addEventListener('click', () => showDiagram(selected + 1));
+    panels.forEach(panel => {
+      function reading(step) {
+        panel.dataset.reading = step;
+        panel.querySelectorAll('[data-reading-step]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.readingStep) === step)));
+        panel.querySelectorAll('[data-reading-note]').forEach(note => { note.hidden = Number(note.dataset.readingNote) !== step; });
+        panel.querySelectorAll('[data-reading]').forEach(node => node.classList.toggle('reading-active', Number(node.dataset.reading) === step));
+      }
+      panel.querySelectorAll('[data-reading-step]').forEach(button => button.addEventListener('click', () => reading(Number(button.dataset.readingStep))));
+      panel.querySelector('.atlas-reset').addEventListener('click', () => reading(0));
+      reading(0);
+    });
+    showDiagram(0);
+  });
   document.getElementById('previous-chapter').addEventListener('click', () => { if (index > 0) go(ids[index - 1], {focus:true}); });
   document.getElementById('next-chapter').addEventListener('click', () => { if (index < ids.length - 1) go(ids[index + 1], {focus:true}); });
   menu.addEventListener('click', () => { const open = sidebar.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
@@ -143,7 +180,7 @@
     if (dialogs.some(d => d.open)) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
-    if (target.closest('input,textarea,select,[contenteditable="true"],[role="tablist"]')) return;
+    if (target.closest('input,textarea,select,[contenteditable="true"],[role="tablist"],.atlas-picker,.reading-controls')) return;
     if (event.key === 'ArrowRight' && index < ids.length - 1) { event.preventDefault(); go(ids[index + 1], {focus:true}); }
     else if (event.key === 'ArrowLeft' && index > 0) { event.preventDefault(); go(ids[index - 1], {focus:true}); }
     else if (event.key.toLowerCase() === 'p') { event.preventDefault(); present(); }

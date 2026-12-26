@@ -1,25 +1,68 @@
-# Engineering project domains
+# Landscape — engineering visual atlas
 
-Public route: /portfolio/landscape/. The source of truth is personal-capability/.
+Public route: `/portfolio/landscape/`. Canonical source: `personal-capability/`.
+The `landscape/` mirror is synchronized for repository browsing. Other portfolio
+modules and their URLs are outside this change.
 
-## Taxonomy
-1. Backend and platform engineering
-2. Cloud and distributed systems
-3. Training and inference infrastructure
-4. Agent applications and runtime
-5. Post-training and evaluation
-6. Data governance and processing
-7. Sports health and wearable intelligence
+## Content
 
-The first six domains describe the Huawei-era engineering background through public explanatory projects and open-source reference architectures. The health series has a separate company background and domain language. No private resume text, contact details, internal source code, private Drive URLs or benchmark claims are published.
+Seven domains: backend/platform; cloud/distributed systems; training/inference
+infrastructure; agent applications/runtime; post-training/evaluation;
+data governance/engines; independent sports-health/wearable intelligence.
 
-## Languages and interaction
-index.html, en.html and ja.html contain complete Chinese, English and Japanese editions. The language selector retains the active chapter and view. Technical identifiers remain in their original form. Script controls, diagram captions, navigation and metadata are localized. No translation API or remote font is used.
+The first six domains relate to the Huawei-era engineering background through
+explanatory projects. Sports health has a separate company context. Project
+designs, component mechanisms and measured results remain distinct. The atlas
+does not assert that every illustrated mechanism is deployed internally.
 
-Each domain has stack, mechanism, project-design and reference/validation views. Diagrams explain responsibilities rather than internal deployment topology. Legacy section links resolve to the matching new domains. P toggles presentation; F toggles fullscreen; arrow keys navigate chapters or focused tabs. Print expands all sections. Content remains readable without JavaScript. resume.html is a compatibility route to the project index.
+There are 46 diagrams: two overview views, six in each of the first six domains,
+and eight in sports health. Views include logical architecture, sequence,
+state-transition, timeline, capability matrix, supervision mask, KV allocation
+and synthetic time-series diagrams. Each offers main-path, failure/boundary and
+validation readings, reset, previous/next view and enlargement. The KV workbench
+is a labeled theoretical example, not a device-capacity benchmark.
 
-build_site.py generates the static language editions from structured multilingual project data. Run it from this directory with Python 3. style.css and site.js provide the shared presentation system. The repository deployment workflow copies all three language editions. The landscape/ mirror is synchronized for repository browsing.
+## Material basis
 
-## Presentation update
-The default route is English with the Google-inspired theme. Language order: English, Simplified Chinese, Traditional Chinese, Japanese. en.html remains an English alias. zh.html and zh-Hant.html provide explicit Chinese routes. The Google and Academic themes share identical project content; the browser remembers theme choice. The generator uses Windows LCMapStringEx plus context-specific corrections for Traditional Chinese. Deployment copies the generated static files and does not run the generator.
+- GSLB engineering notes: configuration propagation, local application,
+  freshness, health decisions, scoped ingress control, migration and recovery.
+- Model-service architecture atlas: component responsibilities, request
+  sequences and conceptual persistence relationships. Tenant and ledger
+  extensions are identified as design work, not native-component guarantees.
+- Agent/inference engineering notes: runtime boundaries, tools, checkpoint
+  recovery, context, prefill/decode and KV capacity.
+- STTAlgorithms v1.2.117 capability image: deterministic physiological,
+  training-load, environmental, running and signal-processing capabilities.
+- Sports-health and data/training design notes: evidence-grounded insights,
+  versioned data, grouped splits, reviewed labels and device receipts.
+- Technical supplements use the component documentation linked in each domain.
+  They are design explanations requiring implementation-specific validation.
 
+Private Drive URLs, resume text, contact details, company source code and raw
+production data are excluded. The synthetic curve and theoretical capacity
+example are explicitly identified. No clinical validity, production topology,
+universal hardware compatibility or unmeasured performance result is claimed.
+
+## Languages and controls
+
+Default: English and Google-inspired styling. Selector order: English,
+Simplified Chinese, Traditional Chinese, Japanese. Academic styling remains
+available; localStorage remembers the choice. `en.html` aliases English and
+`resume.html` remains a project-index compatibility route.
+
+The language selector preserves chapter/view hashes. Diagram headings, captions,
+notes and controls are localized; technical identifiers keep their original
+form. Arrow keys operate focused view/diagram controls or navigate chapters;
+P presents, F toggles fullscreen and Escape exits. Printing expands every
+diagram and explanation. All content is readable without JavaScript.
+
+## Build and validation
+
+Run `python build_site.py` in this directory. It imports `diagram_specs.py`.
+Traditional Chinese conversion uses Windows LCMapStringEx. Deployment copies
+prebuilt static pages and does not run Python. Runtime requires only `site.js`
+and `style.css`; no remote chart library, font or translation API is required.
+
+The local browser check covers all 46 diagrams in four languages and two themes,
+all three reading states, reset/enlargement, theme persistence, responsive widths,
+the capacity example, language navigation, no-JavaScript reading and print.
