@@ -10,7 +10,7 @@ Seven domains: backend/platform; cloud/distributed systems; training/inference
 infrastructure; agent applications/runtime; post-training/evaluation;
 data governance/engines; independent sports-health/wearable intelligence.
 
-The first six domains relate to the Huawei-era engineering background through
+The first six domains relate to cloud-services and AI engineering work through
 explanatory projects. Sports health has a separate company context. Project
 designs, component mechanisms and measured results remain distinct. The atlas
 does not assert that every illustrated mechanism is deployed internally.
