@@ -5,6 +5,8 @@ company code, production data or unmeasured performance numbers are emitted.
 """
 from html import escape as esc
 import math
+from atlas_i18n import localize
+from diagram_layout import mobile
 
 def T(zh,en,ja): return [zh,en,ja]
 SPECS={}
@@ -278,11 +280,15 @@ LABELS={
 def stext(x,y,label,css='',anchor='start'):
  return f'<text x="{x}" y="{y}" class="{css}" text-anchor="{anchor}">{esc(label)}</text>'
 
-def draw(spec,L):
+def _draw(spec,L):
+ def stext(x,y,label,css='',anchor='start'):
+  label=localize(label,L)
+  return f'<text x="{x}" y="{y}" class="{css}" text-anchor="{anchor}">{esc(label)}</text>'
+
  code=spec['code']; kind=spec['kind']; items=spec['items']; parts=[]
  def group(body,reading=0):return f'<g class="atlas-focus" data-reading="{reading}">{body}</g>'
  def box(x,y,w,h,label,i,reading=0):
-  ls=label.split('|'); b=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10"/>'
+  ls=[localize(t,L) for t in label.split('|')]; b=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10"/>'
   b+=stext(x+14,y+23,ls[0],'atlas-label')
   for j,line in enumerate(ls[1:]):
    if len(line)>37:
@@ -312,7 +318,7 @@ def draw(spec,L):
  elif kind=='timeline':
   height=310
   for i,item in enumerate(items):
-   x=24+i*153;ls=item.split('|');y=85+(i%2)*90
+   x=24+i*153;ls=[localize(t,L) for t in item.split('|')];y=85+(i%2)*90
    parts.append(group(f'<circle cx="{x+65}" cy="{y}" r="13"/>'+stext(x+65,y+5,str(i+1),'atlas-label','middle'),2 if i==len(items)-1 else 0))
    parts.append(stext(x+65,y+42,ls[0],'atlas-label','middle'))
    words=ls[1].split();half=max(1,len(words)//2)
@@ -364,6 +370,10 @@ def draw(spec,L):
    parts.append(box(x,y,278,78,item,i,r))
  title=esc(spec['title'][L]); return f'<svg class="architecture atlas-svg" viewBox="0 0 960 {height}" role="img" aria-labelledby="title-{code}-{L}"><title id="title-{code}-{L}">{title}</title><defs><marker id="arr-{code}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9"/></marker></defs>'+''.join(parts)+'</svg>'
 
+def draw(spec,L):
+ desktop=_draw(spec,L).replace('atlas-svg"','atlas-svg atlas-desktop"')
+ return desktop+mobile(spec,L)
+
 def calculator(L):
  def t(z,en,ja):return esc(T(z,en,ja)[L])
  return '<div class="atlas-calculator"><h3>'+t('KV 容量实验台','KV capacity workbench','KV 容量ワークベンチ')+'</h3><p>'+t('示例配置：32 层、8 个 KV 头、维度 128、每元素 2 字节。只估算 KV，不代表硬件可用容量。','Example: 32 layers, 8 KV heads, dimension 128, 2 bytes per element. KV only; this is not available device capacity.','例：32 層、KV ヘッド 8、次元 128、各要素 2 バイト。KV のみで、機器の利用可能容量ではありません。')+'</p><label>'+t('每条序列 Token 数','Tokens per sequence','系列あたり Token 数')+' <output id="context-value">8,192</output><input id="context-range" type="range" min="1024" max="32768" step="1024" value="8192"></label><label>'+t('并发序列数','Concurrent sequences','同時系列数')+' <output id="batch-value">4</output><input id="batch-range" type="range" min="1" max="32" value="4"></label><p class="atlas-calc-result"><output id="kv-result">4.00</output> GiB <small>'+t('理论 KV 占用','theoretical KV footprint','理論 KV 使用量')+'</small></p></div>'
@@ -377,5 +387,5 @@ def gallery(domain,L):
   code=s['code'];notes=''.join(f'<section data-reading-note="{i}"><h4>{tr(k)}</h4><p>{esc(s["notes"][i][L])}</p></section>' for i,k in enumerate(['main','boundary','check']))
   controls=''.join(f'<button type="button" data-reading-step="{i}" aria-pressed="{str(i==0).lower()}">{i+1:02d} {tr(k)}</button>' for i,k in enumerate(['main','boundary','check']))
   status=tr('design' if s['source']=='technical' else 'review')
-  panels.append(f'<article class="diagram-unit" id="diagram-{code}" data-diagram-panel="{code}" aria-labelledby="heading-{code}"><div class="atlas-heading"><p class="eyebrow">FIG. {code} / {s["kind"].upper()}</p><h3 id="heading-{code}">{esc(s["title"][L])}</h3><p class="atlas-status">{status}</p></div><figure class="technical-figure"><div class="diagram-toolbar"><span>{tr("legend")}</span><button type="button" class="text-button zoom-figure">{tr("zoom")}</button></div><div class="diagram-scroll">{draw(s,L)}</div><figcaption>{tr("basis")} · {esc(SOURCES[s["source"]][L])}</figcaption></figure><div class="reading-controls" role="group" aria-label="{tr("gallery")}">{controls}</div><div class="atlas-notes" aria-live="polite">{notes}</div><button type="button" class="text-button atlas-reset">{tr("restart")}</button>'+ (calculator(L) if code=='I05' else '') +'</article>')
+  panels.append(f'<article class="diagram-unit" id="diagram-{code}" data-diagram-panel="{code}" aria-labelledby="heading-{code}"><div class="atlas-heading"><p class="eyebrow">FIG. {code} / {s["kind"].upper()}</p><h3 id="heading-{code}">{esc(s["title"][L])}</h3><p class="atlas-status">{status}</p></div><figure class="technical-figure"><div class="diagram-toolbar"><span>{tr("legend")}</span><button type="button" class="text-button zoom-figure">{tr("zoom")}</button></div><p class="diagram-hint">{T("窄屏可上下阅读；复杂图可横向拖动，或点击放大后缩放。","Read vertically on narrow screens; pan complex diagrams or enlarge and zoom.","狭い画面では縦読み。複雑な図は横に移動するか、拡大して倍率を調整できます。")[L]}</p><div class="diagram-scroll">{draw(s,L)}</div><figcaption>{tr("basis")} · {esc(SOURCES[s["source"]][L])}</figcaption></figure><div class="reading-controls" role="group" aria-label="{tr("gallery")}">{controls}</div><div class="atlas-notes" aria-live="polite">{notes}</div><button type="button" class="text-button atlas-reset">{tr("restart")}</button>'+ (calculator(L) if code=='I05' else '') +'</article>')
  return f'<div class="diagram-gallery" data-diagram-gallery="{domain}"><div class="atlas-intro"><p class="eyebrow">VISUAL ATLAS / {len(specs):02d} VIEWS</p><p>{tr("note")}</p></div><nav class="atlas-picker" aria-label="{tr("gallery")}">{buttons}</nav><div class="atlas-pages">'+''.join(panels)+f'</div><div class="atlas-pagination"><button type="button" class="text-button" data-diagram-prev>{tr("prev")}</button><output class="atlas-position" aria-live="polite">01 / {len(specs):02d}</output><button type="button" class="text-button" data-diagram-next>{tr("next")}</button></div></div>'

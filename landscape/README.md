@@ -66,3 +66,25 @@ and `style.css`; no remote chart library, font or translation API is required.
 The local browser check covers all 46 diagrams in four languages and two themes,
 all three reading states, reset/enlargement, theme persistence, responsive widths,
 the capacity example, language navigation, no-JavaScript reading and print.
+
+
+## Reader release r8
+
+Project dossiers cover problem, boundary, personal documentation/design work,
+inspectable deliverables, validation status and concrete exception handling.
+They do not add unsupported production ownership or measured gains. References
+are centralized per project.
+
+Diagram prose uses a strict local Chinese/Japanese vocabulary; stable technical
+identifiers remain unchanged. Traditional Chinese is derived by the generator.
+Simple diagrams have narrow-screen layouts; complex diagrams retain scrolling
+and a fit/zoom dialog. Static print and no-JavaScript reading remain supported.
+
+Deep links use #domain/view/diagram/reading (reading 1–3). Language changes retain
+this state and carry the release query. A footer shows release/time and checks
+version.json without cache; loading a new release preserves language and hash.
+Update errors remain retryable and never report a false up-to-date result.
+
+The build requires diagram_specs.py, atlas_i18n.py, diagram_layout.py and
+project_dossiers.py. The deployment copies the generated version.json along with
+the existing static assets. No private Drive URLs or internal code are included.
